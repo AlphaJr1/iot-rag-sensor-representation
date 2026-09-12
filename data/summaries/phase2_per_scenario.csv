@@ -1,0 +1,10 @@
+Strategy,Scenario,Faithfulness_Median,CU_Median,N
+Strategy A (Raw),normal,0.2307692307692307,0.8874999999778125,74
+Strategy A (Raw),warning,0.1,0.5166666666452777,82
+Strategy A (Raw),critical,0.0801282051282051,0.6791666666496875,84
+Strategy B (Rule-Based),normal,0.35416666666666663,0.5833333333041666,74
+Strategy B (Rule-Based),warning,0.1666666666666666,0.249999999975,82
+Strategy B (Rule-Based),critical,0.1666666666666666,0.3333333333,84
+Strategy C (Natural Language),normal,0.35857142857142854,0.0,74
+Strategy C (Natural Language),warning,0.3514705882352941,0.0,82
+Strategy C (Natural Language),critical,0.3076923076923077,0.0,84

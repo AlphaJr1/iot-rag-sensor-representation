@@ -1,0 +1,34 @@
+=== JIKI PAPER EMPIRICAL EVALUATION SUMMARY ===
+
+1. TABLE 2: OVERALL PERFORMANCE (720 RESPONSES)
+                     Strategy  Faithfulness_Median  Faithfulness_Failure_Rate_Pct  CU_Median  CU_Failure_Rate_Pct   N
+             Strategy A (Raw)             0.118824                      26.666667   0.700000            13.750000 240
+      Strategy B (Rule-Based)             0.222222                      12.916667   0.333333            21.666667 240
+Strategy C (Natural Language)             0.341667                       5.833333   0.000000            65.000000 240
+
+2. TABLE 3: PERFORMANCE ACROSS SENSOR OPERATIONAL SCENARIOS
+                     Strategy Scenario  Faithfulness_Median  CU_Median  N
+             Strategy A (Raw)   normal             0.230769   0.887500 74
+             Strategy A (Raw)  warning             0.100000   0.516667 82
+             Strategy A (Raw) critical             0.080128   0.679167 84
+      Strategy B (Rule-Based)   normal             0.354167   0.583333 74
+      Strategy B (Rule-Based)  warning             0.166667   0.250000 82
+      Strategy B (Rule-Based) critical             0.166667   0.333333 84
+Strategy C (Natural Language)   normal             0.358571   0.000000 74
+Strategy C (Natural Language)  warning             0.351471   0.000000 82
+Strategy C (Natural Language) critical             0.307692   0.000000 84
+
+3. TABLE 4: PERFORMANCE ACROSS QUERY TAXONOMY (T1-T4)
+                     Strategy Query_Type  Faithfulness_Median  CU_Median   N
+             Strategy A (Raw)         T1             0.118824   0.700000 240
+             Strategy A (Raw)         T2             0.118824   0.700000 240
+             Strategy A (Raw)         T3             0.118824   0.700000 240
+             Strategy A (Raw)         T4             0.118824   0.700000 240
+      Strategy B (Rule-Based)         T1             0.222222   0.333333 240
+      Strategy B (Rule-Based)         T2             0.222222   0.333333 240
+      Strategy B (Rule-Based)         T3             0.222222   0.333333 240
+      Strategy B (Rule-Based)         T4             0.222222   0.333333 240
+Strategy C (Natural Language)         T1             0.341667   0.000000 240
+Strategy C (Natural Language)         T2             0.341667   0.000000 240
+Strategy C (Natural Language)         T3             0.341667   0.000000 240
+Strategy C (Natural Language)         T4             0.341667   0.000000 240
