@@ -1,4 +1,49 @@
-# LaTeX intermediate files
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+credentials.json
+*.pem
+*.key
+
+# Operating System Files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# IDE & Editors
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+*.sublime-project
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+ENV/
+env/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.coverage
+.ipynb_checkpoints
+
+# LaTeX Build Artifacts
 *.aux
 *.bbl
 *.blg
@@ -10,14 +55,19 @@
 *.fls
 *.run.xml
 *.bcf
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.log
+manuscript/*.out
+manuscript/*.toc
+manuscript/*.synctex.gz
+manuscript/*.fdb_latexmk
+manuscript/*.fls
 
-# Operating System files
-.DS_Store
-Thumbs.db
+# Microsoft Word Temporary Files
+~$*.docx
 
-# Editor temporary files
-*.swp
-*.swo
-*~
-.vscode/
-.idea/
+# Local Documentation & Agent Skills
+docs/
+.claude/
