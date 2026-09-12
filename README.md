@@ -66,8 +66,8 @@ jiki-paper/
 
 ### Setup
 ```bash
-git clone https://github.com/adrianalfajri/jiki-paper.git
-cd jiki-paper
+git clone https://github.com/AlphaJr1/iot-rag-sensor-representation.git
+cd iot-rag-sensor-representation
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
