@@ -1,0 +1,9 @@
+Test,Metric,Comparison,Statistic_Name,Statistic_Value,p_value,p_bonferroni,Effect_Size_Name,Effect_Size_Value
+Kruskal-Wallis,faithfulness,A vs B vs C,H,85.3911,2.867902275345813e-19,2.867902275345813e-19,epsilon_squared,0.1163
+Mann-Whitney U,faithfulness,A vs B,U,21880.5,4.83953100313729e-06,1.4518593009411872e-05,rank_biserial_r,0.2403
+Mann-Whitney U,faithfulness,A vs C,U,15082.5,1.460820941441743e-19,4.382462824325229e-19,rank_biserial_r,0.4763
+Mann-Whitney U,faithfulness,B vs C,U,21142.0,4.5985066533901653e-07,1.3795519960170495e-06,rank_biserial_r,0.2659
+Kruskal-Wallis,context_utilization,A vs B vs C,H,125.696,5.075303751440979e-28,5.075303751440979e-28,epsilon_squared,0.1725
+Mann-Whitney U,context_utilization,A vs B,U,39155.5,7.948269303110207e-12,2.384480790933062e-11,rank_biserial_r,-0.3596
+Mann-Whitney U,context_utilization,A vs C,U,43918.5,9.375972497639844e-25,2.812791749291953e-24,rank_biserial_r,-0.5249
+Mann-Whitney U,context_utilization,B vs C,U,38286.5,7.239013157660908e-11,2.1717039472982724e-10,rank_biserial_r,-0.3294

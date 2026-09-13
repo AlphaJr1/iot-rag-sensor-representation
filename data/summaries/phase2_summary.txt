@@ -19,16 +19,27 @@ Strategy C (Natural Language)  warning             0.351471   0.000000 82
 Strategy C (Natural Language) critical             0.307692   0.000000 84
 
 3. TABLE 4: PERFORMANCE ACROSS QUERY TAXONOMY (T1-T4)
-                     Strategy Query_Type  Faithfulness_Median  CU_Median   N
-             Strategy A (Raw)         T1             0.118824   0.700000 240
-             Strategy A (Raw)         T2             0.118824   0.700000 240
-             Strategy A (Raw)         T3             0.118824   0.700000 240
-             Strategy A (Raw)         T4             0.118824   0.700000 240
-      Strategy B (Rule-Based)         T1             0.222222   0.333333 240
-      Strategy B (Rule-Based)         T2             0.222222   0.333333 240
-      Strategy B (Rule-Based)         T3             0.222222   0.333333 240
-      Strategy B (Rule-Based)         T4             0.222222   0.333333 240
-Strategy C (Natural Language)         T1             0.341667   0.000000 240
-Strategy C (Natural Language)         T2             0.341667   0.000000 240
-Strategy C (Natural Language)         T3             0.341667   0.000000 240
-Strategy C (Natural Language)         T4             0.341667   0.000000 240
+                     Strategy Query_Type  Faithfulness_Median  Faithfulness_Failure_Rate_Pct  CU_Median  CU_Failure_Rate_Pct  N
+             Strategy A (Raw)         T1             0.174242                      26.666667   0.408333            30.000000 60
+             Strategy A (Raw)         T2             0.089286                      35.000000   0.804167             0.000000 60
+             Strategy A (Raw)         T3             0.192593                      23.333333   0.558333            21.666667 60
+             Strategy A (Raw)         T4             0.108187                      21.666667   0.887500             3.333333 60
+      Strategy B (Rule-Based)         T1             0.285714                      16.666667   0.200000            33.333333 60
+      Strategy B (Rule-Based)         T2             0.189904                      10.000000   0.500000            11.666667 60
+      Strategy B (Rule-Based)         T3             0.222222                      11.666667   0.333333            26.666667 60
+      Strategy B (Rule-Based)         T4             0.226496                      13.333333   0.583333            15.000000 60
+Strategy C (Natural Language)         T1             0.333333                      10.000000   0.100000            50.000000 60
+Strategy C (Natural Language)         T2             0.303846                       0.000000   0.000000            56.666667 60
+Strategy C (Natural Language)         T3             0.472222                      13.333333   0.000000            78.333333 60
+Strategy C (Natural Language)         T4             0.361818                       0.000000   0.000000            75.000000 60
+
+4. STATISTICAL SIGNIFICANCE TESTS & EFFECT SIZES
+          Test              Metric  Comparison Statistic_Name  Statistic_Value      p_value  p_bonferroni Effect_Size_Name  Effect_Size_Value
+Kruskal-Wallis        faithfulness A vs B vs C              H          85.3911 2.867902e-19  2.867902e-19  epsilon_squared             0.1163
+Mann-Whitney U        faithfulness      A vs B              U       21880.5000 4.839531e-06  1.451859e-05  rank_biserial_r             0.2403
+Mann-Whitney U        faithfulness      A vs C              U       15082.5000 1.460821e-19  4.382463e-19  rank_biserial_r             0.4763
+Mann-Whitney U        faithfulness      B vs C              U       21142.0000 4.598507e-07  1.379552e-06  rank_biserial_r             0.2659
+Kruskal-Wallis context_utilization A vs B vs C              H         125.6960 5.075304e-28  5.075304e-28  epsilon_squared             0.1725
+Mann-Whitney U context_utilization      A vs B              U       39155.5000 7.948269e-12  2.384481e-11  rank_biserial_r            -0.3596
+Mann-Whitney U context_utilization      A vs C              U       43918.5000 9.375972e-25  2.812792e-24  rank_biserial_r            -0.5249
+Mann-Whitney U context_utilization      B vs C              U       38286.5000 7.239013e-11  2.171704e-10  rank_biserial_r            -0.3294

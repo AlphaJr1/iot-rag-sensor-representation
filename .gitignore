@@ -42,6 +42,7 @@ build/
 .pytest_cache/
 .coverage
 .ipynb_checkpoints
+*.bak
 
 # LaTeX Build Artifacts
 *.aux

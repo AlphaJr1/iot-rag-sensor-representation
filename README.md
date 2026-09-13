@@ -85,10 +85,10 @@ python3 scripts/generate_rag_architecture.py
 
 ### Build Manuscript
 ```bash
-cd manuscript
-tectonic main.tex -o output/
+# Build both LaTeX (main_latex.pdf) and Word (draft_docx.pdf) manuscripts
+python3 scripts/build_all.py
 ```
-*(Or use standard `pdflatex` and `bibtex` tools)*
+*(Or compile LaTeX directly: `tectonic -o manuscript/output manuscript/main.tex`)*
 
 ---
 
@@ -97,7 +97,7 @@ tectonic main.tex -o output/
 ```bibtex
 @article{alfajri2026evaluasi,
   title   = {Evaluasi Strategi Representasi Sensor pada RAG Hidroponik NFT},
-  author  = {Alfajri, Adrian and Solihah, Binti and Rochman, Abdul},
+  author  = {Alfajri, Adrian and Solihah, Binti and Rochman, Abdul and Nasien, Dewi},
   journal = {Jurnal Ilmu Komputer dan Informasi (JIKI)},
   year    = {2026},
   volume  = {19},
@@ -110,8 +110,10 @@ tectonic main.tex -o output/
 
 ## Authors
 
-* **Adrian Alfajri** - `064002200009@std.trisakti.ac.id`
-* **Binti Solihah** - `binti.solihah@trisakti.ac.id`
-* **Abdul Rochman** - `abdul.rochman@trisakti.ac.id`
+* **Adrian Alfajri** - `064002200009@std.trisakti.ac.id` (Universitas Trisakti)
+* **Binti Solihah** - `binti.solihah@trisakti.ac.id` (Universitas Trisakti)
+* **Abdul Rochman** - `abdul.rochman@trisakti.ac.id` (Universitas Trisakti)
+* **Dewi Nasien** - `dewi.nasien@lecturer.pelitaindonesia.ac.id` (Institut Bisnis dan Teknologi Pelita Indonesia)
 
-Department of Informatics, Faculty of Industrial Technology, Universitas Trisakti, Jakarta, Indonesia.
+1. Department of Informatics, Faculty of Industrial Technology, Universitas Trisakti, Jakarta, Indonesia.
+2. Department of Informatics, Institut Bisnis dan Teknologi Pelita Indonesia, Pekanbaru, Indonesia.
