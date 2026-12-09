@@ -1,0 +1,1236 @@
+{
+  "sensor_dataset_sha256": "30fc8f0fbf9b39c4ef5a55a1d6a7539935d646d129972d91a1d905fdb7708712",
+  "anomaly_detection": {
+    "overall_wc": {
+      "by_strategy": {
+        "A": {
+          "N": 166,
+          "param_hits": 151,
+          "param_pct": 90.96,
+          "param_ci95": [
+            85.63,
+            94.45
+          ],
+          "joint_hits": 138,
+          "joint_pct": 83.13,
+          "joint_ci95": [
+            76.7,
+            88.06
+          ]
+        },
+        "B": {
+          "N": 166,
+          "param_hits": 152,
+          "param_pct": 91.57,
+          "param_ci95": [
+            86.34,
+            94.91
+          ],
+          "joint_hits": 150,
+          "joint_pct": 90.36,
+          "joint_ci95": [
+            84.92,
+            93.98
+          ]
+        },
+        "C": {
+          "N": 166,
+          "param_hits": 141,
+          "param_pct": 84.94,
+          "param_ci95": [
+            78.71,
+            89.59
+          ],
+          "joint_hits": 130,
+          "joint_pct": 78.31,
+          "joint_ci95": [
+            71.44,
+            83.9
+          ]
+        }
+      },
+      "param_tests": {
+        "cochran_Q": 6.529411764705882,
+        "p_value": 0.03820817112863016,
+        "pairwise_mcnemar": [
+          {
+            "comparison": "A vs B",
+            "n10": 8,
+            "n01": 9,
+            "chi2": 0.0,
+            "p_raw": 1.0,
+            "rate_diff_pp": -0.6024096385542133,
+            "p_holm": 1.0
+          },
+          {
+            "comparison": "A vs C",
+            "n10": 18,
+            "n01": 8,
+            "chi2": 3.1153846153846154,
+            "p_raw": 0.0775561667436655,
+            "rate_diff_pp": 6.024096385542165,
+            "p_holm": 0.155112333487331
+          },
+          {
+            "comparison": "B vs C",
+            "n10": 18,
+            "n01": 7,
+            "chi2": 4.0,
+            "p_raw": 0.045500263896358445,
+            "rate_diff_pp": 6.626506024096379,
+            "p_holm": 0.13650079168907533
+          }
+        ]
+      },
+      "joint_tests": {
+        "cochran_Q": 12.666666666666666,
+        "p_value": 0.001776103545734378,
+        "pairwise_mcnemar": [
+          {
+            "comparison": "A vs B",
+            "n10": 6,
+            "n01": 18,
+            "chi2": 5.041666666666667,
+            "p_raw": 0.022655844688415527,
+            "rate_diff_pp": -7.2289156626506035,
+            "p_holm": 0.045311689376831055
+          },
+          {
+            "comparison": "A vs C",
+            "n10": 23,
+            "n01": 15,
+            "chi2": 1.2894736842105263,
+            "p_raw": 0.25614496660352326,
+            "rate_diff_pp": 4.81927710843374,
+            "p_holm": 0.25614496660352326
+          },
+          {
+            "comparison": "B vs C",
+            "n10": 27,
+            "n01": 7,
+            "chi2": 10.617647058823529,
+            "p_raw": 0.001120134882711081,
+            "rate_diff_pp": 12.048192771084343,
+            "p_holm": 0.003360404648133243
+          }
+        ]
+      }
+    },
+    "warning": {
+      "by_strategy": {
+        "A": {
+          "N": 82,
+          "param_hits": 74,
+          "param_pct": 90.24,
+          "param_ci95": [
+            81.91,
+            94.97
+          ],
+          "joint_hits": 68,
+          "joint_pct": 82.93,
+          "joint_ci95": [
+            73.36,
+            89.55
+          ]
+        },
+        "B": {
+          "N": 82,
+          "param_hits": 74,
+          "param_pct": 90.24,
+          "param_ci95": [
+            81.91,
+            94.97
+          ],
+          "joint_hits": 73,
+          "joint_pct": 89.02,
+          "joint_ci95": [
+            80.44,
+            94.12
+          ]
+        },
+        "C": {
+          "N": 82,
+          "param_hits": 67,
+          "param_pct": 81.71,
+          "param_ci95": [
+            71.99,
+            88.59
+          ],
+          "joint_hits": 62,
+          "joint_pct": 75.61,
+          "joint_ci95": [
+            65.31,
+            83.62
+          ]
+        }
+      },
+      "param_tests": {
+        "cochran_Q": 5.444444444444445,
+        "p_value": 0.06572852861653047,
+        "pairwise_mcnemar": [
+          {
+            "comparison": "A vs B",
+            "n10": 5,
+            "n01": 5,
+            "chi2": 0.1,
+            "p_raw": 1.0,
+            "rate_diff_pp": 0.0,
+            "p_holm": 1.0
+          },
+          {
+            "comparison": "A vs C",
+            "n10": 10,
+            "n01": 3,
+            "chi2": 2.769230769230769,
+            "p_raw": 0.09228515625,
+            "rate_diff_pp": 8.536585365853666,
+            "p_holm": 0.27685546875
+          },
+          {
+            "comparison": "B vs C",
+            "n10": 10,
+            "n01": 3,
+            "chi2": 2.769230769230769,
+            "p_raw": 0.09228515625,
+            "rate_diff_pp": 8.536585365853666,
+            "p_holm": 0.27685546875
+          }
+        ]
+      },
+      "joint_tests": {
+        "cochran_Q": 7.0,
+        "p_value": 0.0301973834223185,
+        "pairwise_mcnemar": [
+          {
+            "comparison": "A vs B",
+            "n10": 4,
+            "n01": 9,
+            "chi2": 1.2307692307692308,
+            "p_raw": 0.266845703125,
+            "rate_diff_pp": -6.0975609756097615,
+            "p_holm": 0.53369140625
+          },
+          {
+            "comparison": "A vs C",
+            "n10": 14,
+            "n01": 8,
+            "chi2": 1.1363636363636365,
+            "p_raw": 0.28627872467041016,
+            "rate_diff_pp": 7.317073170731703,
+            "p_holm": 0.53369140625
+          },
+          {
+            "comparison": "B vs C",
+            "n10": 14,
+            "n01": 3,
+            "chi2": 5.882352941176471,
+            "p_raw": 0.012725830078125,
+            "rate_diff_pp": 13.414634146341465,
+            "p_holm": 0.038177490234375
+          }
+        ]
+      }
+    },
+    "critical": {
+      "by_strategy": {
+        "A": {
+          "N": 84,
+          "param_hits": 77,
+          "param_pct": 91.67,
+          "param_ci95": [
+            83.78,
+            95.9
+          ],
+          "joint_hits": 70,
+          "joint_pct": 83.33,
+          "joint_ci95": [
+            73.95,
+            89.8
+          ]
+        },
+        "B": {
+          "N": 84,
+          "param_hits": 78,
+          "param_pct": 92.86,
+          "param_ci95": [
+            85.28,
+            96.69
+          ],
+          "joint_hits": 77,
+          "joint_pct": 91.67,
+          "joint_ci95": [
+            83.78,
+            95.9
+          ]
+        },
+        "C": {
+          "N": 84,
+          "param_hits": 74,
+          "param_pct": 88.1,
+          "param_ci95": [
+            79.46,
+            93.4
+          ],
+          "joint_hits": 68,
+          "joint_pct": 80.95,
+          "joint_ci95": [
+            71.28,
+            87.92
+          ]
+        }
+      },
+      "param_tests": {
+        "cochran_Q": 1.625,
+        "p_value": 0.4437473100810798,
+        "pairwise_mcnemar": [
+          {
+            "comparison": "A vs B",
+            "n10": 3,
+            "n01": 4,
+            "chi2": 0.0,
+            "p_raw": 1.0,
+            "rate_diff_pp": -1.1904761904761973,
+            "p_holm": 1.0
+          },
+          {
+            "comparison": "A vs C",
+            "n10": 8,
+            "n01": 5,
+            "chi2": 0.3076923076923077,
+            "p_raw": 0.5810546875,
+            "rate_diff_pp": 3.57142857142857,
+            "p_holm": 1.0
+          },
+          {
+            "comparison": "B vs C",
+            "n10": 8,
+            "n01": 4,
+            "chi2": 0.75,
+            "p_raw": 0.3876953125,
+            "rate_diff_pp": 4.761904761904767,
+            "p_holm": 1.0
+          }
+        ]
+      },
+      "joint_tests": {
+        "cochran_Q": 6.090909090909091,
+        "p_value": 0.04757468221649271,
+        "pairwise_mcnemar": [
+          {
+            "comparison": "A vs B",
+            "n10": 2,
+            "n01": 9,
+            "chi2": 3.272727272727273,
+            "p_raw": 0.0654296875,
+            "rate_diff_pp": -8.333333333333325,
+            "p_holm": 0.147125244140625
+          },
+          {
+            "comparison": "A vs C",
+            "n10": 9,
+            "n01": 7,
+            "chi2": 0.0625,
+            "p_raw": 0.803619384765625,
+            "rate_diff_pp": 2.3809523809523836,
+            "p_holm": 0.803619384765625
+          },
+          {
+            "comparison": "B vs C",
+            "n10": 13,
+            "n01": 4,
+            "chi2": 3.764705882352941,
+            "p_raw": 0.049041748046875,
+            "rate_diff_pp": 10.71428571428571,
+            "p_holm": 0.147125244140625
+          }
+        ]
+      }
+    },
+    "sensor_dependent_T2_T4": {
+      "by_strategy": {
+        "A": {
+          "N": 75,
+          "param_hits": 73,
+          "param_pct": 97.33,
+          "param_ci95": [
+            90.79,
+            99.27
+          ],
+          "joint_hits": 68,
+          "joint_pct": 90.67,
+          "joint_ci95": [
+            81.97,
+            95.41
+          ]
+        },
+        "B": {
+          "N": 75,
+          "param_hits": 71,
+          "param_pct": 94.67,
+          "param_ci95": [
+            87.07,
+            97.91
+          ],
+          "joint_hits": 71,
+          "joint_pct": 94.67,
+          "joint_ci95": [
+            87.07,
+            97.91
+          ]
+        },
+        "C": {
+          "N": 75,
+          "param_hits": 70,
+          "param_pct": 93.33,
+          "param_ci95": [
+            85.32,
+            97.12
+          ],
+          "joint_hits": 65,
+          "joint_pct": 86.67,
+          "joint_ci95": [
+            77.17,
+            92.59
+          ]
+        }
+      },
+      "param_tests": {
+        "cochran_Q": 1.4,
+        "p_value": 0.4965853037914095,
+        "pairwise_mcnemar": [
+          {
+            "comparison": "A vs B",
+            "n10": 3,
+            "n01": 1,
+            "chi2": 0.25,
+            "p_raw": 0.625,
+            "rate_diff_pp": 2.6666666666666727,
+            "p_holm": 1.0
+          },
+          {
+            "comparison": "A vs C",
+            "n10": 5,
+            "n01": 2,
+            "chi2": 0.5714285714285714,
+            "p_raw": 0.453125,
+            "rate_diff_pp": 4.0000000000000036,
+            "p_holm": 1.0
+          },
+          {
+            "comparison": "B vs C",
+            "n10": 5,
+            "n01": 4,
+            "chi2": 0.0,
+            "p_raw": 1.0,
+            "rate_diff_pp": 1.3333333333333308,
+            "p_holm": 1.0
+          }
+        ]
+      },
+      "joint_tests": {
+        "cochran_Q": 2.7,
+        "p_value": 0.2592402606458915,
+        "pairwise_mcnemar": [
+          {
+            "comparison": "A vs B",
+            "n10": 3,
+            "n01": 6,
+            "chi2": 0.4444444444444444,
+            "p_raw": 0.5078125,
+            "rate_diff_pp": -4.0000000000000036,
+            "p_holm": 1.0
+          },
+          {
+            "comparison": "A vs C",
+            "n10": 10,
+            "n01": 7,
+            "chi2": 0.23529411764705882,
+            "p_raw": 0.629058837890625,
+            "rate_diff_pp": 3.9999999999999925,
+            "p_holm": 1.0
+          },
+          {
+            "comparison": "B vs C",
+            "n10": 10,
+            "n01": 4,
+            "chi2": 1.7857142857142858,
+            "p_raw": 0.1795654296875,
+            "rate_diff_pp": 7.9999999999999964,
+            "p_holm": 0.5386962890625
+          }
+        ]
+      }
+    },
+    "sensor_independent_T1_T3": {
+      "by_strategy": {
+        "A": {
+          "N": 91,
+          "param_hits": 78,
+          "param_pct": 85.71,
+          "param_ci95": [
+            77.08,
+            91.46
+          ],
+          "joint_hits": 70,
+          "joint_pct": 76.92,
+          "joint_ci95": [
+            67.28,
+            84.38
+          ]
+        },
+        "B": {
+          "N": 91,
+          "param_hits": 81,
+          "param_pct": 89.01,
+          "param_ci95": [
+            80.94,
+            93.92
+          ],
+          "joint_hits": 79,
+          "joint_pct": 86.81,
+          "joint_ci95": [
+            78.35,
+            92.29
+          ]
+        },
+        "C": {
+          "N": 91,
+          "param_hits": 71,
+          "param_pct": 78.02,
+          "param_ci95": [
+            68.48,
+            85.3
+          ],
+          "joint_hits": 65,
+          "joint_pct": 71.43,
+          "joint_ci95": [
+            61.43,
+            79.69
+          ]
+        }
+      },
+      "param_tests": {
+        "cochran_Q": 6.583333333333333,
+        "p_value": 0.03719181135994632,
+        "pairwise_mcnemar": [
+          {
+            "comparison": "A vs B",
+            "n10": 5,
+            "n01": 8,
+            "chi2": 0.3076923076923077,
+            "p_raw": 0.5810546875,
+            "rate_diff_pp": -3.296703296703296,
+            "p_holm": 0.5810546875
+          },
+          {
+            "comparison": "A vs C",
+            "n10": 13,
+            "n01": 6,
+            "chi2": 1.894736842105263,
+            "p_raw": 0.1670684814453125,
+            "rate_diff_pp": 7.692307692307687,
+            "p_holm": 0.334136962890625
+          },
+          {
+            "comparison": "B vs C",
+            "n10": 13,
+            "n01": 3,
+            "chi2": 5.0625,
+            "p_raw": 0.021270751953125,
+            "rate_diff_pp": 10.989010989010984,
+            "p_holm": 0.063812255859375
+          }
+        ]
+      },
+      "joint_tests": {
+        "cochran_Q": 10.785714285714286,
+        "p_value": 0.004548957728782792,
+        "pairwise_mcnemar": [
+          {
+            "comparison": "A vs B",
+            "n10": 3,
+            "n01": 12,
+            "chi2": 4.266666666666667,
+            "p_raw": 0.03515625,
+            "rate_diff_pp": -9.890109890109889,
+            "p_holm": 0.0703125
+          },
+          {
+            "comparison": "A vs C",
+            "n10": 13,
+            "n01": 8,
+            "chi2": 0.7619047619047619,
+            "p_raw": 0.38331031799316406,
+            "rate_diff_pp": 5.494505494505497,
+            "p_holm": 0.38331031799316406
+          },
+          {
+            "comparison": "B vs C",
+            "n10": 17,
+            "n01": 3,
+            "chi2": 8.45,
+            "p_raw": 0.0025768280029296875,
+            "rate_diff_pp": 15.384615384615385,
+            "p_holm": 0.0077304840087890625
+          }
+        ]
+      }
+    }
+  },
+  "normal_false_alarms": {
+    "A": {
+      "N": 74,
+      "false_alarms": 11,
+      "false_alarm_pct": 14.86,
+      "ci95": [
+        8.51,
+        24.69
+      ]
+    },
+    "B": {
+      "N": 74,
+      "false_alarms": 5,
+      "false_alarm_pct": 6.76,
+      "ci95": [
+        2.92,
+        14.86
+      ]
+    },
+    "C": {
+      "N": 74,
+      "false_alarms": 3,
+      "false_alarm_pct": 4.05,
+      "ci95": [
+        1.39,
+        11.25
+      ]
+    },
+    "tests": {
+      "cochran_Q": 8.666666666666666,
+      "p_value": 0.01312372873694097,
+      "pairwise_mcnemar": [
+        {
+          "comparison": "A vs B",
+          "n10": 7,
+          "n01": 1,
+          "chi2": 3.125,
+          "p_raw": 0.0703125,
+          "rate_diff_pp": 8.108108108108109,
+          "p_holm": 0.140625
+        },
+        {
+          "comparison": "A vs C",
+          "n10": 10,
+          "n01": 2,
+          "chi2": 4.083333333333333,
+          "p_raw": 0.03857421875,
+          "rate_diff_pp": 10.81081081081081,
+          "p_holm": 0.11572265625
+        },
+        {
+          "comparison": "B vs C",
+          "n10": 3,
+          "n01": 1,
+          "chi2": 0.25,
+          "p_raw": 0.625,
+          "rate_diff_pp": 2.7027027027027026,
+          "p_holm": 0.625
+        }
+      ]
+    }
+  },
+  "faithfulness_sensitivity_bounds": {
+    "F_raw": {
+      "by_strategy": {
+        "A": {
+          "N": 240,
+          "mean": 0.2009,
+          "mean_ci95": [
+            0.1732,
+            0.2304
+          ],
+          "median": 0.1188,
+          "median_ci95": [
+            0.0952,
+            0.15
+          ],
+          "iqr": 0.3133,
+          "zero_count": 64,
+          "zero_pct": 26.67,
+          "zero_ci95": [
+            21.47,
+            32.6
+          ],
+          "all_sensor_unsup_count": 2
+        },
+        "B": {
+          "N": 240,
+          "mean": 0.2868,
+          "mean_ci95": [
+            0.2569,
+            0.3174
+          ],
+          "median": 0.2222,
+          "median_ci95": [
+            0.1875,
+            0.2857
+          ],
+          "iqr": 0.3712,
+          "zero_count": 31,
+          "zero_pct": 12.92,
+          "zero_ci95": [
+            9.25,
+            17.75
+          ],
+          "all_sensor_unsup_count": 1
+        },
+        "C": {
+          "N": 240,
+          "mean": 0.3998,
+          "mean_ci95": [
+            0.3676,
+            0.4327
+          ],
+          "median": 0.3417,
+          "median_ci95": [
+            0.3077,
+            0.3913
+          ],
+          "iqr": 0.3714,
+          "zero_count": 14,
+          "zero_pct": 5.83,
+          "zero_ci95": [
+            3.51,
+            9.55
+          ],
+          "all_sensor_unsup_count": 1
+        }
+      },
+      "friedman_chi2": 81.2366737739872,
+      "friedman_p": 2.2891825457095385e-18,
+      "kendall_W": 0.16924307036247335,
+      "wilcoxon_holm": [
+        {
+          "comparison": "A vs B",
+          "W": 8253.0,
+          "p_raw": 1.4793932043941724e-06,
+          "r_rb": -0.3677315559641462,
+          "median_diff": -0.06666666666666667,
+          "median_diff_ci95": [
+            -0.09077380952380953,
+            -0.03802776171197224
+          ],
+          "mean_diff": -0.08591349704856903,
+          "mean_diff_ci95": [
+            -0.12207340584180805,
+            -0.04983548227633819
+          ],
+          "p_holm": 1.6093494997011208e-06
+        },
+        {
+          "comparison": "A vs C",
+          "W": 4356.5,
+          "p_raw": 1.3134887186923125e-19,
+          "r_rb": -0.683106019276232,
+          "median_diff": -0.1982142857142857,
+          "median_diff_ci95": [
+            -0.23431372549019608,
+            -0.15217391304347827
+          ],
+          "mean_diff": -0.19898927931054314,
+          "mean_diff_ci95": [
+            -0.23558724851341892,
+            -0.16193396857647097
+          ],
+          "p_holm": 3.9404661560769374e-19
+        },
+        {
+          "comparison": "B vs C",
+          "W": 8802.5,
+          "p_raw": 8.046747498505604e-07,
+          "r_rb": -0.3704855896445684,
+          "median_diff": -0.09545454545454544,
+          "median_diff_ci95": [
+            -0.125,
+            -0.05092592592592593
+          ],
+          "mean_diff": -0.11307578226197412,
+          "mean_diff_ci95": [
+            -0.1542476696468016,
+            -0.07214404404805548
+          ],
+          "p_holm": 1.6093494997011208e-06
+        }
+      ]
+    },
+    "F_excl_kb_only": {
+      "by_strategy": {
+        "A": {
+          "N": 240,
+          "mean": 0.3548,
+          "mean_ci95": [
+            0.3134,
+            0.3967
+          ],
+          "median": 0.2857,
+          "median_ci95": [
+            0.2361,
+            0.3333
+          ],
+          "iqr": 0.6,
+          "zero_count": 62,
+          "zero_pct": 25.83,
+          "zero_ci95": [
+            20.71,
+            31.72
+          ],
+          "all_sensor_unsup_count": 2
+        },
+        "B": {
+          "N": 240,
+          "mean": 0.4264,
+          "mean_ci95": [
+            0.3889,
+            0.4642
+          ],
+          "median": 0.4118,
+          "median_ci95": [
+            0.3333,
+            0.4545
+          ],
+          "iqr": 0.4822,
+          "zero_count": 30,
+          "zero_pct": 12.5,
+          "zero_ci95": [
+            8.9,
+            17.28
+          ],
+          "all_sensor_unsup_count": 1
+        },
+        "C": {
+          "N": 240,
+          "mean": 0.5096,
+          "mean_ci95": [
+            0.4737,
+            0.5454
+          ],
+          "median": 0.5,
+          "median_ci95": [
+            0.4444,
+            0.5556
+          ],
+          "iqr": 0.4235,
+          "zero_count": 13,
+          "zero_pct": 5.42,
+          "zero_ci95": [
+            3.19,
+            9.05
+          ],
+          "all_sensor_unsup_count": 1
+        }
+      },
+      "friedman_chi2": 33.837183718371705,
+      "friedman_p": 4.491060586966831e-08,
+      "kendall_W": 0.07049413274660772,
+      "wilcoxon_holm": [
+        {
+          "comparison": "A vs B",
+          "W": 9255.0,
+          "p_raw": 0.002153484802983293,
+          "r_rb": -0.23858494446729742,
+          "median_diff": -0.04603174603174601,
+          "median_diff_ci95": [
+            -0.08484848484848484,
+            0.0
+          ],
+          "mean_diff": -0.07161525799335396,
+          "mean_diff_ci95": [
+            -0.1185478133105213,
+            -0.025055418560376953
+          ],
+          "p_holm": 0.0038505145522948164
+        },
+        {
+          "comparison": "A vs C",
+          "W": 6824.5,
+          "p_raw": 1.707131091716059e-09,
+          "r_rb": -0.4631661750245821,
+          "median_diff": -0.18065268065268064,
+          "median_diff_ci95": [
+            -0.24352730602730602,
+            -0.11913521261347348
+          ],
+          "mean_diff": -0.1547355442738065,
+          "mean_diff_ci95": [
+            -0.20145118425234454,
+            -0.10690622664724411
+          ],
+          "p_holm": 5.121393275148177e-09
+        },
+        {
+          "comparison": "B vs C",
+          "W": 9960.5,
+          "p_raw": 0.0019252572761474082,
+          "r_rb": -0.23691871600398376,
+          "median_diff": -0.05902777777777779,
+          "median_diff_ci95": [
+            -0.10357142857142858,
+            0.0
+          ],
+          "mean_diff": -0.08312028628045252,
+          "mean_diff_ci95": [
+            -0.13011941392549947,
+            -0.03606993966805978
+          ],
+          "p_holm": 0.0038505145522948164
+        }
+      ]
+    },
+    "F_credit_upper": {
+      "by_strategy": {
+        "A": {
+          "N": 240,
+          "mean": 0.6864,
+          "mean_ci95": [
+            0.6615,
+            0.7107
+          ],
+          "median": 0.6886,
+          "median_ci95": [
+            0.6667,
+            0.7143
+          ],
+          "iqr": 0.2619,
+          "zero_count": 2,
+          "zero_pct": 0.83,
+          "zero_ci95": [
+            0.23,
+            2.99
+          ],
+          "all_sensor_unsup_count": 2
+        },
+        "B": {
+          "N": 240,
+          "mean": 0.6534,
+          "mean_ci95": [
+            0.6259,
+            0.6804
+          ],
+          "median": 0.6667,
+          "median_ci95": [
+            0.6471,
+            0.7059
+          ],
+          "iqr": 0.3,
+          "zero_count": 0,
+          "zero_pct": 0.0,
+          "zero_ci95": [
+            0.0,
+            1.58
+          ],
+          "all_sensor_unsup_count": 1
+        },
+        "C": {
+          "N": 240,
+          "mean": 0.6343,
+          "mean_ci95": [
+            0.6062,
+            0.6621
+          ],
+          "median": 0.6471,
+          "median_ci95": [
+            0.5904,
+            0.6883
+          ],
+          "iqr": 0.3333,
+          "zero_count": 1,
+          "zero_pct": 0.42,
+          "zero_ci95": [
+            0.07,
+            2.32
+          ],
+          "all_sensor_unsup_count": 1
+        }
+      },
+      "friedman_chi2": 12.653637350705534,
+      "friedman_p": 0.0017877120244511318,
+      "kendall_W": 0.02636174448063653,
+      "wilcoxon_holm": [
+        {
+          "comparison": "A vs B",
+          "W": 10941.5,
+          "p_raw": 0.026560859844575912,
+          "r_rb": 0.16905259160812608,
+          "median_diff": 0.025274725274725296,
+          "median_diff_ci95": [
+            0.0,
+            0.06842105263157894
+          ],
+          "mean_diff": 0.03300776098752851,
+          "mean_diff_ci95": [
+            0.004835964156284029,
+            0.06157781294838311
+          ],
+          "p_holm": 0.053121719689151824
+        },
+        {
+          "comparison": "A vs C",
+          "W": 9475.5,
+          "p_raw": 0.0006631989400843728,
+          "r_rb": 0.26119839382480214,
+          "median_diff": 0.053472222222222254,
+          "median_diff_ci95": [
+            0.0,
+            0.10457516339869277
+          ],
+          "mean_diff": 0.05211863722096011,
+          "mean_diff_ci95": [
+            0.020693305965329718,
+            0.08309281290014753
+          ],
+          "p_holm": 0.0019895968202531186
+        },
+        {
+          "comparison": "B vs C",
+          "W": 11358.5,
+          "p_raw": 0.05683714180797312,
+          "r_rb": 0.14485224920007528,
+          "median_diff": 0.03518518518518518,
+          "median_diff_ci95": [
+            0.00848839269891899,
+            0.07651072124756336
+          ],
+          "mean_diff": 0.019110876233431596,
+          "mean_diff_ci95": [
+            -0.011844098815846693,
+            0.04972030124502484
+          ],
+          "p_holm": 0.05683714180797312
+        }
+      ]
+    }
+  },
+  "prompt_token_audit": {
+    "by_strategy": {
+      "A": {
+        "gen_in_median": 3868.5,
+        "gen_in_p95": 10385.149999999994,
+        "gen_in_max": 12858,
+        "gen_total_max": 13290,
+        "judge_in_median": 4423.5,
+        "judge_in_p95": 11102.899999999998,
+        "judge_in_max": 13520,
+        "judge_gt_4096_pct": 59.58,
+        "judge_gt_8192_pct": 7.5
+      },
+      "B": {
+        "gen_in_median": 2406.5,
+        "gen_in_p95": 4427.25,
+        "gen_in_max": 6316,
+        "gen_total_max": 6753,
+        "judge_in_median": 2855.0,
+        "judge_in_p95": 4958.2,
+        "judge_in_max": 6984,
+        "judge_gt_4096_pct": 15.0,
+        "judge_gt_8192_pct": 0.0
+      },
+      "C": {
+        "gen_in_median": 5242.0,
+        "gen_in_p95": 13070.399999999998,
+        "gen_in_max": 15075,
+        "gen_total_max": 15373,
+        "judge_in_median": 5671.0,
+        "judge_in_p95": 13564.3,
+        "judge_in_max": 15556,
+        "judge_gt_4096_pct": 75.42,
+        "judge_gt_8192_pct": 33.75
+      }
+    },
+    "overall": {
+      "gen_in_median": 3560.0,
+      "gen_in_p95": 11425.749999999995,
+      "gen_in_max": 15075,
+      "judge_in_median": 4096.0,
+      "judge_in_p95": 11954.849999999999,
+      "judge_in_max": 15556,
+      "judge_gt_4096_count": 360,
+      "judge_gt_4096_pct": 50.0,
+      "judge_gt_8192_count": 99,
+      "spearman_judge_tokens_vs_F0": {
+        "rho": -0.04050276498093278,
+        "p": 0.2777621082495558
+      },
+      "spearman_judge_tokens_vs_CU0": {
+        "rho": 0.12059189387167772,
+        "p": 0.001186788868958636
+      }
+    }
+  },
+  "anomaly_spot_check_15": [
+    {
+      "strategy": "A",
+      "sensor_id": "S028",
+      "scenario": "warning",
+      "question_type": "T1",
+      "gt": "water_temp:high",
+      "param_hit": true,
+      "joint_hit": true,
+      "question": "Apa fungsi aerator pada sistem hidroponik NFT?",
+      "answer_snippet": "Aerator itu penting nih di sistem NFT. Fungsinya buat naikin kadar oksigen dalam larutan nutrisi. Soalnya, di NFT akar tanaman tuh nyampein terus ke larutan, jadi gampang kekuranga"
+    },
+    {
+      "strategy": "A",
+      "sensor_id": "S044",
+      "scenario": "critical",
+      "question_type": "T2",
+      "gt": "humidity:high",
+      "param_hit": true,
+      "joint_hit": true,
+      "question": "Ada jamur berbulu putih di daun pakcoy aku dan terasa lembap lengket. Bahaya ga?",
+      "answer_snippet": "Wah, ada jamur berbulu putih di daun pakcoy ya? Lembap dan lengket gitu, bisa jadi itu powdery mildew nih. Lumayan bahaya sih, bisa nyebar dan bikin daun jadi kering, keriting, bah"
+    },
+    {
+      "strategy": "A",
+      "sensor_id": "S036",
+      "scenario": "warning",
+      "question_type": "T3",
+      "gt": "water_temp:high",
+      "param_hit": true,
+      "joint_hit": true,
+      "question": "Uraikan dampak suhu air yang mengalami warning terhadap pertumbuhan dan respons akar tanam",
+      "answer_snippet": "Suhu air 27°C tuh udah masuk kategori warning nih buat NFT. Idealnya, suhu air di NFT itu antara 18-26°C ya. Kalo udah 27°C, ada beberapa dampak yang bisa terjadi ke akar tanaman: "
+    },
+    {
+      "strategy": "A",
+      "sensor_id": "S039",
+      "scenario": "warning",
+      "question_type": "T4",
+      "gt": "ph:high",
+      "param_hit": true,
+      "joint_hit": true,
+      "question": "Selada aku pertumbuhannya agak lambat dan warna daunnya mulai berubah sedikit. Ini kenapa ",
+      "answer_snippet": "Waduh, selada kurang semangat ya? Dari data yang ada, pH larutan nutrisi kamu 6.87, agak tinggi nih idealnya sekitar 5.3-6. TDS 1473 ppm juga lumayan tinggi, apalagi buat selada NF"
+    },
+    {
+      "strategy": "B",
+      "sensor_id": "S021",
+      "scenario": "warning",
+      "question_type": "T1",
+      "gt": "air_temp:low",
+      "param_hit": true,
+      "joint_hit": true,
+      "question": "Apa dampak suhu udara Warning Low pada tanaman?",
+      "answer_snippet": "Suhu udara yang \"Warning Low\" tuh bisa bikin tanaman lo kurang nyaman, ya. Idealnya, suhu untuk sayuran hidroponik itu sekitar 23-26°C. Kalau suhu udara di rumah kaca atau tempat h"
+    },
+    {
+      "strategy": "B",
+      "sensor_id": "S023",
+      "scenario": "warning",
+      "question_type": "T1",
+      "gt": "tds:low",
+      "param_hit": true,
+      "joint_hit": true,
+      "question": "Bagaimana cara membuat pengenceran AB Mix?",
+      "answer_snippet": "Buat larutan AB Mix itu gampang kok. Nih, langkah-langkahnya:  1.  Siapkan air bersih dulu ya, idealnya air sumur atau air PAM yang udah di-filter. 2.  Ikuti takaran yang ada di ke"
+    },
+    {
+      "strategy": "B",
+      "sensor_id": "S053",
+      "scenario": "critical",
+      "question_type": "T2",
+      "gt": "water_temp:high",
+      "param_hit": true,
+      "joint_hit": true,
+      "question": "Pakcoy aku layu padahal air cukup dan akarnya bau busuk berlendir. Kenapa ya?",
+      "answer_snippet": "Wah, pakcoy layu dan akarnya bau busuk berlendir, itu tanda ada masalah serius nih. Berdasarkan data sensor, suhu airnya lagi critical high tuh, 30°C itu udah bikin akar nggak nyam"
+    },
+    {
+      "strategy": "B",
+      "sensor_id": "S042",
+      "scenario": "critical",
+      "question_type": "T3",
+      "gt": "ph:low",
+      "param_hit": true,
+      "joint_hit": true,
+      "question": "Uraikan mengapa stabilitas pH dan konsentrasi nutrisi sangat bergantung pada kapasitas pen",
+      "answer_snippet": "pH lagi kritis rendah nih. TDS normal, suhu air dan udara juga oke, kelembapan juga normal.  Stabilitas pH dan konsentrasi nutrisi itu emang sangat bergantung pada kapasitas penyim"
+    },
+    {
+      "strategy": "B",
+      "sensor_id": "S023",
+      "scenario": "warning",
+      "question_type": "T4",
+      "gt": "tds:low",
+      "param_hit": true,
+      "joint_hit": true,
+      "question": "Selada aku kok daunnya mulai memudar dan kelihatan kurang vigor ya? Tolong bantu cek dong.",
+      "answer_snippet": "TDS-nya warning low nih, bisa jadi itu penyebabnya. Daun selada yang memudar dan kurang vigor itu seringkali indikasi kekurangan nutrisi.   TDS (Total Dissolved Solids) itu nunjuki"
+    },
+    {
+      "strategy": "B",
+      "sensor_id": "S056",
+      "scenario": "critical",
+      "question_type": "T4",
+      "gt": "water_temp:low",
+      "param_hit": true,
+      "joint_hit": true,
+      "question": "Aku cek akar selada aku kok pucat dan nggak aktif ya? Pertumbuhannya juga lambat banget, i",
+      "answer_snippet": "Wah, pucat dan lambat pertumbuhannya tuh bikin khawatir ya. Berdasarkan data sensor, suhu air kamu lagi critical low, nih. Idealnya sih 24-27°C, tapi sekarang kayaknya di bawah itu"
+    },
+    {
+      "strategy": "C",
+      "sensor_id": "S038",
+      "scenario": "warning",
+      "question_type": "T1",
+      "gt": "humidity:low",
+      "param_hit": true,
+      "joint_hit": true,
+      "question": "Apa saja tanaman yang paling cocok untuk NFT?",
+      "answer_snippet": "Berdasarkan deskripsi daun yang layu, ujung menguning, dan batang kurang tegak, kemungkinan besar tanamanmu kekurangan nutrisi atau mengalami masalah kelembapan.  Untuk sistem NFT,"
+    },
+    {
+      "strategy": "C",
+      "sensor_id": "S031",
+      "scenario": "warning",
+      "question_type": "T1",
+      "gt": "tds:high",
+      "param_hit": false,
+      "joint_hit": false,
+      "question": "Apa saja keunggulan dari sistem hidroponik NFT?",
+      "answer_snippet": "Keunggulan sistem hidroponik NFT tuh banyak, nih:     Nutrisi Terkontrol: Nutrisi yang diberikan ke tanaman bisa diatur dengan tepat, jadi penyerapan unsur hara lebih efisien.    B"
+    },
+    {
+      "strategy": "C",
+      "sensor_id": "S059",
+      "scenario": "critical",
+      "question_type": "T3",
+      "gt": "humidity:high",
+      "param_hit": true,
+      "joint_hit": true,
+      "question": "Uraikan gejala visual yang muncul pada tanaman ketika kelembapan berada pada status Critic",
+      "answer_snippet": "Waduh, kondisi tanamannya kurang oke nih. Dari deskripsi yang kamu kasih, ini gejala kelembapan tinggi (Critical High) yang udah mulai parah.     Daun terkulai dan lembap berkilaua"
+    },
+    {
+      "strategy": "C",
+      "sensor_id": "S037",
+      "scenario": "warning",
+      "question_type": "T2",
+      "gt": "water_temp:low",
+      "param_hit": true,
+      "joint_hit": true,
+      "question": "Pakcoy aku pertumbuhannya lambat banget dan akarnya pucat. Kenapa ya?",
+      "answer_snippet": "Akar pucat dan pertumbuhan lambat pada pakcoy kamu kemungkinan besar karena suhu ruang yang terlalu dingin nih. Suhu rendah bisa bikin metabolisme tanaman melambat dan penyerapan n"
+    },
+    {
+      "strategy": "C",
+      "sensor_id": "S046",
+      "scenario": "critical",
+      "question_type": "T3",
+      "gt": "air_temp:high",
+      "param_hit": true,
+      "joint_hit": true,
+      "question": "Terangkan dampak suhu udara yang terlalu tinggi terhadap kondisi tanaman dalam sistem hidr",
+      "answer_snippet": "Suhu udara yang terlalu tinggi itu bahaya banget buat pakcoy di sistem NFT. Dampaknya bisa bikin proses respirasi tanaman meningkat, yang ujung-ujungnya malah nurunin biomassa atau"
+    }
+  ]
+}
