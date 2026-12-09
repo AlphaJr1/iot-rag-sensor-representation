@@ -21,8 +21,13 @@
 \widowpenalty=10000
 \clubpenalty=10000
 
-% Margin per JIKI Guidelines
+% Margin per JIKI Guidelines (single-spaced with subtle breathing room)
 \usepackage[top=3cm,bottom=3cm,left=3cm,right=3cm]{geometry}
+\setlength{\parskip}{4pt plus 1pt minus 0.5pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.12}
 
 % Running Header & Footer per JIKI Guidelines (Double-Blind)
 \usepackage{fancyhdr}
@@ -58,10 +63,10 @@
 \def\footnoterule{\kern-3\p@
   \hrule \@width 2in \kern 2.6\p@}
 \renewcommand\section{\@startsection{section}{1}{\z@}%
-  {1.4ex plus 0.8ex minus 0.3ex}{0.6ex plus 0.3ex minus 0.1ex}%
+  {1.8ex plus 0.8ex minus 0.3ex}{0.8ex plus 0.3ex minus 0.1ex}%
   {\normalfont\normalsize\bfseries}}
 \renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
-  {1.1ex plus 0.6ex minus 0.2ex}{0.4ex plus 0.2ex minus 0.1ex}%
+  {1.4ex plus 0.6ex minus 0.2ex}{0.5ex plus 0.2ex minus 0.1ex}%
   {\normalfont\normalsize\bfseries\itshape}}
 \makeatother
 

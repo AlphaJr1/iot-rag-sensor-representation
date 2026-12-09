@@ -246,13 +246,13 @@ def main():
             p_sect._p.pPr.remove(num_pr)
 
     def add_h1(text):
-        p = add_p(doc, align=WD_ALIGN_PARAGRAPH.LEFT, sp_b=7, sp_a=2.5, keep_with_next=True)
+        p = add_p(doc, align=WD_ALIGN_PARAGRAPH.LEFT, sp_b=9, sp_a=3.5, keep_with_next=True)
         r = p.add_run(text)
         format_run(r, size_pt=10, bold=True)
         return p
 
     def add_h2(text):
-        p = add_p(doc, align=WD_ALIGN_PARAGRAPH.LEFT, sp_b=5, sp_a=2, keep_with_next=True)
+        p = add_p(doc, align=WD_ALIGN_PARAGRAPH.LEFT, sp_b=7, sp_a=2.5, keep_with_next=True)
         r = p.add_run(text)
         format_run(r, size_pt=10, bold=True, italic=True)
         return p
@@ -269,7 +269,7 @@ def main():
         last_p = None
         lines = text.split("\n")
         for idx, line in enumerate(lines):
-            sp_after = 2.5 if idx == len(lines) - 1 else 1.5
+            sp_after = 4.0 if idx == len(lines) - 1 else 2.5
             p = add_p(doc, align=WD_ALIGN_PARAGRAPH.JUSTIFY, sp_b=0, sp_a=sp_after, lsp=1.0)
             add_runs_with_species_italics(p, line, size_pt=10)
             last_p = p
@@ -317,12 +317,12 @@ def main():
         tblPr.append(tblBorders)
         set_table_col_widths(tbl, [61.5, 10.0])
         c0, c1 = tbl.rows[0].cells[0], tbl.rows[0].cells[1]
-        set_cell_margins(c0, top=20, bottom=20, left=10, right=10)
-        set_cell_margins(c1, top=20, bottom=20, left=10, right=10)
+        set_cell_margins(c0, top=28, bottom=28, left=10, right=10)
+        set_cell_margins(c1, top=28, bottom=28, left=10, right=10)
         p0 = c0.paragraphs[0]
         p0.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p0.paragraph_format.space_before = Pt(1)
-        p0.paragraph_format.space_after = Pt(1)
+        p0.paragraph_format.space_before = Pt(2)
+        p0.paragraph_format.space_after = Pt(2)
         for item in runs_spec:
             txt = item[0]
             it = item[1] if len(item) > 1 else True
@@ -332,11 +332,11 @@ def main():
             format_run(r, size_pt=size_pt, italic=it, sub=sub, sup=sup)
         p1 = c1.paragraphs[0]
         p1.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-        p1.paragraph_format.space_before = Pt(1)
-        p1.paragraph_format.space_after = Pt(1)
+        p1.paragraph_format.space_before = Pt(2)
+        p1.paragraph_format.space_after = Pt(2)
         r_num = p1.add_run(f"({eq_num})")
         format_run(r_num, size_pt=9.0, italic=False)
-        add_p(doc, sp_a=1.5)
+        add_p(doc, sp_a=2.5)
 
     def add_figure(img_path, caption, fig_width_mm=71.5, full_width=False):
         if full_width:
@@ -350,11 +350,11 @@ def main():
                 img_path = cand1
             elif os.path.exists(cand2):
                 img_path = cand2
-        p_img = add_p(doc, align=WD_ALIGN_PARAGRAPH.CENTER, sp_b=3, sp_a=1.5, keep_with_next=True)
+        p_img = add_p(doc, align=WD_ALIGN_PARAGRAPH.CENTER, sp_b=5, sp_a=2.0, keep_with_next=True)
         r_img = p_img.add_run()
         r_img.add_picture(img_path, width=Mm(fig_width_mm))
 
-        p_cap = add_p(doc, align=WD_ALIGN_PARAGRAPH.JUSTIFY, sp_b=1.5, sp_a=4.5)
+        p_cap = add_p(doc, align=WD_ALIGN_PARAGRAPH.JUSTIFY, sp_b=2.0, sp_a=5.5)
         r_cap = p_cap.add_run(caption)
         format_run(r_cap, size_pt=8)
         if full_width:
@@ -367,7 +367,7 @@ def main():
             center_cols = set()
         if hdr_rows is None:
             hdr_rows = {0}
-        p_t = add_p(doc, align=WD_ALIGN_PARAGRAPH.JUSTIFY, sp_b=4, sp_a=1.5, keep_with_next=True)
+        p_t = add_p(doc, align=WD_ALIGN_PARAGRAPH.JUSTIFY, sp_b=6, sp_a=2.0, keep_with_next=True)
         r = p_t.add_run(title)
         format_run(r, size_pt=8, bold=True)
 
@@ -387,22 +387,22 @@ def main():
             for c_idx, val in enumerate(row_vals):
                 cell = row.cells[c_idx]
                 cell.text = val
-                set_cell_margins(cell, top=22 if full_width else 18, bottom=22 if full_width else 18, left=28 if full_width else 18, right=28 if full_width else 18)
+                set_cell_margins(cell, top=26 if full_width else 22, bottom=26 if full_width else 22, left=28 if full_width else 18, right=28 if full_width else 18)
                 p = cell.paragraphs[0]
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER if c_idx in center_cols else WD_ALIGN_PARAGRAPH.LEFT
                 p.paragraph_format.space_before = Pt(0)
                 p.paragraph_format.space_after = Pt(0)
-                p.paragraph_format.line_spacing = 0.95
+                p.paragraph_format.line_spacing = 1.0
                 if keep_next_row:
                     p.paragraph_format.keep_with_next = True
                 format_run(p.runs[0], size_pt=font_pt, bold=is_hdr)
 
         if note_text:
-            p_n = add_p(doc, align=WD_ALIGN_PARAGRAPH.JUSTIFY, sp_b=1.5, sp_a=3.5)
+            p_n = add_p(doc, align=WD_ALIGN_PARAGRAPH.JUSTIFY, sp_b=2.0, sp_a=4.5)
             r_n = p_n.add_run(note_text)
             format_run(r_n, size_pt=7.5 if full_width else 7.0, italic=True)
         else:
-            add_p(doc, sp_a=3)
+            add_p(doc, sp_a=4.5)
         if full_width:
             exit_full_width()
 
