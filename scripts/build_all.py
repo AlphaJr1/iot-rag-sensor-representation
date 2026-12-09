@@ -21,7 +21,11 @@ def build_docx():
     print("\n=== Building Word Document & DOCX PDF ===")
     docx_script = os.path.join(BASE_DIR, "scripts", "build_docx.py")
     subprocess.run(["uv", "run", "--with", "python-docx", "python", docx_script], check=True)
-    soffice_bin = shutil.which("soffice")
+    soffice_bin = shutil.which("soffice") or (
+        "/Applications/LibreOffice.app/Contents/MacOS/soffice"
+        if os.path.exists("/Applications/LibreOffice.app/Contents/MacOS/soffice")
+        else None
+    )
     if soffice_bin:
         draft_docx = os.path.join(BASE_DIR, "manuscript", "draft.docx")
         subprocess.run([soffice_bin, "--headless", "--convert-to", "pdf", draft_docx, "--outdir", OUTPUT_DIR], check=True)

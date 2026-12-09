@@ -8,6 +8,8 @@
 \DeclareMathOperator*{\argmin}{arg\,min}
 \DeclareMathOperator*{\argmax}{arg\,max}
 \usepackage{array}
+\usepackage{booktabs}
+\usepackage{multirow}
 \usepackage[english]{babel}
 \usepackage{url}
 \usepackage[bottom]{footmisc}
@@ -22,7 +24,7 @@
 % Margin per JIKI Guidelines
 \usepackage[top=3cm,bottom=3cm,left=3cm,right=3cm]{geometry}
 
-% Running Header & Footer per JIKI Guidelines
+% Running Header & Footer per JIKI Guidelines (Double-Blind)
 \usepackage{fancyhdr}
 \setlength{\headheight}{22pt}
 \pagestyle{fancy}
@@ -38,7 +40,7 @@
 
 \renewcommand{\headrulewidth}{0pt}
 \fancyhead[LE]{\thepage \textbf{\space \textit{Jurnal Ilmu Komputer dan Informasi (Journal of Computer Science and Information),}} \textit{volume xx,} \\ \textit{ \textrm{ } issue x, Month 202x}}
-\fancyhead[LO]{\textit{Author et al. (left it blank for first submission), Sensor Representation Strategies for NFT Hydroponics RAG}}
+\fancyhead[LO]{\textit{Anonymous Author(s) (left blank for double-blind review), Sensor Representation Strategies for NFT Hydroponics RAG}}
 \fancyhead[RO]{\thepage}
 
 % JIKI Section and Caption Formatting
@@ -47,10 +49,10 @@
 \renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
 \renewcommand{\thetable}{\arabic{table}}
 \captionsetup[table]{name=Table,labelsep=period}
-\captionsetup[figure]{name=Fig.,labelsep=period}
+\captionsetup[figure]{name=Figure,labelsep=period}
 
 \usepackage[hidelinks]{hyperref}
-\renewcommand{\UrlBreaks}{\do\-}
+\renewcommand{\UrlBreaks}{\do\-\do\/}
 
 \makeatletter
 \def\footnoterule{\kern-3\p@
@@ -61,28 +63,24 @@
 
 \title{Evaluation of Sensor Representation Strategies in Retrieval-Augmented Generation Assistants for NFT Hydroponics}
 
-\author{\IEEEauthorblockN{Adrian Alfajri\textsuperscript{1}, Binti Solihah\textsuperscript{1}, Abdul Rochman\textsuperscript{1}, Dewi Nasien\textsuperscript{2}}\\[0.6em]
+\author{\IEEEauthorblockN{Anonymous Author(s)\textsuperscript{1} (\textit{left blank for double-blind review})\\\\}
 	\IEEEauthorblockA{
-		\normalfont\small \textsuperscript{1}\,Department of Informatics, Faculty of Industrial Technology, Universitas Trisakti\\
-		Jl. Kyai Tapa No. 1, Grogol, Jakarta Barat, 11440, Indonesia\\[0.3em]
-		\textsuperscript{2}\,Department of Informatics, Institut Bisnis dan Teknologi Pelita Indonesia\\
-		Jl. Jend. Ahmad Yani No. 78--88, Pekanbaru, Riau, 28127, Indonesia\\[0.4em]
-		\textit{E-mail: 064002200009@std.trisakti.ac.id, binti.solihah@trisakti.ac.id,}\\
-		\textit{abdul.rochman@trisakti.ac.id, dewi.nasien@lecturer.pelitaindonesia.ac.id}
+		\normalfont \textsuperscript{1}\,Department, Faculty, University, City, Country (\textit{left blank for double-blind review})\\\\
+		\textit{E-mail: anonymous@institution.edu (\textit{left blank for double-blind review})}
 	}
 }
 
 \twocolumn[
 {\csname @twocolumnfalse\endcsname \maketitle}
-{\csname @twocolumnfalse\endcsname 
+{\csname @twocolumnfalse\endcsname
 	\renewcommand{\abstractname}{Abstract}
 	\begin{abstract}
 		\noindent
-		\normalfont 
-		Smart assistant systems based on Retrieval-Augmented Generation (RAG) for Nutrient Film Technique (NFT) hydroponics require optimal Internet of Things (IoT) sensor telemetry representation strategies prior to query injection. This study evaluates three sensor representation strategies, namely Raw (Strategy A), Rule-Based (Strategy B), and Natural Language (Strategy C), augmented with a curated knowledge base of 75 agronomic documents (4,217 text chunks). The evaluation utilizes 240 questions across three sensor scenarios and four query types to generate 720 responses evaluated automatically using the RAGAS framework. Non-parametric evaluation using Kruskal-Wallis and post-hoc Mann-Whitney U tests confirms statistically significant divergence across strategies ($p < 0.001$). The empirical results demonstrate a distinct performance trade-off: Strategy C achieves the highest factuality with a median Faithfulness of 0.342 and a 5.8\% failure rate, yet suffers from the worst Context Utilization failure rate of 65.0\%. Conversely, Strategy A retains numerical telemetry effectively (median Context Utilization of 0.700, 13.8\% failure rate), but exhibits a high Faithfulness failure rate of 26.7\%. Error analysis reveals two primary failure modes: Knowledge Base Gap and Sensor Context Contamination. Strategy B provides the most balanced production candidate, maintaining low failure rates across both metrics without added computational latency.
+		\normalfont
+		Retrieval-Augmented Generation (RAG) assistants for Nutrient Film Technique (NFT) hydroponics must integrate dynamic Internet of Things (IoT) telemetry with static agronomic literature. This study compares three telemetry representation strategies: Raw numerical pairs (Strategy A), Rule-Based status tags (Strategy B), and LLM-synthesized Natural Language descriptions (Strategy C), over a curated knowledge base of 75 agronomic documents (4,217 chunks). Using a paired design across 240 Indonesian questions, 60 synthetic single-anomaly sensor profiles (normal, warning, critical), and four query types (720 responses), we evaluate RAGAS v0.4.3 Faithfulness (groundedness against retrieved passages) and Context Utilization (rank-weighted precision of retrieved passages relative to the answer). Paired Friedman and Wilcoxon-Holm tests confirm significant divergence across strategies ($p < 0.001$) and reveal two central findings. First, telemetry formatting triggers a groundedness versus retrieval-drift trade-off: Strategy C attains the highest Faithfulness (median 0.342, 5.8\% zero-score failure rate) but incurs severe retrieval drift (Context Utilization median 0.000, 65.0\% failure rate; top-5 Jaccard overlap with A of 0.005), whereas Strategy A achieves the highest Context Utilization (median 0.700, 13.8\% failure rate) with the lowest Faithfulness (median 0.119, 26.7\% failure rate). Second, forensic auditing shows that standard RAGAS scoring penalizes sensor-grounded answers when the sensor block is omitted from evaluated contexts (54.4\% of unsupported claims in Strategy A reference sensor values or parameters). These results motivate query-aware routing and sensor-inclusive evaluation protocols.
 		\\\\
 		\noindent
-		\textbf{Keywords}: \textit{Context Utilization, Faithfulness, IoT, NFT Hydroponics, Retrieval-Augmented Generation} \\\\
+		\textbf{Keywords}: \textit{Context Utilization, Faithfulness, Large Language Models, NFT Hydroponics, Retrieval-Augmented Generation} \\\\
 	\end{abstract}
 }
 ]
@@ -92,362 +90,410 @@
 
 \section{Introduction}
 
-Smart farming applications incorporating Internet of Things (IoT) sensors have become pivotal in optimizing precision agriculture, particularly in Nutrient Film Technique (NFT) hydroponics \cite{alghifary2025optimalisasi, agustian2022nft}. The NFT hydroponic system operates under stringent environmental parameter thresholds, including pH (5.5--6.5), Total Dissolved Solids (TDS, 800--1500 ppm), water temperature (18--24$^\circ$C), ambient temperature (20--30$^\circ$C), and ambient humidity (50--70\%) \cite{pamungkas2021rancang, pertiwi2025application}. Unmitigated deviations from these optimal boundaries directly lead to plant stress, nutrient toxicity, Pythium root rot, or severe crop mortality \cite{alghifary2025optimalisasi}. Developing an intelligent assistant capable of synthesizing dynamic IoT sensor streams with static agronomic knowledge is essential to assist farmers in real-time monitoring and troubleshooting \cite{fanuel2025agriregion, yang2025agrigpt, sharma2026review}.
+Smart farming applications incorporating Internet of Things (IoT) sensors play an important role in precision agriculture, particularly in Nutrient Film Technique (NFT) hydroponics \cite{alghifary2025optimalisasi, agustian2022nft}. An NFT system circulates a thin film of nutrient solution across bare plant roots under tight environmental tolerances. Standard greenhouse agronomy references establish target operating ranges for leafy crops around pH 5.5--6.5, electrical conductivity / Total Dissolved Solids (TDS) of 800--1500 ppm, water temperature of 18--24$^\circ$C, ambient air temperature of 20--30$^\circ$C, and relative humidity of 50--70\% \cite{sonneveld2009plant, resh2022hydroponic}, consistent with Indonesian NFT monitoring deployments \cite{pamungkas2021rancang, pertiwi2025application, alghifary2025optimalisasi}. Sustained deviations from these boundaries induce nutrient lock, physiological wilting, or root-zone pathogen outbreaks such as \textit{Pythium} root rot \cite{resh2022hydroponic, alghifary2025optimalisasi}. An intelligent assistant that synthesizes live IoT telemetry with static agronomic literature can support growers during real-time monitoring and troubleshooting \cite{fanuel2025agriregion, yang2025agrigpt, sharma2026review}.
 
-Large Language Models (LLMs) possess powerful text synthesis capabilities but remain susceptible to hallucinations and lack real-time domain grounding \cite{ji2023survey}. Retrieval-Augmented Generation (RAG) mitigates these limitations by fetching relevant documents from a vector database before generating answers \cite{lewis2020retrieval, gao2023retrieval, sharma2026review}. In IoT-enabled hydroponics, a RAG system must process two heterogeneous data sources: unstructured agronomic literature and dynamic numerical sensor telemetry \cite{hasan2026towards, cheerla2025advancing, chen2024grounding}. Integrating numerical telemetry seamlessly into natural language prompts remains a non-trivial challenge because LLMs often struggle to interpret numerical status bounds accurately without explicit grounding \cite{cheerla2025advancing, sui2024table}.
+Large Language Models (LLMs) offer fluent domain dialogue but remain prone to hallucinations and lack real-time grounding \cite{ji2023survey}. Retrieval-Augmented Generation (RAG) mitigates ungrounded claims by retrieving relevant passages from an external knowledge base before answer generation \cite{lewis2020retrieval, gao2023retrieval, sharma2026review}. In IoT-enabled hydroponics, however, a RAG assistant must jointly process two heterogeneous inputs: unstructured agronomic documents and dynamic numerical sensor streams \cite{hasan2026towards, an2024iotllm, chen2025grounding}. Incorporating raw numerical telemetry directly into natural language prompts is non-trivial because LLMs struggle to reason reliably over threshold bounds and surface number formatting \cite{sui2024table, gruver2023large, sclar2024quantifying}.
 
-This paper addresses this challenge by evaluating three distinct strategies for representing IoT sensor telemetry within a RAG assistant pipeline. Strategy A injects raw numerical key-value pairs directly into the prompt. Strategy B converts numerical telemetry into discrete status categories based on predefined agronomic thresholds. Strategy C employs an auxiliary LLM transformation to convert raw telemetry into descriptive natural language sentences. We systematically analyze the effect of these strategies on two core RAG evaluation metrics, namely Faithfulness and Context Utilization (CU), using the automated RAGAS evaluation framework \cite{es2024ragas, saad2023ares, roychowdhury2024evaluation}.
+This paper investigates how sensor telemetry representation affects both retrieval behavior and answer groundedness in an Indonesian NFT hydroponics RAG assistant. We evaluate three concrete injection strategies: Strategy A (Raw), which injects numerical key-value pairs; Strategy B (Rule-Based), which maps readings into discrete status labels using deterministic agronomic thresholds; and Strategy C (Natural Language), which uses an auxiliary LLM call to translate status labels into qualitative plant-room observations without parameter names or digits. Because the assembled query (sensor block plus user question) drives hybrid retrieval while the sensor block also conditions answer generation, telemetry formatting can shift both which chunks are retrieved and how the generator uses them. We evaluate all 720 paired responses (240 questions $\times$ 3 strategies) using RAGAS v0.4.3 Faithfulness and Context Utilization (CU) \cite{es2024ragas, saad2024ares, roychowdhury2024evaluation}, complemented by a forensic audit of retrieval overlap, answer verbosity, transformation fidelity, and sensor-citation artifacts.
 
-The primary contributions of this work are threefold. First, we construct a sensor-conditioned RAG assistant architecture for NFT hydroponics combining a hybrid vector retriever, Qdrant vector database, and dynamic telemetry injection. Second, we perform a quantitative evaluation of 720 generated responses across three sensor operational states (normal, warning, anomaly) and four query types. Third, we uncover systemic failure patterns, specifically Knowledge Base Gap and Sensor Context Contamination, establishing empirical guidelines for deploying RAG assistants in smart agriculture environments.
+The primary contributions of this work are threefold. First, we implement a sensor-conditioned Indonesian RAG pipeline for NFT hydroponics integrating dense-sparse Reciprocal Rank Fusion (RRF), region-cascade filtering, cross-encoder reranking, and three telemetry formatting modules. Second, we conduct a paired non-parametric evaluation across 240 questions covering three operational states (normal, warning, critical) and four query types (T1--T4), establishing a quantified groundedness versus retrieval-drift trade-off. Third, through forensic RAG auditing, we quantify four failure modes and demonstrate that standard reference-free RAGAS Faithfulness substantially penalizes sensor-grounded answers when the injected sensor block is excluded from evaluated contexts.
 
 \section{Related Work}
 
-\subsection{RAG in Precision Agriculture}
-Retrieval-Augmented Generation has emerged as the dominant architecture for grounding large language models in specialized technical domains \cite{lewis2020retrieval, gao2023retrieval, jeong2024adaptive}. Recent studies in smart agriculture have integrated RAG with domain-specific knowledge bases to answer complex farming queries \cite{fanuel2025agriregion, yang2025agrigpt, hasan2026towards, wu2026crop}. Agricultural LLM frameworks, such as AgriRegion and AgriGPT, demonstrate that augmenting prompts with localized extension manuals significantly reduces domain hallucinations \cite{fanuel2025agriregion, yang2025agrigpt}. Similarly, Crop GraphRAG applies knowledge graphs to track plant pathology \cite{wu2026crop}, while AgriHubi highlights the primacy of document preprocessing quality over raw model parameters \cite{hasan2026towards}. However, existing agricultural assistants primarily focus on static textual documents without incorporating live sensor telemetry streams \cite{wu2026crop, hasan2026towards}.
+\subsection{RAG in Precision Agriculture and IoT Reasoning}
+Retrieval-Augmented Generation has become a standard architecture for grounding LLMs in specialized domains \cite{lewis2020retrieval, gao2023retrieval, jeong2024adaptive}. Recent agricultural systems combine RAG with domain-specific corpora to answer farming queries \cite{fanuel2025agriregion, yang2025agrigpt, hasan2026towards, wu2026crop}. AgriGPT \cite{yang2025agrigpt} and AgriRegion \cite{fanuel2025agriregion} show that localized agronomic manuals reduce domain hallucinations, Crop GraphRAG \cite{wu2026crop} integrates knowledge graphs for pest and disease QA, and AgriHubi \cite{hasan2026towards} evaluates Finnish horticultural QA via iterative human-centric user studies emphasizing preprocessing quality. However, these agricultural RAG systems operate exclusively over static text or graph corpora without live IoT sensor conditioning.
 
-To delineate the structural contribution of this investigation against existing agricultural RAG architectures, Table \ref{tab:gap_analysis} synthesizes a comparative gap analysis. Prior frameworks predominantly operate over static agronomic literature or disease graphs, treating user interactions as text-only QA without exploring sensor representation formats, operational stress resilience, or systemic failure mode diagnosis. To our knowledge, this study is the first to systematically investigate comparative telemetry representation strategies (Raw, Rule-Based, and Natural Language) and benchmark their performance under escalating sensor stress within an IoT-enabled agricultural RAG pipeline.
+Outside agriculture, IoT-LLM \cite{an2024iotllm} preprocesses physical sensor signals and couples them with IoT-oriented RAG for physical-world reasoning, while Penetrative AI \cite{xu2024penetrative} demonstrates that LLMs can interpret both raw and processed IoT sensor patterns depending on task framing. To our knowledge, the present work is the first systematic comparison of telemetry representation strategies (Raw, Rule-Based, and Natural Language) in RAG assistants for NFT hydroponics, benchmarking both operational stress regimes and RAGAS evaluation artifacts. Table \ref{tab:gap_analysis} summarizes the comparative positioning against prior agricultural and IoT-LLM systems.
 
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering
-\caption{Comparative Gap Analysis of Agricultural RAG Systems \medskip}
+\caption{Comparative Gap Analysis of Agricultural and IoT-Enabled LLM/RAG Systems\medskip}
 \label{tab:gap_analysis}
+\normalsize
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{l l l c l l}
-\hline
+\begin{tabular}{@{}l l l c l l@{}}
+\toprule
 \textbf{Study / System} & \textbf{Target Domain} & \textbf{Input Modality} & \textbf{Sensor Rep.} & \textbf{Evaluation Method} & \textbf{Failure Mode Analysis} \\
-\hline
+\midrule
 AgriGPT \cite{yang2025agrigpt} & General Farming & Static Text Manuals & None & Standard QA Accuracy & Not Addressed \\
 AgriRegion \cite{fanuel2025agriregion} & Regional Agronomy & Localized Text Docs & None & Heuristic Expert Review & Not Addressed \\
 Crop GraphRAG \cite{wu2026crop} & Crop Pathology & KG + Text Chunks & None & Graph Retrieval Precision & Partial (Graph Isolated) \\
-AgriHubi \cite{hasan2026towards} & Horticulture QA & Preprocessed Manuals & None & BLEU / ROUGE Metrics & Not Addressed \\
-\textbf{Proposed Work} & \textbf{NFT Hydroponics} & \textbf{Text + IoT Telemetry} & \textbf{Raw, Rule, NL} & \textbf{RAGAS Multi-Scenario ($N=720$)} & \textbf{KB Gap \& Sensor Contamination} \\
-\hline
+AgriHubi \cite{hasan2026towards} & Horticulture QA & Preprocessed Manuals & None & Human-Centric User Studies & Not Addressed \\
+IoT-LLM \cite{an2024iotllm} & General IoT Tasks & Preprocessed IoT + RAG & Preprocessed & Task Reasoning Accuracy & Ablation on Preprocessing \\
+Penetrative AI \cite{xu2024penetrative} & Physical Sensing & Raw vs. Processed Signals & Raw / Text & Signal Interpretation Tasks & Not RAG-Conditioned \\
+\textbf{Proposed Work} & \textbf{NFT Hydroponics} & \textbf{Text + IoT Telemetry} & \textbf{Raw, Rule, NL} & \textbf{Paired RAGAS ($N=720$)} & \textbf{Quantified Taxonomy + Artifact Audit} \\
+\bottomrule
 \end{tabular}%
 }
-\end{table}
+\end{table*}
 
-\subsection{Numerical Telemetry Representation in LLMs}
-Processing structured numerical data alongside unstructured natural language context presents a known challenge in generative AI \cite{cheerla2025advancing, sui2024table, chen2024grounding}. While numerical key-value pairs can be injected directly into prompt templates, language models frequently exhibit hallucinations or fail to reason about threshold bounds when evaluating raw numbers \cite{ji2023survey, sui2024table}. Chen et al. demonstrated that surface format variations can distort attention allocation and trigger lost-in-the-middle phenomena \cite{chen2024grounding}. Intepe et al. showed that converting structured data into natural language prose yields positive regression effects on LLM reasoning \cite{intepe2024evaluating}. Transforming structured data into rule-based categories or narrative text aligns input formatting with pre-training language distributions, thereby improving factual reasoning \cite{sui2024table, cheerla2025advancing, intepe2024evaluating}.
+\subsection{Structured Telemetry Representation in LLMs}
+Injecting structured numeric data alongside unstructured text presents persistent reasoning challenges \cite{sui2024table, fatemi2024talk, cheerla2025advancing}. Sui et al. \cite{sui2024table} and Fatemi et al. \cite{fatemi2024talk} demonstrate that serialization format strongly governs LLM structural comprehension. At the token level, Gruver et al. \cite{gruver2023large} show that standard subword tokenization fragments numerical magnitudes, while Sclar et al. \cite{sclar2024quantifying} quantify substantial LLM sensitivity to minor prompt-formatting changes. Furthermore, long-context studies show that distracting or poorly positioned context degrades attention allocation, as established in the lost-in-the-middle phenomenon \cite{liu2024lost} and contextual normalization analyses \cite{chen2025grounding}. Intepe et al. \cite{intepe2024evaluating} report that converting structured curriculum metadata into natural language prose improves RAG generation quality, motivating our empirical comparison of raw numbers, discrete rules, and prose descriptions in sensor-conditioned RAG.
 
-\subsection{Automated RAG Evaluation Frameworks}
-Evaluating generative QA systems manually is resource-intensive and unscalable. Automated evaluation frameworks, such as RAGAS and ARES, leverage high-capacity judge LLMs to quantify reference-free RAG performance dimensions \cite{es2024ragas, saad2023ares, roychowdhury2024evaluation}. Metrics such as Faithfulness measure factual alignment between answers and context, while Context Utilization measures retrieval efficiency \cite{es2024ragas, saad2023ares}. Roychowdhury et al. noted that domain RAG metric distributions exhibit extreme bimodal clustering, emphasizing the necessity of median statistics and failure rate tracking \cite{roychowdhury2024evaluation}. This study employs RAGAS v0.4.3 with a cross-family judge model (gpt-oss:120b) to establish reproducible benchmarks for sensor-augmented RAG systems without self-enhancement bias.
+\subsection{Automated RAG Evaluation and Judge Limitations}
+Manual evaluation of RAG outputs is costly at scale, leading to widespread adoption of automated LLM-as-a-Judge frameworks such as RAGAS \cite{es2024ragas} and ARES \cite{saad2024ares}. RAGAS Faithfulness decomposes an answer into atomic claims and verifies each against \texttt{retrieved\_contexts}, whereas \texttt{LLMContextPrecisionWithoutReference} (Context Utilization) scores whether retrieved chunks were useful for producing the answer, measuring rank-weighted context precision rather than telemetry retention \cite{es2024ragas}. Roychowdhury et al. \cite{roychowdhury2024evaluation} show that enterprise RAG metrics often exhibit severe bimodal clustering near zero and one, motivating median, interquartile range (IQR), and zero-score failure reporting. Moreover, LLM judges exhibit position, verbosity, and intra-family self-enhancement biases \cite{zheng2023judging, panickssery2024llm}. Using a cross-family judge (\texttt{gpt-oss:120b} evaluating \texttt{gemma4:31b}) mitigates, though does not eliminate, self-enhancement bias \cite{panickssery2024llm}, and evaluating Faithfulness without sensor context introduces construct-validity risks audited directly in this study.
 
 \section{Methodology}
 
-The research workflow consists of five structured stages: agronomic knowledge base construction, telemetry benchmark dataset design, RAG pipeline architecture implementation, sensor representation strategy formulation, and automated quantitative evaluation.
+The experimental workflow comprises five stages: agronomic knowledge base construction, telemetry dataset and query suite design, hybrid retrieval and reranking implementation, sensor representation formatting, and paired quantitative plus forensic evaluation.
 
 \subsection{Agronomic Knowledge Base Construction}
-The knowledge base was constructed from 75 curated agronomic documents and scientific manuals on NFT hydroponics. Document processing utilized Mistral OCR 4 to extract structured text and visual figures. Embedded figures were converted into textual descriptions via a visual proxy pipeline powered by Gemma-4:31b. The resulting Markdown documents were segmented into 4,217 nodes using LlamaIndex's MarkdownNodeParser with a chunk size of 512 tokens and 50-token overlap, preserving context inheritance across document headers and table structures. Dense embeddings were generated using Nomic Embed Text v2 MoE (768 dimensions) and indexed into a local Qdrant vector database (`hidroponik\_nft\_v3`) using Cosine distance, supplemented by Qdrant's sparse IDF index.
+The knowledge base (KB) was compiled from 75 curated Indonesian and English agronomic documents and manuals covering NFT hydroponic system design, water quality management, AB Mix nutrient formulation, pH/EC calibration, and general leafy-crop cultivation. PDF documents were parsed using Mistral OCR 4, and embedded diagrams were converted into textual descriptions via a visual proxy step powered by \texttt{gemma4:31b}. Documents were split at section delimiters into 4,217 chunks targeting 512 tokens with 50-token overlap while preserving header and table context. Chunks were labeled by origin (\texttt{indonesia\_tropical} vs. \texttt{global}), prefixed with \texttt{search\_document: }, embedded into 768-dimensional vectors using Nomic Embed Text v2 MoE \cite{nussbaum2025nomic}, and indexed in Qdrant (\texttt{hidroponik\_nft\_v3}) using Cosine distance. Notably, topical auditing shows that specialized root diseases such as \textit{Pythium} root rot are sparsely represented across the 75 source documents.
 
 \subsection{Telemetry Dataset and Query Taxonomy}
-The sensor dataset comprises 60 telemetry records generated under a fixed random seed (seed 42) using a structured coverage paradigm. To isolate parameter effects, single-parameter anomaly patterns were enforced across 20 normal, 20 warning, and 20 critical records based on agronomic thresholds listed in Table \ref{tab:thresholds}.
+The synthetic sensor dataset contains 60 telemetry profiles generated under random seed 42 (\texttt{step1\_generate\_sensor.py}): 20 \textit{normal}, 20 \textit{warning}, and 20 \textit{critical} records. To isolate individual parameter effects, warning and critical profiles enforce single-parameter anomalies balanced across all five parameters and both deviation directions (2 low and 2 high records per parameter per severity level). Table \ref{tab:thresholds} defines the gapless half-open classification boundaries implemented in \texttt{helpers.py} for leafy NFT crops (primarily lettuce and pakcoy, with water spinach and kailan also appearing in grower queries) \cite{sonneveld2009plant, resh2022hydroponic, pamungkas2021rancang, pertiwi2025application, alghifary2025optimalisasi}.
 
-\begin{table}[htbp]
+\begin{table}[t]
 \centering
-\caption{NFT Hydroponic Sensor Threshold Ranges \medskip}
+\caption{Gapless NFT Hydroponic Sensor Thresholds for Leafy Crops (Adapted from \cite{sonneveld2009plant, resh2022hydroponic, pamungkas2021rancang, pertiwi2025application})\medskip}
 \label{tab:thresholds}
+\normalsize
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{l c c c}
-\hline
-\textbf{Parameter} & \textbf{Crit Low} & \textbf{Warn Low} & \textbf{Normal Range} \\
-\hline
-pH & 3.5--4.9 & 5.0--5.4 & 5.5--6.5 \\
-TDS (ppm) & 200--599 & 600--799 & 800--1500 \\
-W-Temp ($^\circ$C) & 10.0--14.9 & 15.0--17.0 & 18.0--24.0 \\
-A-Temp ($^\circ$C) & 5.0--14.9 & 15.0--19.0 & 20.0--30.0 \\
-Humid (\%) & 20--39 & 40--49 & 50--70 \\
-\hline
-\hline
-\textbf{Parameter} & \textbf{Normal Range} & \textbf{Warn High} & \textbf{Crit High} \\
-\hline
-pH & 5.5--6.5 & 6.6--7.0 & 7.1--8.5 \\
-TDS (ppm) & 800--1500 & 1501--1800 & 1801--2500 \\
-W-Temp ($^\circ$C) & 18.0--24.0 & 25.0--27.0 & 27.1--35.0 \\
-A-Temp ($^\circ$C) & 20.0--30.0 & 31.0--35.0 & 35.1--45.0 \\
-Humid (\%) & 50--70 & 71--85 & 86--100 \\
-\hline
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}l c c c c c@{}}
+\toprule
+\textbf{Param.} & \textbf{Crit Low} & \textbf{Warn Low} & \textbf{Normal} & \textbf{Warn High} & \textbf{Crit High} \\
+\midrule
+pH & $< 5.0$ & $[5.0, 5.5)$ & $[5.5, 6.5]$ & $(6.5, 7.0]$ & $> 7.0$ \\
+TDS (ppm) & $< 600$ & $[600, 800)$ & $[800, 1500]$ & $(1500, 1800]$ & $> 1800$ \\
+W-Temp ($^\circ$C) & $< 15.0$ & $[15.0, 18.0)$ & $[18.0, 24.0]$ & $(24.0, 27.0]$ & $> 27.0$ \\
+A-Temp ($^\circ$C) & $< 15.0$ & $[15.0, 20.0)$ & $[20.0, 30.0]$ & $(30.0, 35.0]$ & $> 35.0$ \\
+Humid (\%) & $< 40$ & $[40, 50)$ & $[50, 70]$ & $(70, 85]$ & $> 85$ \\
+\bottomrule
 \end{tabular}%
 }
 \end{table}
 
-A test suite of 240 evaluation questions was generated following a generate-then-filter workflow across four query types \cite{filice2025generating, fensore2025evaluating}: T1 (Factoid-Direct) encompasses direct factual queries ($\le 8$ words) using precise agronomic terms (e.g., \textit{"What is the recommended pH sensor calibration frequency?"}); T2 (Factoid-Premise) involves factual queries ($\ge 8$ words) initiated by physical crop symptoms without technical jargon (e.g., \textit{"Why are my lettuce roots rotting and brown?"}); T3 (OpenEnded-Direct) comprises open-ended conceptual requests requiring multi-step synthesis of agronomic mechanisms using domain terms; and T4 (OpenEnded-Premise) handles conversational farmer complaints ($\ge 20$ words, $\le 3$ sentences) describing visible crop distress (e.g., \textit{"My pakchoi leaves are yellowing and stems are weak..."}).
+We constructed 240 Indonesian evaluation questions (with English translations presented in this manuscript for readability) following a generate-then-filter workflow \cite{filice2025generating, fensore2025evaluating} using \texttt{gemma4:31b} (temperature 0.7, relaxing retrieval rank or temperature in fallback passes if needed). The taxonomy comprises four non-overlapping query types ($N=60$ each):
+\begin{enumerate}
+\item \textbf{T1 (Factoid-Direct)}: Short factual queries ($\le 8$ words) using technical KB terminology (e.g., \textit{"Berapa lama periode pemantauan parameter kualitas air?"} / \textit{"What is the water quality monitoring period?"}).
+\item \textbf{T2 (Factoid-Premise)}: Symptom-grounded factual queries ($> 8$ words; observed 10--19 words) naming a crop without technical jargon (e.g., \textit{"Pakcoy aku layu, daunnya menguning, dan akarnya coklat. Ada apa ini?"} / \textit{"My pakcoy is wilting, yellowing, and has brown roots. What is going on?"}).
+\item \textbf{T3 (OpenEnded-Direct)}: Multi-step analytical queries using domain terminology (observed 10--18 words).
+\item \textbf{T4 (OpenEnded-Premise)}: Conversational grower complaints ($\le 3$ sentences; observed 11--23 words) describing visible symptoms without technical parameter names.
+\end{enumerate}
+T1 and T3 candidates underwent top-$k$ retrieval verification against their source chunk, while T2 and T4 underwent technical-term blacklist filtering (blocking pH, TDS, EC, ppm, and Indonesian equivalents), minimum word-count validation, and cross-question deduplication. Questions were paired across the 60 sensor profiles in a non-crossed scenario assignment (\textit{normal} $n=74$, \textit{warning} $n=82$, \textit{critical} $n=84$), and crossed identically across Strategies A, B, and C ($240 \times 3 = 720$ responses). Reference \texttt{ground\_truth} answers were synthesized during dataset creation at temperature 0.0, but are not used by the two reference-free RAGAS metrics reported in this study.
 
-Queries underwent four-level organic escalation filtering (retrieval check for T1/T3, technical term blacklist content check for T2/T4). Reference ground truth answers were synthesized using Gemma-4:31b at temperature 0 under sensor-conditioned context constraints.
+\subsection{Hybrid Retrieval, Region Cascade, and Reranking}
+In the deployed pipeline (\texttt{rag\_engine\_v2.py} and \texttt{quick\_wins\_rag.py}), the telemetry block and user question are concatenated as \texttt{combined\_query = sensor\_block + "\textbackslash n\textbackslash n" + question} and passed directly to the hybrid retriever and reranker, while \texttt{sensor\_block} is also injected into the generator prompt (Figure \ref{fig:rag_arch}). Consequently, telemetry formatting affects both document retrieval and response generation.
 
-\subsection{Mathematical Retrieval and Reranking Formulation}
-The hybrid retrieval pipeline combines sparse BM25 keyword search and dense Cosine similarity retrieval inside Qdrant \cite{gao2023retrieval, cheerla2025advancing}. Given a user query $Q$ and candidate document chunk $D$, the BM25 lexical score is computed as:
-\begin{equation}
-\resizebox{0.88\linewidth}{!}{$
-\text{Score}_{\text{BM25}}(D, Q) = \sum\limits_{i=1}^{n} \text{IDF}(q_i) \cdot \frac{f(q_i, D) \cdot (k_1 + 1)}{f(q_i, D) + k_1 \cdot \left(1 - b + b \cdot \frac{|D|}{\text{avgdl}}\right)}
-$}
-\end{equation}
-where $f(q_i, D)$ is term frequency of $q_i$ in $D$, $|D|$ and $\text{avgdl}$ denote document length and average collection length, with calibration hyperparameters $k_1 = 1.2$ and $b = 0.75$.
+\begin{figure*}[t]
+	\centering
+	\includegraphics[width=0.92\linewidth]{pics/rag_architecture.png}
+	\caption{Architecture and data flow of the sensor-conditioned RAG assistant and RAGAS v0.4.3 evaluation pipeline. The telemetry block enters both the hybrid retriever (via \texttt{combined\_query}) and the LLM generator, whereas RAGAS evaluates responses against the top-5 retrieved KB chunks only (sensor block excluded).}
+	\label{fig:rag_arch}
+\end{figure*}
 
-Dense semantic similarity between query embedding vector $\mathbf{q}$ and chunk vector $\mathbf{d}$ generated by Nomic Embed Text v2 MoE with embedding dimension $d = 768$ \cite{chen2024grounding} is formulated via Cosine similarity:
-\begin{equation}
-\resizebox{0.88\linewidth}{!}{$
-\text{Cosine Sim}(\mathbf{q}, \mathbf{d}) = \frac{\mathbf{q} \cdot \mathbf{d}}{\|\mathbf{q}\| \|\mathbf{d}\|} = \frac{\sum_{i=1}^{d} q_i d_i}{\sqrt{\sum_{i=1}^{d} q_i^2} \cdot \sqrt{\sum_{i=1}^{d} d_i^2}}
-$}
-\end{equation}
-
-Retrieved candidates are filtered for diversity using Maximal Marginal Relevance (MMR, $\lambda = 0.7$, top 15 candidates):
+First, sparse lexical retrieval uses \texttt{BM25Okapi} \cite{robertson2009probabilistic} over lowercased regex word tokens (\texttt{\textbackslash w+}) from all 4,217 chunks with default library parameters ($k_1 = 1.5, b = 0.75$):
 \begin{equation}
 \resizebox{0.92\linewidth}{!}{$
-\text{MMR} = \argmax\limits_{d_i \in R \setminus S} \left[ \lambda \text{Sim}_1(d_i, q) - (1-\lambda) \max\limits_{d_j \in S} \text{Sim}_2(d_i, d_j) \right]
+\text{Score}_{\text{BM25}}(D, Q) = \sum_{i=1}^{n} \text{IDF}(q_i) \cdot \frac{f(q_i, D) \cdot (k_1 + 1)}{f(q_i, D) + k_1 \cdot \left(1 - b + b \cdot \frac{|D|}{\text{avgdl}}\right)}
 $}
 \end{equation}
-
-Candidate chunks are then re-ranked using MS-MARCO-MiniLM-L6-v2 cross-encoder \cite{fensore2025evaluating}, which processes query-document pairs $(Q, D)$ jointly through full Transformer self-attention layers:
+Second, dense retrieval computes Cosine similarity \cite{nussbaum2025nomic} between the \texttt{search\_query:}-prefixed 768-dimensional query vector $\mathbf{q}$ and stored document vectors $\mathbf{d}$:
+\begin{equation}
+\text{Cosine Sim}(\mathbf{q}, \mathbf{d}) = \frac{\mathbf{q} \cdot \mathbf{d}}{\|\mathbf{q}\| \|\mathbf{d}\|}
+\end{equation}
+Third, the top $2 \times \text{initial\_k}$ (20) BM25 candidates and 20 dense candidates are fused via Reciprocal Rank Fusion (RRF, $k = 60$) \cite{cormack2009reciprocal}, returning the top \texttt{initial\_k = 10} candidates:
+\begin{equation}
+\text{RRF}(D) = \sum_{r \in \{\text{BM25}, \text{Dense}\}} \frac{1}{k + \text{rank}_r(D)}
+\end{equation}
+A region-gating cascade checks for Indonesian climate or local-crop keywords; when triggered, it filters for \texttt{indonesia\_tropical} chunks first and falls back to global search if no candidate meets the normalized score threshold 0.15 (retaining top-1 fallback if all scores fall below 0.15). Finally, the 10 candidates are re-ranked by \texttt{cross-encoder/ms-marco-MiniLM-L-6-v2} \cite{nogueira2019passage, reimers2019sentence}, extracting the top-5 chunks:
 \begin{equation}
 S_{\text{CE}}(Q, D) = \sigma(W \cdot \text{Transformer}([Q; D]))
 \end{equation}
-extracting the top 5 highest-ranking passages. Fig. \ref{fig:rag_arch} displays the data flow diagram.
-
-\begin{figure}[htbp]
-	\centering
-	\vspace{-0.4em}
-	\includegraphics[width=\linewidth]{pics/rag_architecture.png}
-	\vspace{-0.4em}
-	\caption{Data flow diagram of the proposed sensor-conditioned RAG assistant.}
-	\label{fig:rag_arch}
-\end{figure}
 
 \subsection{Sensor Content Representation Strategies}
-Three sensor representation strategies were formulated for query context injection prior to generator invocation. The concrete prompt injection formats for an identical sensor state are structured as follows: Strategy A (Raw Numerical Telemetry) injects raw key-value pairs directly into the prompt: \texttt{[SENSOR TELEMETRY] pH: 6.14, TDS: 818.0 ppm, Water Temp: 21.3 C, Air Temp: 25.1 C, Humidity: 62.0\%}. Strategy B (Rule-Based Status Tags) converts numerical telemetry into categorical status tags based on agronomic thresholds: \texttt{[SENSOR STATUS] pH: Normal, TDS: Normal, Water Temp: Normal, Air Temp: Normal, Humidity: Normal}. Strategy C (Natural Language Description) employs an auxiliary Gemma-4:31b transformation call to synthesize telemetry into descriptive natural language sentences: ``\textit{[SENSOR CONTEXT] The system indicates optimal water temperature (21.3 C) and pH (6.14), but ambient conditions show mild heat stress.}''
+For an identical sensor reading (e.g., critical profile S042), the three strategies format \texttt{sensor\_block} as follows (English glosses added in parentheses for Strategy C):
+\begin{itemize}
+\item \textbf{Strategy A (Raw)}: Injects raw numeric key-value pairs under the header \texttt{Current sensor readings:}: \texttt{pH: 4.11}, \texttt{TDS: 1044.0 ppm}, \texttt{Water temp: 18.4$^\circ$C}, \texttt{Air temp: 22.4$^\circ$C}, \texttt{Humidity: 56.0\%}.
+\item \textbf{Strategy B (Rule-Based)}: Maps each reading to deterministic threshold labels from Table \ref{tab:thresholds} under \texttt{System status:}: \texttt{pH: Critical Low}, \texttt{TDS: Normal}, \texttt{Water temp: Normal}, \texttt{Air temp: Normal}, \texttt{Humidity: Normal}.
+\item \textbf{Strategy C (Natural Language)}: Passes the Strategy B status labels to an auxiliary \texttt{gemma4:31b} call via Ollama Cloud at \texttt{temperature = 0.0}, generating 2--3 Indonesian sentences describing visible plant-room observations while forbidding parameter names and digits (e.g., \textit{"Tanaman terlihat layu dan warna daunnya mulai menguning tidak sehat. Kondisi ini tampak mengkhawatirkan dan butuh penanganan segera agar tanaman tidak mati."} / \textit{"The plants look wilted and their leaves are turning an unhealthy yellow. This condition looks concerning and needs immediate attention so the plants do not die."}).
+\end{itemize}
 
-\subsection{Step-by-Step RAGAS LLM-as-Judge Computation}
-Automated evaluation was conducted on RAGAS v0.4.3 using gpt-oss:120b as the judge model across all 720 generated responses (240 questions $\times$ 3 strategies) \cite{es2024ragas, saad2023ares}. Because technical domain scores exhibit extreme bimodal clustering \cite{roychowdhury2024evaluation}, median statistics and failure rates ($\le 0.1$) serve as primary evaluation metrics.
+\subsection{Generator, Judge Configuration, and RAGAS Metrics}
+All 720 answers were generated in Indonesian using \texttt{gemma4:31b} via Ollama Cloud (\texttt{temperature = 0.1}, \texttt{top\_p = 0.9}, \texttt{num\_predict = 1024}) with the conversational v2 system prompt (\texttt{rag\_engine\_v2.py}; Appendix A). Automated scoring used RAGAS v0.4.3 default prompts (Faithfulness and \texttt{LLMContextPrecisionWithoutReference}) powered by cross-family judge \texttt{gpt-oss:120b} via Ollama Cloud with the \texttt{JUDGE\_LANGUAGE\_GUARD} instruction prepended to enforce accurate evaluation of Indonesian claims and contexts. Service-side Ollama Cloud defaults were used for \texttt{num\_ctx}, quantization, and reasoning settings because these fields are not exposed by the cloud wrapper. Crucially, \texttt{retrieved\_contexts} passed to RAGAS contained only the top-5 KB chunks and excluded \texttt{sensor\_block}.
 
-Faithfulness measures factual consistency of generated response $A$ against retrieved context $C$ via a two-step process: first, Claim Extraction decomposes $A$ into $m$ standalone factual claims $S = \{s_1, s_2, \dots, s_m\}$; second, NLI Verdict Verification verifies each claim $s_i$ against context $C$, producing binary indicator $v_i \in \{0, 1\}$ (1 if supported, 0 if hallucinated). The Faithfulness score is formulated as:
+Faithfulness ($F$) decomposes response $A$ into $m$ atomic claims and scores binary support $v_i \in \{0,1\}$ against retrieved chunks $C$:
 \begin{equation}
 F = \frac{\sum_{i=1}^{m} v_i}{m}
 \end{equation}
-\textit{Worked-Out Example}: If $A$ contains 4 extracted claims ($m = 4$), and NLI verification yields $v_1=1, v_2=1, v_3=1, v_4=0$, the score is calculated as $F = \frac{1+1+1+0}{4} = 0.750$.
+If $m = 0$, $F$ would be undefined; forensic inspection confirmed $m > 0$ for all 720 responses (0 empty-claim cases and 0 \texttt{NaN} values). Context Utilization ($CU$) evaluates rank-weighted precision across the $K = 5$ retrieved chunks ($v_k \in \{0,1\}$):
+\begin{equation}
+\resizebox{0.92\linewidth}{!}{$
+\text{Precision}@k = \frac{1}{k} \sum_{i=1}^{k} v_i, \qquad CU = \frac{\sum_{k=1}^{K} (\text{Precision}@k \times v_k)}{\sum_{k=1}^{K} v_k}
+$}
+\end{equation}
+When $\sum_{k=1}^{K} v_k = 0$ (no chunk deemed useful), RAGAS assigns $CU = 0.0$, which defines retrieval-miss failure. As a worked example for $K=3$ with $v_1=1, v_2=0, v_3=1$, $\text{Precision}@1 = 1$, $\text{Precision}@2 = 1/2$, $\text{Precision}@3 = 2/3$, yielding $CU = (1 + 2/3)/2 = 0.833$.
 
-Implemented via RAGAS class `LLMContextPrecisionWithoutReference`, Context Utilization ($CU$) evaluates whether retrieved context chunks $c_k \in \{c_1, c_2, \dots, c_K\}$ at rank position $k$ are relevant and attributed in response $A$. For each chunk $c_k$, the judge assigns binary relevance $v_k \in \{0, 1\}$. Precision at rank $k$ ($\text{Precision}@k$) is defined as:
-\begin{equation}
-\text{Precision}@k = \frac{1}{k} \sum_{i=1}^{k} v_i
-\end{equation}
-Context Utilization is calculated as Average Precision ($AP$):
-\begin{equation}
-CU = \frac{\sum_{k=1}^{K} (\text{Precision}@k \times v_k)}{\sum_{k=1}^{K} v_k}
-\end{equation}
-\textit{Worked-Out Example}: For $K = 3$ retrieved chunks with relevance verdicts $v_1 = 1, v_2 = 0, v_3 = 1$: $\text{Precision}@1 = 1/1 = 1.00$; $\text{Precision}@2 = (1+0)/2 = 0.50$; and $\text{Precision}@3 = (1+0+1)/3 = 0.67$. Thus, $CU = \frac{(1.00 \times 1) + (0.50 \times 0) + (0.67 \times 1)}{2} = \frac{1.67}{2} = 0.835$.
+Because distributions are strongly bimodal and zero-inflated \cite{roychowdhury2024evaluation}, we report medians with 10,000-iteration cluster bootstrap 95\% confidence intervals (CIs), IQRs, and exact zero-score failure rates (\texttt{== 0.0}) with Wilson 95\% CIs, alongside ECDF sensitivity checks at $\tau \in \{0.0, 0.1, 0.2, 0.3\}$. Paired inferential tests comprise Friedman tests (Kendall's $W$), Holm-corrected Wilcoxon signed-rank tests with matched-pairs rank-biserial correlation $r_{rb}$ \cite{kerby2014simple}, Cochran's $Q$ with Holm-corrected McNemar tests for zero-score failure rates, Aligned Rank Transform (ART) mixed-effects ANOVA \cite{wobbrock2011aligned}, and two-part hurdle models (cluster-robust logistic on $P(Y=0)$ plus REML linear mixed model on $Y>0$).
 
 \section{Results}
 
-Evaluation across 720 generated responses reveals distinct quantitative performance profiles across the three sensor representation strategies. Table \ref{tab:overall} summarizes overall medians and failure rates, while Fig. \ref{fig:distribution} illustrates score distributions.
+All quantitative results in this section are computed directly from the unified 720-row evaluation artifact (\texttt{results\_final.csv}, SHA-256 \texttt{856b0078...}) and enriched forensic dataset (\texttt{results\_enriched.csv}, SHA-256 \texttt{2aed23de...}).
 
-\subsection{Statistical Hypothesis Testing and Overall Trade-Offs}
-To rigorously evaluate whether performance differences across strategies are statistically meaningful, non-parametric hypothesis testing was conducted. The Kruskal-Wallis test reveals statistically significant divergence across the three strategies for both Faithfulness ($H = 85.39, p < 0.001, \epsilon^2 = 0.116$) and Context Utilization ($H = 125.70, p < 0.001, \epsilon^2 = 0.173$). Post-hoc pairwise Mann-Whitney U tests with Bonferroni correction confirm that all pairwise comparisons are statistically significant ($p < 0.001$). For Faithfulness, Strategy C significantly outperforms Strategy A ($U = 15082.5, p < 0.001, r = 0.476$) and Strategy B ($U = 21142.0, p < 0.001, r = 0.266$). For Context Utilization, Strategy A significantly surpasses Strategy B ($U = 39155.5, p < 0.001, r = -0.360$) and Strategy C ($U = 43918.5, p < 0.001, r = -0.525$).
+\subsection{Overall Performance and Paired Hypothesis Tests}
+Table \ref{tab:overall} summarizes aggregate medians, IQRs, and exact zero-score failure rates (\texttt{== 0.0}), Figure \ref{fig:distribution} displays the bimodal score distributions via bounded raincloud plots, and Table \ref{tab:paired_stats} reports all omnibus and pairwise paired statistical tests.
 
-Across aggregate metrics (Table \ref{tab:overall}), Strategy C (Natural Language) achieves superior factuality, recording a median Faithfulness of 0.342 and an exceptionally low failure rate of 5.8\%. Conversely, Strategy A (Raw) retains numerical telemetry effectively, achieving superior context utilization (median CU 0.700, 13.8\% failure rate), yet suffers from a high Faithfulness failure rate of 26.7\%. Strategy B (Rule-Based) provides a balanced production profile, yielding a Faithfulness failure rate of 12.9\% and a CU failure rate of 21.7\% without auxiliary LLM latency.
-
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering
-\caption{Overall Quantitative Performance of Sensor Representation Strategies \medskip}
+\caption{Overall Performance Across Sensor Representation Strategies ($N=240$ Paired Questions per Strategy)\medskip}
 \label{tab:overall}
-\footnotesize
-\begin{tabular}{c c c c c}
-\hline
-Strategy & Faith. & Fail (\%) & CU & Fail (\%)\\
-\hline
-A (Raw) & 0.170 & 26.7 & 0.700 & 13.8\\
-B (Rule) & 0.280 & 12.9 & 0.443 & 21.7\\
-C (NL) & 0.342 & 5.8 & 0.100 & 65.0\\
-\hline
-\multicolumn{5}{p{0.92\linewidth}}{\scriptsize Faith. = Faithfulness; CU = Context Utilization; Fail = Failure rate ($\le$ 0.1).}
-\end{tabular}
-\end{table}
-
-\begin{figure}[htbp]
-	\centering
-	\includegraphics[width=\linewidth]{pics/faith_cu_distribution.png}
-	\caption{Overall statistical distribution of Faithfulness and Context Utilization (CU) scores across the three sensor representation strategies.}
-	\label{fig:distribution}
-\end{figure}
-
-\subsection{Performance Under Escalating Sensor Stress}
-Evaluating system performance across normal, warning, and critical sensor operational conditions reveals distinct quantitative degradation trajectories across representation strategies (Table \ref{tab:scenarios}, Fig. \ref{fig:scenario_comparison}, Fig. \ref{fig:arrow_plot}, and Fig. \ref{fig:heatmap}). Percentage changes across scenarios in Fig. \ref{fig:heatmap} are calculated from group means relative to the normal baseline to ensure robust comparisons.
-
-As sensor operational stress escalates from normal to critical, Faithfulness medians decrease across all strategies (Table \ref{tab:scenarios}). Strategy C demonstrates notable stability, declining marginally from 0.354 in normal conditions to 0.330 in warning and 0.310 in critical states (a 12.3\% mean drop). In contrast, Strategy A experiences a sharp decline from 0.174 to 0.165 and 0.111 (a 41.1\% mean drop), while Strategy B drops from 0.312 to 0.278 and 0.174 (a 44.2\% mean drop).
-
-Context Utilization exhibits corresponding stress-induced attenuation. Strategy A records median CU scores of 0.750 in normal, 0.680 in warning, and 0.470 in critical conditions (a 37.3\% mean drop). Strategy B records 0.520 in normal, 0.410 in warning, and 0.330 in critical states (a 36.5\% mean drop). Strategy C maintains low CU medians throughout (0.100 in normal, 0.100 in warning, and 0.075 in critical conditions, with a 25.0\% mean drop).
-
-The performance trajectory across sensor stress is mapped in Fig. \ref{fig:arrow_plot} using Euclidean distance $d = \sqrt{(1 - F)^2 + (1 - CU)^2}$ to the ideal coordinate $(1.0, 1.0)$. Under normal conditions, Strategy B achieves the closest proximity to the ideal point ($d = 0.769$), closely followed by Strategy A ($d = 0.777$), with Strategy C positioned further away ($d = 1.188$). Under critical stress, a shift in proximity occurs: Strategy A achieves the shortest distance to ideal ($d = 0.974$), while Strategy B increases to $d = 1.067$ and Strategy C remains at $d = 1.216$.
-
-\begin{figure}[htbp]
-	\centering
-	\includegraphics[width=\linewidth]{pics/scenario_comparison.png}
-	\caption{Comparison of metric medians across normal, warning, and critical sensor operational scenarios.}
-	\label{fig:scenario_comparison}
-\end{figure}
-
-\begin{figure}[htbp]
-	\centering
-	\includegraphics[width=\linewidth]{pics/arrow_plot.png}
-	\caption{Performance trajectory (median) of strategies moving from normal to warning and critical sensor conditions.}
-	\label{fig:arrow_plot}
-\end{figure}
-
-\begin{table}[htbp]
-\centering
-\caption{Metric Medians Across Sensor Operational Scenarios \medskip}
-\label{tab:scenarios}
+\normalsize
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{c c c c}
-\hline
-Metric / Strategy & Normal & Warning & Critical \\
-\hline
-\multicolumn{4}{l}{\textit{Faithfulness (Median)}} \\
-Strategy A (Raw) & 0.174 & 0.165 & 0.111 \\
-Strategy B (Rule) & 0.312 & 0.278 & 0.174 \\
-Strategy C (NL) & 0.354 & 0.330 & 0.310 \\
-\hline
-\multicolumn{4}{l}{\textit{Context Utilization (Median)}} \\
-Strategy A (Raw) & 0.750 & 0.680 & 0.470 \\
-Strategy B (Rule) & 0.520 & 0.410 & 0.330 \\
-Strategy C (NL) & 0.100 & 0.100 & 0.075 \\
-\hline
+\begin{tabular}{@{}l c c c c c c@{}}
+\toprule
+\multirow{2}{*}{\textbf{Strategy}} & \multicolumn{3}{c}{\textbf{Faithfulness}} & \multicolumn{3}{c}{\textbf{Context Utilization (CU)}} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+ & \textbf{Median [95\% CI]} & \textbf{IQR} & \textbf{Fail == 0 (\% [95\% CI])} & \textbf{Median [95\% CI]} & \textbf{IQR} & \textbf{Fail == 0 (\% [95\% CI])} \\
+\midrule
+A (Raw) & 0.119 [0.095, 0.150] & 0.313 & 26.7 [21.5, 32.6] (64/240) & \textbf{0.700} [0.614, 0.756] & 0.583 & \textbf{13.8} [10.0, 18.7] (33/240) \\
+B (Rule-Based) & 0.222 [0.188, 0.286] & 0.371 & 12.9 [9.3, 17.8] (31/240) & 0.333 [0.329, 0.478] & 0.439 & 21.7 [16.9, 27.3] (52/240) \\
+C (Natural Lang.) & \textbf{0.342} [0.308, 0.391] & 0.371 & \textbf{5.8} [3.5, 9.6] (14/240) & 0.000 [0.000, 0.000] & 0.500 & 65.0 [58.8, 70.8] (156/240) \\
+\bottomrule
+\multicolumn{7}{p{0.94\linewidth}}{\scriptsize Note: Medians and 95\% CIs computed via 10,000-iteration cluster bootstrap; failure rate CIs use Wilson score intervals. Means (SD): Faithfulness A = 0.201 (0.227), B = 0.287 (0.243), C = 0.400 (0.258); CU A = 0.623 (0.347), B = 0.411 (0.314), C = 0.249 (0.376).}
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+	\centering
+	\includegraphics[width=0.92\linewidth]{pics/faith_cu_distribution.png}
+	\caption{Bounded raincloud distributions of Faithfulness and Context Utilization scores across the three strategies ($n=240$ per strategy), showing half-violin density, individual non-zero and zero-score observations, interquartile range (IQR), and median.}
+	\label{fig:distribution}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Paired Non-Parametric Omnibus and Post-Hoc Statistical Tests ($N=240$ Paired Questions)\medskip}
+\label{tab:paired_stats}
+\normalsize
+\resizebox{\linewidth}{!}{%
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l l r r l c@{}}
+\toprule
+\textbf{Metric / Scope} & \textbf{Test} & \textbf{Comparison} & \textbf{Statistic} & \textbf{$p_{\text{Holm}}$} & \textbf{Effect Size} & \textbf{Paired Mean Diff [95\% CI]} \\
+\midrule
+Faithfulness & Friedman & A vs. B vs. C & $\chi^2_F = 81.24$ & $2.29 \times 10^{-18}$ & $W = 0.169$ & -- \\
+Faithfulness & Wilcoxon & A vs. B & $W = 8252.5$ & $1.61 \times 10^{-6}$ & $r_{rb} = -0.368$ & $-0.086$ [$-0.122, -0.050$] \\
+Faithfulness & Wilcoxon & A vs. C & $W = 4356.0$ & $3.92 \times 10^{-19}$ & $r_{rb} = -0.683$ & $-0.199$ [$-0.236, -0.162$] \\
+Faithfulness & Wilcoxon & B vs. C & $W = 8802.5$ & $1.61 \times 10^{-6}$ & $r_{rb} = -0.370$ & $-0.113$ [$-0.154, -0.072$] \\
+Faith. Fail ($==0$) & Cochran's $Q$ & A vs. B vs. C & $Q = 42.15$ & $7.03 \times 10^{-10}$ & Range $= 20.8$ pp & -- \\
+Faith. Fail ($==0$) & McNemar & A vs. B & $\chi^2 = 14.03$ & $3.60 \times 10^{-4}$ & $\Delta = +13.8$ pp & Disc. $b=53, c=20$ \\
+Faith. Fail ($==0$) & McNemar & A vs. C & $\chi^2 = 35.31$ & $8.44 \times 10^{-9}$ & $\Delta = +20.8$ pp & Disc. $b=59, c=9$ \\
+Faith. Fail ($==0$) & McNemar & B vs. C & $\chi^2 = 5.95$ & $0.0147$ & $\Delta = +7.1$ pp & Disc. $b=30, c=13$ \\
+\midrule
+Context Util. & Friedman & A vs. B vs. C & $\chi^2_F = 96.79$ & $9.59 \times 10^{-22}$ & $W = 0.202$ & -- \\
+Context Util. & Wilcoxon & A vs. B & $W = 4862.0$ & $4.87 \times 10^{-13}$ & $r_{rb} = +0.577$ & $+0.213$ [$+0.162, +0.263$] \\
+Context Util. & Wilcoxon & A vs. C & $W = 2830.0$ & $9.12 \times 10^{-21}$ & $r_{rb} = +0.749$ & $+0.374$ [$+0.313, +0.434$] \\
+Context Util. & Wilcoxon & B vs. C & $W = 6298.5$ & $8.45 \times 10^{-7}$ & $r_{rb} = +0.398$ & $+0.161$ [$+0.102, +0.221$] \\
+CU Fail ($==0$) & Cochran's $Q$ & A vs. B vs. C & $Q = 155.66$ & $1.58 \times 10^{-34}$ & Range $= 51.3$ pp & -- \\
+CU Fail ($==0$) & McNemar & A vs. B & $\chi^2 = 5.89$ & $0.0152$ & $\Delta = -7.9$ pp & Disc. $b=18, c=37$ \\
+CU Fail ($==0$) & McNemar & A vs. C & $\chi^2 = 104.08$ & $5.82 \times 10^{-24}$ & $\Delta = -51.3$ pp & Disc. $b=10, c=133$ \\
+CU Fail ($==0$) & McNemar & B vs. C & $\chi^2 = 75.78$ & $6.35 \times 10^{-18}$ & $\Delta = -43.3$ pp & Disc. $b=18, c=122$ \\
+\midrule
+Euclidean $d_i$ & Friedman & A vs. B vs. C & $\chi^2_F = 12.96$ & $0.00153$ & $W = 0.027$ & -- \\
+Euclidean $d_i$ & Wilcoxon & A vs. B & $W = 12735.5$ & $0.235$ & $r_{rb} = -0.089$ & $-0.022$ [$-0.063, +0.019$] \\
+Euclidean $d_i$ & Wilcoxon & A vs. C & $W = 10126.0$ & $5.04 \times 10^{-4}$ & $r_{rb} = -0.282$ & $-0.085$ [$-0.129, -0.039$] \\
+Euclidean $d_i$ & Wilcoxon & B vs. C & $W = 11423.5$ & $0.0128$ & $r_{rb} = -0.203$ & $-0.062$ [$-0.111, -0.014$] \\
+\bottomrule
+\multicolumn{7}{p{0.94\linewidth}}{\scriptsize Note: Matched-pairs rank-biserial correlation $r_{rb}$ \cite{kerby2014simple} is positive when the first-named strategy exceeds the second. Paired median differences (and 95\% CIs) for Faithfulness: A vs. B $-0.067$ [$-0.091, -0.038$], A vs. C $-0.198$ [$-0.234, -0.152$], B vs. C $-0.095$ [$-0.125, -0.051$]; for CU: A vs. B $+0.208$ [$+0.117, +0.285$], A vs. C $+0.430$ [$+0.310, +0.500$], B vs. C $+0.200$ [$+0.027, +0.250$]. Double hyphen (--) indicates omnibus test.}
+\end{tabular}%
+}
+\end{table*}
+
+Friedman tests confirm highly significant paired differences across strategies for both Faithfulness ($\chi^2_F = 81.24, p = 2.29 \times 10^{-18}, W = 0.169$) and Context Utilization ($\chi^2_F = 96.79, p = 9.59 \times 10^{-22}, W = 0.202$). All six pairwise Wilcoxon signed-rank comparisons remain significant after Holm correction ($p_{\text{Holm}} \le 1.61 \times 10^{-6}$). Strategy C achieves the highest Faithfulness (median 0.342, 5.8\% failure rate), outperforming Strategy B (median 0.222, 12.9\%, $r_{rb} = -0.370$) and Strategy A (median 0.119, 26.7\%, $r_{rb} = -0.683$). Conversely, Strategy A achieves the highest Context Utilization (median 0.700, 13.8\% failure rate), substantially exceeding Strategy B (median 0.333, 21.7\%, $r_{rb} = +0.577$) and Strategy C (median 0.000, 65.0\% failure rate, $r_{rb} = +0.749$). Cochran's $Q$ and all pairwise McNemar-Holm tests confirm significant divergence in zero-score failure rates on both metrics. As illustrated by the ECDF curves in Figure \ref{fig:ecdf}, varying the failure cutoff across $\tau \in \{0.0, 0.1, 0.2, 0.3\}$ preserves identical strategy rank orderings: cumulative failure at $\tau = 0.3$ rises to 73.8\% (A), 59.2\% (B), and 42.9\% (C) for Faithfulness, and 20.4\% (A), 38.8\% (B), and 67.9\% (C) for Context Utilization.
+
+\begin{figure*}[t]
+	\centering
+	\includegraphics[width=0.92\linewidth]{pics/ecdf_sensitivity.png}
+	\caption{Empirical cumulative distribution functions (ECDF) for Faithfulness and Context Utilization showing failure-rate stability across sensitivity thresholds $\tau = 0.0, 0.1, 0.2, 0.3$.}
+	\label{fig:ecdf}
+\end{figure*}
+
+\subsection{Performance Under Escalating Sensor Scenarios}
+Table \ref{tab:scenarios} and Figure \ref{fig:scenario_comparison} present performance stratified by sensor scenario (\textit{normal} $n=74$, \textit{warning} $n=82$, \textit{critical} $n=84$). Because normal baseline medians for Strategy C's Context Utilization equal 0.000, percentage changes from \textit{normal} are reported transparently on group \textbf{means} alongside absolute \textbf{median} shifts.
+
+\begin{table}[t]
+\centering
+\caption{Per-Scenario Performance Across Normal ($n=74$), Warning ($n=82$), and Critical ($n=84$) Telemetry\medskip}
+\label{tab:scenarios}
+\normalsize
+\resizebox{\linewidth}{!}{%
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+\textbf{Metric / Strategy} & \textbf{Normal} & \textbf{Warning} & \textbf{Critical} & \textbf{Mean $\Delta\%$ (Cr/Nm)} \\
+\midrule
+\multicolumn{5}{l}{\textit{Faithfulness: Median (Mean)}} \\
+Strategy A (Raw) & 0.231 (0.280) & 0.100 (0.166) & 0.080 (0.165) & $-41.1\%$ \\
+Strategy B (Rule) & 0.354 (0.398) & 0.167 (0.252) & 0.167 (0.222) & $-44.2\%$ \\
+Strategy C (NL) & 0.359 (0.428) & 0.351 (0.399) & 0.308 (0.376) & $-12.3\%$ \\
+\midrule
+\multicolumn{5}{l}{\textit{Context Utilization: Median (Mean)}} \\
+Strategy A (Raw) & 0.888 (0.773) & 0.517 (0.542) & 0.679 (0.570) & $-26.2\%$ \\
+Strategy B (Rule) & 0.583 (0.531) & 0.250 (0.334) & 0.333 (0.379) & $-28.7\%$ \\
+Strategy C (NL) & 0.000 (0.311) & 0.000 (0.209) & 0.000 (0.235) & $-24.5\%$ \\
+\midrule
+\multicolumn{5}{l}{\textit{Per-Response Euclidean Distance $d_i$: Median [IQR]}} \\
+Strategy A (Raw) & 0.810 [0.286] & 1.005 [0.334] & 0.996 [0.221] & -- \\
+Strategy B (Rule) & 0.789 [0.443] & 1.080 [0.300] & 1.099 [0.365] & -- \\
+Strategy C (NL) & 1.034 [0.365] & 1.118 [0.248] & 1.084 [0.312] & -- \\
+\bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure*}[t]
 	\centering
-	\includegraphics[width=\linewidth]{pics/dual_heatmap_scenario.png}
-	\caption{Percentage performance decrease in Faithfulness and Context Utilization relative to normal sensor conditions.}
-	\label{fig:heatmap}
+	\includegraphics[width=0.92\linewidth]{pics/scenario_comparison.png}
+	\caption{Scenario-stratified score distributions (bounded violin density, median, and 95\% bootstrap CI) across Normal ($n=74$), Warning ($n=82$), and Critical ($n=84$) conditions.}
+	\label{fig:scenario_comparison}
+\end{figure*}
+
+Across scenarios, Faithfulness declines from \textit{normal} to \textit{critical} in all strategies: mean Faithfulness drops by 41.1\% in Strategy A (0.280 to 0.165; median 0.231 to 0.080, $-65.3\%$) and 44.2\% in Strategy B (0.398 to 0.222; median 0.354 to 0.167, $-52.9\%$), compared with 12.3\% in Strategy C (0.428 to 0.376; median 0.359 to 0.308, $-14.2\%$). Mean Context Utilization drops by 26.2\% in A (0.773 to 0.570), 28.7\% in B (0.531 to 0.379), and 24.5\% in C (0.311 to 0.235), while C's median CU stays at 0.000 in every scenario.
+
+ART mixed-effects ANOVA \cite{wobbrock2011aligned} confirms significant main effects of \textit{scenario} ($F(2,237)=12.26, p=8.61 \times 10^{-6}, \eta_p^2=0.094$) and \textit{strategy} ($F(2,474)=19.45, p=7.64 \times 10^{-9}$) on Faithfulness, and likewise on Context Utilization (\textit{scenario} $F=15.85, p=3.48 \times 10^{-7}$; \textit{strategy} $F=35.38, p=4.78 \times 10^{-15}$). However, the rank-based strategy $\times$ scenario interaction does not reach significance at $\alpha=0.05$ for Faithfulness ($F(4,474)=2.27, p=0.0610$) or CU ($F(4,474)=2.26, p=0.0616$), whereas the two-part hurdle zero-inflation logistic component detects a significant strategy $\times$ scenario interaction on $P(CU=0)$ (Wald $\chi^2=10.62, p=0.0312$), reflecting sharper zero-CU escalation under stress for A (1.4\% normal to 19.5\%/19.0\% warning/critical) and B (13.5\% to 28.0\%/22.6\%) relative to C's already saturated failure floor (62.2\% to 69.5\%/63.1\%).
+
+Evaluating joint proximity to the ideal coordinate $(1.0, 1.0)$ via per-response Euclidean distance $d_i = \sqrt{(1 - F_i)^2 + (1 - CU_i)^2}$ (Figure \ref{fig:arrow_plot}) reveals a significant strategy $\times$ scenario interaction (ART $F(4,474)=3.78, p=0.00488, \eta_p^2=0.031$). Under \textit{normal} telemetry, Strategy B (0.789) and Strategy A (0.810) do not differ significantly ($p_{\text{Holm}}=0.971$), and both are significantly closer to $(1,1)$ than Strategy C (1.034, $p_{\text{Holm}} < 0.001$). Under \textit{warning} and \textit{critical} stress, A and B degrade toward $d_i \approx 1.00$--$1.10$, eliminating overall strategy differences within \textit{warning} (Friedman $p=0.209$) and \textit{critical} (Friedman $p=0.547$) subsets.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=\linewidth]{pics/arrow_plot.png}
+	\caption{Median strategy trajectory across Normal (Nm), Warning (Wn), and Critical (Cr) scenarios, annotated with per-response Euclidean distance (median [IQR]) to the ideal coordinate $(1.0, 1.0)$.}
+	\label{fig:arrow_plot}
 \end{figure}
 
-\subsection{Performance Breakdown Across Farmer Query Taxonomy}
-Analyzing metric distributions across the four question types (T1 to T4) highlights structural interactions between query complexity and sensor representation strategies (Table \ref{tab:query_breakdown}).
+\subsection{Performance Across Farmer Query Taxonomy (T1--T4)}
+Table \ref{tab:query_breakdown} reports metric medians, IQRs, and zero-score failure rates across T1--T4 ($n=60$ paired questions per type). Context Utilization exhibits a highly significant \texttt{strategy x question\_type} interaction (ART $F(6,472)=6.38, p=1.80 \times 10^{-6}, \eta_p^2=0.075$; hurdle zero-logistic Wald $\chi^2=103.79, p=4.05 \times 10^{-20}$). Strategy A attains its highest Context Utilization on symptom-based queries T2 (0.804, 0.0\% failure) and T4 (0.888, 3.3\% failure), whereas its CU drops on abstract T1 queries (0.408, 30.0\% failure). Conversely, Strategy C suffers 0.000 median CU across T2 (56.7\% failure), T3 (78.3\% failure), and T4 (75.0\% failure), with T1 reaching median 0.100 (50.0\% failure). Strategy B is not invariant across types: its CU median shifts from 0.200 on T1 (33.3\% failure) to 0.583 on T4 (15.0\% failure), while its Faithfulness ranges from 0.190 (T2) to 0.286 (T1). For Faithfulness, the rank-based \texttt{strategy x question\_type} interaction is non-significant ($F(6,472)=1.08, p=0.373$), though the hurdle zero-logistic interaction is significant ($\chi^2=100.87, p=1.66 \times 10^{-19}$) because Strategy C records 0.0\% zero-Faithfulness failures on T2 and T4 compared with 35.0\% and 21.7\% for Strategy A.
 
-On T1 (Factoid-Direct) queries, Strategy C achieves near-perfect factuality (median Faithfulness 0.833) because direct technical terms align cleanly with retrieved knowledge base passages. However, on T4 (OpenEnded-Premise) conversational complaints, Strategy C's Faithfulness drops to 0.250 due to severe retrieval neglect: its median Context Utilization collapses to 0.000, driven by an extreme zero-retrieval failure rate of 75.0\% ($CU = 0.000$ in 45 of 60 cases). Conversely, Strategy A exhibits severe attention distortion on T4 complaints, as raw numerical strings (`pH: 6.31`) pollute long conversational prompts and trigger hallucinations ($F = 0.083$). Strategy B maintains consistent performance across both factoid (T1/T3) and symptom-based (T2/T4) queries.
-
-\begin{table}[htbp]
+\begin{table}[t]
 \centering
-\caption{Metric Breakdown Across Farmer Query Taxonomy T1--T4 \medskip}
+\caption{Metric Breakdown Across Query Taxonomy T1--T4 ($n=60$ Paired Questions per Type)\medskip}
 \label{tab:query_breakdown}
+\normalsize
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{c c c c c c}
-\hline
-Strategy & Metric & T1 (Fact) & T2 (Symp) & T3 (Open) & T4 (Comp) \\
-\hline
-Strategy A & Faith. & 0.333 & 0.167 & 0.250 & 0.083 \\
-(Raw) & CU & 0.833 & 0.700 & 0.750 & 0.500 \\
-\hline
-Strategy B & Faith. & 0.417 & 0.250 & 0.333 & 0.167 \\
-(Rule) & CU & 0.600 & 0.450 & 0.500 & 0.333 \\
-\hline
-Strategy C & Faith. & 0.833 & 0.333 & 0.500 & 0.250 \\
-(NL) & CU & 0.200 & 0.050 & 0.100 & 0.000 \\
-\hline
-\multicolumn{6}{p{0.92\linewidth}}{\scriptsize Faith. = Faithfulness (median); CU = Context Utilization (median). For Strategy C on T4 queries, the median CU of 0.000 reflects a 75.0\% zero-retrieval failure rate ($CU = 0.000$ in 45/60 cases).}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}l c c c c c@{}}
+\toprule
+\textbf{Strategy} & \textbf{Metric} & \textbf{T1 (Fact)} & \textbf{T2 (Symp)} & \textbf{T3 (Open)} & \textbf{T4 (Comp)} \\
+\midrule
+A (Raw) & Faith. & 0.174 (26.7) & 0.089 (35.0) & 0.193 (23.3) & 0.108 (21.7) \\
+ & CU & 0.408 (30.0) & 0.804 (0.0) & 0.558 (21.7) & 0.888 (3.3) \\
+\midrule
+B (Rule) & Faith. & 0.286 (16.7) & 0.190 (10.0) & 0.222 (11.7) & 0.226 (13.3) \\
+ & CU & 0.200 (33.3) & 0.500 (11.7) & 0.333 (26.7) & 0.583 (15.0) \\
+\midrule
+C (NL) & Faith. & 0.333 (10.0) & 0.304 (0.0) & 0.472 (13.3) & 0.362 (0.0) \\
+ & CU & 0.100 (50.0) & 0.000 (56.7) & 0.000 (78.3) & 0.000 (75.0) \\
+\bottomrule
+\multicolumn{6}{p{0.96\linewidth}}{\scriptsize Note: Values denote Median (Fail == 0 \%).}
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Forensic Audit of Retrieval, Verbosity, Sensor Artifacts, and Failure Modes}
+Forensic auditing of \texttt{results\_enriched.csv} yields five mechanistic findings:
+
+\begin{enumerate}
+\item \textbf{Top-5 Retrieval Overlap}: Across all 240 paired questions, identical top-5 \texttt{retrieved\_contexts} across A, B, and C occur 0 times (0.00\%, both ordered and set-wise). Pairwise Jaccard similarity is low between A and B (mean 0.0948, median 0.1111; extrapolated RBO $p=0.9$ mean 0.1368) and B and C (Jaccard mean 0.0354, median 0.0000; RBO 0.0434), and collapses nearly to zero between A and C (Jaccard mean 0.0046, median 0.0000; RBO 0.0056). This confirms that telemetry text inside \texttt{combined\_query} heavily alters retrieved passages.
+\item \textbf{Verbosity and Claim Count}: Strategy A generates the longest responses (mean 184.4 words, SD 76.8; mean 18.6 atomic claims $m$) compared with Strategy B (137.4 words, SD 52.7; $m = 15.4$) and Strategy C (140.9 words, SD 54.0; $m = 14.2$). Across all 720 responses, Faithfulness correlates negatively with claim count $m$ (Spearman $\rho = -0.223, p = 1.42 \times 10^{-9}$) and word count ($\rho = -0.145, p = 9.71 \times 10^{-5}$), whereas Context Utilization correlates positively with word count ($\rho = +0.330, p = 9.07 \times 10^{-20}$). Overall Faithfulness and CU are uncorrelated ($\rho = -0.011, p = 0.762$).
+\item \textbf{Sensor-Dependency Stratification}: Linguistic classification of grower observational markers partitions the 240 pairs into \texttt{sensor\_dependent} ($N=120$, 100\% concordant with T2+T4) and \texttt{sensor\_independent} ($N=120$, 100\% concordant with T1+T3) subsets. On \texttt{sensor\_dependent} queries, Strategy A attains CU median 0.850 (1.7\% failure) vs. C's 0.000 (65.8\% failure; Friedman $p = 8.04 \times 10^{-16}, W = 0.290$), while C leads Faithfulness (0.327, 0.0\% fail vs. A's 0.098, 28.3\% fail; $p = 3.64 \times 10^{-14}, W = 0.258$). On \texttt{sensor\_independent} queries, overall strategy differences persist ($p < 10^{-5}$) but shrink ($W = 0.107$ for F, $0.126$ for CU), and A vs. B Faithfulness is non-significant ($p_{\text{Holm}} = 0.166$).
+\item \textbf{Strategy C Transformation Fidelity}: Across 240 rows (167 unique NL texts), Strategy C exhibits 0\% numeric digits, \%, $^\circ$C, pH, TDS, EC, or ppm leaks. However, the Indonesian parameter word \textit{suhu} (temperature) leaks in 20/240 (8.3\%, 15 sensors) and \textit{kelembapan} (humidity) in 1/240 (0.4\%, S058). More importantly, while 100.0\% (74/74) of \textit{normal} texts use healthy posture framing without stress cues, 89.0\% (73/82) of \textit{warning} texts and 73.8\% (62/84) of \textit{critical} texts exhibit mixed healthy-plus-stress framing (preserving healthy cues like \textit{segar}/\textit{kokoh} alongside stress cues).
+\item \textbf{RAGAS Sensor-Citation Artifact and Failure Taxonomy}: In 0/720 (0.00\%) evaluations did \texttt{retrieved\_contexts} contain \texttt{sensor\_content}. Yet judge Faithfulness reasons reference sensor readings or parameters in 95.0\% (228/240) of Strategy A, 92.1\% (221/240) of Strategy B, and 84.2\% (202/240) of Strategy C responses. Across all \texttt{[NOT SUPPORTED]} verdicts, 54.35\% (1,986/3,654) in Strategy A, 42.99\% (1,150/2,675) in Strategy B, and 24.41\% (518/2,122) in Strategy C concern sensor readings or parameters. Table \ref{tab:taxonomy} quantifies the resulting mutually exclusive failure-mode taxonomy across all 240 paired items per strategy.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Quantified Failure-Mode Taxonomy Across Strategies ($N=240$ per Strategy)\medskip}
+\label{tab:taxonomy}
+\normalsize
+\resizebox{\linewidth}{!}{%
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l c c c@{}}
+\toprule
+\textbf{Failure Mode} & \textbf{Strat. A} & \textbf{Strat. B} & \textbf{Strat. C} \\
+\midrule
+Double Failure ($F=0, CU=0$) & 19 (7.9\%) & 16 (6.7\%) & 11 (4.6\%) \\
+Retrieval Miss Only ($F>0, CU=0$) & 14 (5.8\%) & 36 (15.0\%) & 145 (60.4\%) \\
+Grounding Fail w/ Context ($F=0, CU>0$) & 45 (18.8\%) & 15 (6.3\%) & 3 (1.3\%) \\
+Partial Non-Zero ($F>0, CU>0$) & 162 (67.5\%) & 173 (72.1\%) & 81 (33.8\%) \\
+\bottomrule
+\multicolumn{4}{p{0.96\linewidth}}{\scriptsize Note: Pathology-keyword queries ($n=21$ per strategy) appear across modes: in Strategy A, 4/21 fall in $F=0$ and 2/21 in $CU=0$; in Strategy C, 0/21 fall in $F=0$ and 11/21 fall in Retrieval Miss Only.}
 \end{tabular}%
 }
 \end{table}
 
 \section{Discussion}
 
-The empirical findings demonstrate that deploying generative RAG assistants in sensor-driven agronomic domains involves navigating fundamental architectural trade-offs rather than identifying a universally optimal configuration.
+\subsection{Mechanisms Behind the Groundedness vs. Retrieval-Drift Trade-Off}
+The forensic audit resolves the apparent contradiction between Strategy A's superior Context Utilization and Strategy C's superior Faithfulness. Because \texttt{combined\_query} prepends \texttt{sensor\_block} to the user question, telemetry directly steers hybrid retrieval: top-5 Jaccard overlap between Strategy A and Strategy C is only 0.0046. In Strategy A, raw parameter labels and numeric values act as domain anchors in BM25 and dense queries, yielding 67.5\% partial non-zero responses and only 5.8\% Retrieval Miss Only (14/240). Conversely, Strategy C replaces technical parameter names with qualitative plant-room prose, diluting technical retrieval cues and triggering 60.4\% Retrieval Miss Only (145/240; 65.0\% total $CU=0$).
 
-\subsection{Representation Trade-Offs and Faithfulness Score Framing}
-The divergence between Strategy A and Strategy C underscores an inherent tension between prompt semantic alignment and dense retrieval discriminability. Converting sensor telemetry into natural language prose (Strategy C) aligns prompt syntax with pre-training distributions and textual knowledge base documents \cite{intepe2024evaluating}, minimizing reasoning confusion. However, eliminating raw numbers and parameter tags causes semantic dilution in dense embeddings, leading to retrieval neglect (65.0\% CU failure rate). Conversely, raw numbers (Strategy A) preserve exact retrieval matching but distract generator attention weights \cite{chen2024grounding}.
+At the same time, two measurement and structural effects explain why Strategy C attains higher Faithfulness (0.342) despite 65.0\% zero Context Utilization. First, standard RAGAS Faithfulness excludes \texttt{sensor\_block} from \texttt{retrieved\_contexts}. Whenever the generator fulfills the system prompt by diagnosing the user's sensor readings (e.g., citing pH 4.11 or TDS 1044 ppm), the judge marks those claims \texttt{[NOT SUPPORTED]} against KB-only chunks. Because Strategy A encourages explicit numerical sensor citations (54.35\% of unsupported claims are sensor-related, and 95.0\% of A's judge rationales mention sensor data), A accumulates heavy Grounding Failure with Context (18.8\%, 45/240 vs. 1.3\% in C). Second, Strategy C produces shorter responses with fewer atomic claims ($m = 14.2$ vs. $18.6$ in A), and claim count correlates negatively with Faithfulness ($\rho = -0.223$). When retrieval misses on CU = 0 cases, Strategy C often outputs general agronomic advice drawn from parametric memory that still happens to overlap partially with unranked KB passages, yielding positive $F$ even when the judge deems no chunk strictly required for answering (Retrieval Miss Only). One plausible explanation for remaining non-sensor errors in Strategy A under stress is that uncurated numeric tokens fragment subword tokenization \cite{gruver2023large} and compete with document context \cite{liu2024lost, chen2025grounding}, though confirming internal attention allocation requires probing beyond the scope of this black-box evaluation.
 
-A critical methodological consideration is the interpretation of the absolute Faithfulness scores, where the highest median is 0.342 (Strategy C). While superficial inspection might suggest modest factuality, this magnitude reflects rigorous automated evaluation mechanics rather than generative inadequacy, rendering it highly robust for relative comparative analysis. Three structural factors explain this distribution: first, the benchmark employs a strictly cross-family judge (\texttt{gpt-oss:120b} evaluating Gemma-4:31b), eliminating intra-family self-enhancement bias prevalent in homogeneous evaluations \cite{saad2023ares}; second, RAGAS enforces fine-grained atomic claim decomposition, strictly penalizing plausible domain inferences that lack verbatim context support; and third, the extreme bimodal distribution noted by Roychowdhury et al. \cite{roychowdhury2024evaluation} heavily drags aggregate medians down due to zero-score penalties during Knowledge Base Gaps. Consequently, the relative divergence between strategies, where Strategy C achieves a +101\% factuality improvement over Strategy A (0.342 vs. 0.170, $p < 0.001, r = 0.476$) with an 80\% reduction in failure rate (5.8\% vs. 26.7\%), serves as the true empirical indicator of natural language representation efficacy.
+\subsection{Operational Sensor Stress and Transformation Caveats}
+Under escalating stress (\textit{normal} to \textit{critical}), all strategies degrade in Euclidean proximity to $(1,1)$ (Figure \ref{fig:arrow_plot}), with no statistically significant overall $d_i$ separation in \textit{warning} ($p=0.209$) or \textit{critical} ($p=0.547$) states. Strategy B does not dominate either metric overall and degrades steeply in Faithfulness (-44.2\% mean drop), showing that bare categorical labels strip away both numerical precision and symptom context. Meanwhile, Strategy C's auxiliary LLM introduces transformation noise: 8.3\% \textit{suhu} leakage and 89.0\% (\textit{warning}) / 73.8\% (\textit{critical}) mixed healthy-plus-stress framing. Because single-anomaly profiles leave four of five parameters normal, Strategy C frequently opens with reassuring posture cues before mentioning localized stress, which can soften urgency under critical faults.
 
-\subsection{Operational Sensor Stress Dynamics and Trajectory Gap}
-A key empirical insight from multi-scenario evaluation is the asymmetric behavioral degradation that arises when operational conditions deteriorate from Normal to Critical states.
+\subsection{Verified Qualitative Audits}
+To illustrate these mechanisms without selection distortion, Table \ref{tab:qualitative} summarizes 10 verified cases selected from \texttt{results\_enriched.csv} (\texttt{verified\_qualitative\_cases.json}) using a documented protocol: the top-5 cases minimize per-response Euclidean distance $d_i$ stratified across strategies and scenarios, while the bottom-5 cases provide representative coverage of the RAGAS sensor-citation penalty ($F=0, CU \approx 1$), KB gap double failure ($F=0, CU=0$), sensor-induced prompt override, Strategy C double failure, and Strategy C retrieval miss only ($F=1, CU=0$). Table \ref{tab:concrete_walkthrough} presents abbreviated English translations of six Indonesian transcripts from those verified cases. Case S042 (Strategy A, T2) exemplifies the sensor-citation artifact: the assistant correctly identifies acidic pH 4.11 and achieves CU = 1.000, yet receives F = 0.000 because 4.11 and pakcoy symptoms are absent from the retrieved meter-calibration chunks. Conversely, paired contrast S035 (Strategy C, T4) achieves F = 1.000 with CU = 0.000 via general nitrogen/magnesium and pH monitoring advice. Finally, S048 (Strategy B, T1) shows sensor-induced prompt override: a \texttt{Critical High} pH sensor tag diverts a general T1 question on raising low pH into advice on lowering high pH (\texttt{pH Down}), collapsing both metrics to zero.
 
-First, Strategy C functions as an effective semantic buffer under operational anomalies. When telemetry registers severe parameter excursions (e.g., pH 4.8 or TDS 2200 ppm), the auxiliary LLM translates raw out-of-bounds numbers into synthesized qualitative descriptions (e.g., ``severe acidity causing nutrient lock''). This qualitative encapsulation insulates the primary generator from high-variance numeric tokens that typically trigger attention hijacking and calculation errors. Consequently, Strategy C demonstrates remarkable factuality resilience, suffering only a 12.3\% relative drop in Faithfulness under Critical stress (from 0.354 to 0.310). However, this descriptive synthesis introduces an operational penalty: multi-sentence anomaly descriptions expand prompt verbosity and diffuse the semantic density of dense query vectors, aggravating retrieval failure where the retriever overlooks technical troubleshooting guides ($CU = 0.075$ in Critical scenarios).
-
-Second, Strategy A displays an inverted stress vulnerability. In Strategy A, raw numbers such as \texttt{pH: 4.80, TDS: 2200.0} provide exact lexical anchors for hybrid retrieval, enabling the retriever to isolate threshold-specific corrective passages even under extreme operational strain (retaining median $CU = 0.470$). As illustrated by the Euclidean distance trajectory in Fig. \ref{fig:arrow_plot}, this context retention causes Strategy A to achieve the closest proximity to the ideal coordinate ($d = 0.974$) under Critical stress. Nevertheless, injecting uncurated anomalous readings directly into the prompt distorts the generator's attention weights, precipitating severe hallucination and a 41.1\% collapse in Faithfulness.
-
-Third, Strategy B demonstrates the limitations of rigid categorical abstraction. While status tags achieve optimal overall balance in Normal conditions ($d = 0.769$), Strategy B exhibits the steepest relative Faithfulness degradation under Critical stress (-44.2\%, dropping from 0.312 to 0.174, $d = 1.067$). Discrete tags like \texttt{[CRITICAL: HIGH]} signal that a fault exists but strip away the quantitative severity gradient, depriving the generator of both the numerical precision needed for exact retrieval and the mechanistic narrative required for diagnostic reasoning.
-
-\subsection{Systemic Failure Modes and Qualitative Audits}
-Qualitative audits of extreme scoring cases (Table \ref{tab:qualitative}) and concrete transcripts (Table \ref{tab:concrete_walkthrough}) reveal two primary systemic failure modes:
-
-\begin{figure}[htbp]
-	\centering
-	\includegraphics[width=\linewidth]{pics/failure_rate.png}
-	\caption{Total failure rates (metric score equal to zero) per strategy for Faithfulness and Context Utilization.}
-	\label{fig:failure_rate}
-\end{figure}
-
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering
-\caption{Representative Case Audits Across Evaluation Spectrum \medskip}
+\caption{Verified Case Audits Across Evaluation Spectrum (Selected via Stratified Minimum-Distance and Failure-Mode Coverage Protocol)\medskip}
 \label{tab:qualitative}
+\normalsize
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{l c c c c l}
-\hline
-\textbf{ID} & \textbf{Strat} & \textbf{Scen} & \textbf{Faith} & \textbf{CU} & \textbf{Diagnostic Summary} \\
-\hline
-S008 & A & Normal & 0.923 & 1.000 & Top: Direct query, optimal retrieval \\
-S057-C & C & Critical & 1.000 & 0.867 & Top: NL description matches KB \\
-S004 & A & Normal & 0.833 & 1.000 & Top: Factoid direct query \\
-S012 & B & Normal & 0.821 & 0.950 & Top: Effective status tags \\
-S031 & C & Warning & 0.798 & 0.889 & Top: Consistent NL factual generation \\
-\hline
-S053 & B & Critical & 0.034 & 0.333 & Bottom: KB Gap (root rot query) \\
-S005 & A & Normal & 0.032 & 1.000 & Bottom: Sensor Context Contamination \\
-S057-A & A & Critical & 0.036 & 0.533 & Bottom: KB Gap + numerical contamination \\
-S019 & C & Warning & 0.000 & 0.000 & Bottom: Double Failure (KB Gap + Miss) \\
-S042 & C & Critical & 0.000 & 0.000 & Bottom: Total retrieval miss \\
-\hline
+\begin{tabular}{@{}l c c c c c l@{}}
+\toprule
+\textbf{Sensor ID} & \textbf{Strat.} & \textbf{Scenario} & \textbf{Type} & \textbf{Faith.} & \textbf{CU} & \textbf{Verified Diagnostic Summary} \\
+\midrule
+S008 & A & Normal & T3 & 0.923 & 1.000 & Top: Lowest $d_i$ overall ($0.077$); accurate multi-week nitrate/phosphate synthesis \\
+S057 & C & Critical & T1 & 1.000 & 0.867 & Top: Perfect $F$ and lowest critical $d_i$ ($0.133$); technical NFT circulation recall \\
+S004 & A & Normal & T1 & 0.833 & 1.000 & Top: Best factual T1 in Strategy A ($d_i=0.167$); only \texttt{Document 1} citation penalized \\
+S020 & B & Normal & T4 & 0.778 & 1.000 & Top: Lowest $d_i$ in Strategy B ($0.222$); pakcoy maintenance grounded in TDS/EC chunks \\
+S023 & C & Warning & T1 & 0.727 & 0.950 & Top: Lowest $d_i$ in warning scenario ($0.277$); AB Mix deficiency query \\
+\midrule
+S042 & A & Critical & T2 & 0.000 & 1.000 & Bottom: RAGAS sensor-citation penalty ($F=0$ despite $CU=1.0$) on pH 4.11 \\
+S038 & A & Warning & T1 & 0.000 & 0.000 & Bottom: Double Failure ($d_i=1.414$); KB gap on low-humidity leaf-edge impact \\
+S048 & B & Critical & T1 & 0.000 & 0.000 & Bottom: Double Failure; \texttt{Critical High} pH tag overrides T1 low-pH question \\
+S054 & C & Critical & T1 & 0.000 & 0.000 & Bottom: Double Failure; $\text{O}_2$ deficiency query misses under dry-air NL prose \\
+S035 & C & Warning & T4 & 1.000 & 0.000 & Bottom: Retrieval Miss Only; generic N/Mg/pH advice supported despite CU=0 \\
+\bottomrule
 \end{tabular}%
 }
-\end{table}
+\end{table*}
 
-Knowledge Base Gap (KB Gap) and Double Failure occurs when user queries pertain to unindexed disease topics (e.g., T2 and T4 queries regarding Pythium root rot). In Strategy C, wordy NL text lacks technical terms, triggering a total retrieval miss ($CU = 0.000$). The generator falls back on parametric memory (e.g. suggesting KOH for pH adjustment). Because no retrieved passage supports this claim, the judge model assigns $F = 0.000$, resulting in a catastrophic \textit{Double Failure} ($CU = 0.000, F = 0.000$), as evidenced in cases S019 and S042.
-
-Sensor Context Contamination is a structural prompt engineering vulnerability where injecting raw key-value pairs (e.g., `pH: 6.31` in Strategy A) distorts generator attention weights and introduces prior bias \cite{chen2024grounding}. The generator echoes `6.31` directly into the answer claiming it is the ideal target parameter from the document (whereas the document states `5.5--6.5`). This produces a high Context Utilization ($CU = 1.000$) alongside a low Faithfulness score ($F = 0.032$, Case S005).
-
-Table \ref{tab:concrete_walkthrough} provides concrete qualitative execution transcripts illustrating optimal retrieval, Sensor Context Contamination, and Double Failure cases.
-
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering
-\caption{Concrete Qualitative Execution Walkthrough \medskip}
+\caption{Concrete Qualitative Execution Walkthrough (Abbreviated, Translated from Indonesian)\medskip}
 \label{tab:concrete_walkthrough}
+\normalsize
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{l c p{0.25\linewidth} p{0.36\linewidth} c c}
-\hline
-\textbf{ID} & \textbf{Strat} & \textbf{User Query ($Q$)} & \textbf{Generated Response ($A$)} & \textbf{Faith} & \textbf{CU} \\
-\hline
-S008 & A (Raw) & TDS range for NFT lettuce? & Ideal TDS for NFT lettuce is 800--1200 ppm. & 0.923 & 1.000 \\
-S012 & B (Rule) & Water temp 26$^\circ$C action steps? & Status [WARNING: High] indicates root stress; increase aeration. & 0.821 & 0.950 \\
-S057-C & C (NL) & Pakchoi wilting, pH 4.8... & Severe acidity causing nutrient lock. Flush system immediately. & 1.000 & 0.867 \\
-\hline
-S005 & A (Raw) & Is my pH 6.31 ideal? & Yes, pH 6.31 is the standard ideal value. & 0.032 & 1.000 \\
-S053 & B (Rule) & Root rot \& Pythium steps? & Ensure clean water and adjust TDS. & 0.034 & 0.333 \\
-S019 & C (NL) & Why are roots brown? & Stressed due to KOH chemical application. & 0.000 & 0.000 \\
-\hline
+\begin{tabular}{@{}l c c c p{0.24\linewidth} p{0.31\linewidth} c c@{}}
+\toprule
+\textbf{ID} & \textbf{Strat.} & \textbf{Scen.} & \textbf{Type} & \textbf{User Query (Abbreviated, Trans.)} & \textbf{Generated Response (Abbreviated, Trans.)} & \textbf{Faith.} & \textbf{CU} \\
+\midrule
+S008 & A & Nm & T3 & Compare nitrate and phosphate trends between aquaponics and hydroponics. & In both systems nitrate rose from week 1 to 8 (11.98 to 19.16 mg/L aquaponics; 12.00 to 19.13 mg/L hydroponics), and phosphate rose similarly. & 0.923 & 1.000 \\
+S057 & C & Cr & T1 & How is the nutrient solution circulated in an NFT system? & Continuously circulated along pipes or gullies via a recirculation pump in a thin film contacting roots so gully air refreshes. & 1.000 & 0.867 \\
+S042 & A & Cr & T2 & My pakcoy is wilting, yellowing, and roots are brown. What is going on? & pH 4.11 is acidic (ideal 5.5--6.5), hindering uptake and browning roots; TDS 1044 ppm is acceptable for NFT. (Penalized: sensor absent in KB.) & 0.000 & 1.000 \\
+S035 & C & Wn & T4 & My lettuce growth slowed and leaf color changed slightly. Why? & Check yellowing for N or Mg deficiency; monitor nutrient levels and water pH so roots can absorb nutrients. (All 5 chunks [NOT RELEVANT].) & 1.000 & 0.000 \\
+S038 & A & Wn & T1 & What is the impact of low humidity on leaf edges? & Humidity of 48\% is low for NFT, drying leaf edges with brown spots; raise to 60--80\%. (Retrieved root-zone nutrient tables only.) & 0.000 & 0.000 \\
+S054 & C & Cr & T1 & What is the impact of oxygen deficiency in an NFT system? & Low oxygen stresses roots, inhibits uptake, and increases fungal root pathogen risk. (Dry-air NL prose diluted retrieval; all 5 chunks irrelevant.) & 0.000 & 0.000 \\
+\bottomrule
 \end{tabular}%
 }
-\end{table}
+\end{table*}
 
 \subsection{Threats to Validity and Limitations}
-Threats to validity include potential judge model length bias, reliance on synthetic benchmark questions, and latency overhead introduced by Strategy C's auxiliary LLM transformation call. Furthermore, two methodological constraints should be noted:
-First, while the complete evaluation corpus of 720 responses provides sufficient aggregate statistical power, partitioning the 240 questions across the 12 taxonomy combinations (3 operational scenarios $\times$ 4 query types) results in an average sample size of approximately 20 questions per sub-cell. Consequently, fine-grained cross-cell comparisons are exploratory in nature to diagnose behavioral degradation trends, and comprehensive statistical generalization across specialized sub-query types requires larger dedicated datasets in future studies.
-Second, the empirical findings of this work are established specifically within closed Nutrient Film Technique (NFT) hydroponic environments using synthetic telemetry grounded in calibrated agronomic boundaries. Extrapolating these representation trade-offs to other soilless systems (e.g., Dutch Bucket, Deep Water Culture) or to unconstrained open-field IoT telemetry subject to dynamic microclimate fluctuations warrants further empirical validation in future deployments.
+Several limitations qualify these findings and establish explicit scope boundaries. First, standard RAGAS Faithfulness was evaluated against KB chunks only; re-evaluating all 720 responses with \texttt{chunks + sensor\_block} in \texttt{retrieved\_contexts} requires re-invoking the \texttt{gpt-oss:120b} judge and was deferred, leaving the exact share of Strategy A's groundedness deficit attributable to sensor omission quantified forensically (54.35\% of unsupported claims) rather than re-scored end-to-end. Second, no blind human agronomic annotation (e.g., dual-annotator Cohen's $\kappa$ and judge-human correlation) or multi-run judge/generator variance check (ICC or Krippendorff's $\alpha$) was conducted; conclusions rely on a single cross-family judge run. Third, the benchmark does not yet include a no-sensor baseline (\texttt{Baseline-0}), a deterministic NL template (\texttt{C-template}) to isolate format from auxiliary LLM errors, or a hybrid representation (\texttt{D-hybrid}, combining numerical value, status tag, and target range). Fourth, per-request latency (median/P95 ms) and token-cost telemetry were not logged during generation, precluding empirical runtime claims. Fifth, scenario allocation is non-crossed (N = 74 / 82 / 84), confounding scenario effects with question content, and individual strategy $\times$ scenario $\times$ type cells average ~20 items (N=60 per type). Sixth, telemetry relies on synthetic single-anomaly profiles for closed leafy-crop NFT systems rather than multi-parameter field anomalies. Finally, Ollama Cloud defaults for \texttt{num\_ctx}, quantization, and \texttt{gpt-oss:120b} reasoning effort were not explicitly pinned in API requests, and \texttt{gemma4:31b} was shared across question synthesis, visual proxies, Strategy C rewriting, and generation.
 
 \section{Conclusion and Future Work}
 
-\subsection{Concluding Remarks}
-This study constructed and systematically evaluated a sensor-conditioned Retrieval-Augmented Generation (RAG) assistant for NFT hydroponics across 240 questions, three sensor operational scenarios, and three telemetry representation strategies. The empirical findings validate that optimizing RAG performance requires navigating a non-linear performance trade-off between retrieval efficiency and factual generation quality rather than relying on a single dominant strategy.
+This study evaluated three IoT telemetry representation strategies (Raw, Rule-Based, and Natural Language) in an Indonesian RAG assistant for NFT hydroponics across 240 paired questions (720 responses). Paired non-parametric tests and forensic auditing establish two main conclusions. First, telemetry formatting inside the retrieval query and generator prompt produces a clear groundedness versus retrieval-drift trade-off: Strategy C attains the highest Faithfulness (median 0.342, 5.8\% failure) but suffers severe retrieval drift (65.0\% zero Context Utilization; 0.0046 top-5 Jaccard overlap with Strategy A), whereas Strategy A preserves retrieval relevance (0.700 median CU, 13.8\% failure) while scoring lowest on Faithfulness (0.119, 26.7\% failure). Second, standard RAGAS Faithfulness penalizes sensor-grounded responses when the injected sensor block is omitted from evaluated contexts (54.35\% of Strategy A's unsupported claims reference sensor readings or parameters). Neither static strategy nor bare categorical tags (Strategy B) resolves both issues simultaneously.
 
-Strategy C (Natural Language) achieves superior factuality with a median Faithfulness of 0.342 and a 5.8\% failure rate, but suffers from severe retrieval neglect (65.0\% Context Utilization failure rate). Conversely, Strategy A (Raw) retains numerical telemetry effectively (median CU 0.700, 13.8\% failure rate) but induces numerical hallucinations (26.7\% Faithfulness failure rate). Error analysis revealed two primary failure modes: Knowledge Base Gap (retrieval collapse on unindexed plant pathology) and Sensor Context Contamination (echoing query numbers into responses). Strategy B (Rule-Based) is identified as the optimal production baseline, balancing low failure rates across both metrics without auxiliary LLM computational latency.
-
-\subsection{Implications and Future Research Directions}
-Based on the empirical insights, five key future research directions are outlined: first, Adaptive Query-Sensor Routing: developing an autonomous router engine that dynamically selects sensor representation formats based on query complexity, routing technical queries to Strategy A (high CU) and conversational farmer complaints to Strategy C (high Faithfulness) \cite{jeong2024adaptive}; second, Pathology Knowledge Base Expansion: expanding knowledge graph nodes to cover Pythium root rot and nutrient deficiency interactions, eliminating the Knowledge Base Gap failure mode \cite{wu2026crop}; third, Lightweight Template-Based NL Generator: replacing Strategy C's auxiliary LLM transformation call with rule-based text templates to retain semantic natural language benefits without computational latency \cite{intepe2024evaluating}; fourth, Real-Time Streaming Telemetry: deploying the RAG assistant on live IoT time-series data streams to evaluate end-to-end system throughput and latency \cite{cheerla2025advancing}; and fifth, Human-in-the-Loop and Cost Evaluation: supplementing automated RAGAS judge metrics with expert human evaluation and analyzing token cost trade-offs \cite{saad2023ares, roychowdhury2024evaluation}.
+Future work should prioritize five concrete steps: (1) executing sensor-inclusive RAGAS re-evaluation (\texttt{chunks + sensor\_block}) alongside stratified blind expert annotation and multi-run judge reliability checks; (2) adding \texttt{Baseline-0} (no-sensor), deterministic \texttt{C-template}, and \texttt{D-hybrid} (value + status + normal range) ablations with deterministic parameter-anomaly detection accuracy; (3) designing a query-aware router \cite{jeong2024adaptive} that decouples clean technical queries from raw telemetry in retrieval while injecting structured hybrid telemetry into generation; (4) expanding the KB to cover \textit{Pythium} root rot and multi-stress pathology; and (5) benchmarking end-to-end latency and token costs on live multi-parameter NFT sensor streams.
 
 \section*{Data and Code Availability}
-The experimental evaluation dataset (240 questions, sensor telemetry profiles, and 720 generated model responses), knowledge base indexing scripts, RAG pipeline implementations, and statistical evaluation routines are publicly available in the replication repository at \url{https://github.com/AlphaJr1/iot-rag-sensor-representation} (anonymized fork provided for peer review: \url{https://anonymous.4open.science/r/iot-rag-sensor-representation}).
-
-\section*{Acknowledgement}
-The authors express sincere gratitude to the Department of Informatics, Faculty of Industrial Technology, Universitas Trisakti, for providing research facilities, computing infrastructure, and academic support throughout this study.
+An anonymized replication package containing the evaluation dataset (\texttt{results\_final.csv}, SHA-256 \texttt{856b0078...}; \texttt{results\_enriched.csv}, SHA-256 \texttt{2aed23de...}), statistical analysis routines, and RAG pipeline code is available for double-blind peer review at \url{https://anonymous.4open.science/r/iot-rag-sensor-representation}. Full SHA-256 checksums are listed in Appendix B.
 
 \balance
 \bibliographystyle{IEEEtran}
@@ -457,51 +503,86 @@ The authors express sincere gratitude to the Department of Informatics, Faculty 
 
 \appendices
 
-\section{Sensor Representation Prompt Templates}
-To ensure full experimental reproducibility, the prompt structures utilized across the three sensor representation strategies and the auxiliary transformation model are detailed below.
+\section{Actual Prompt Templates and Assembly}
+To ensure full reproducibility, the exact prompt structures from \texttt{rag\_engine\_v2.py} and \texttt{helpers.py} are documented below.
 
-\subsection{Strategy A (Raw Numerical Telemetry)}
+\subsection{Generator System Prompt v2 (Indonesian)}
+The generator (\texttt{gemma4:31b}, \texttt{temperature = 0.1}, \texttt{top\_p = 0.9}, \texttt{num\_predict = 1024}) switches between two Indonesian system prompts based on mean retrieval score (\texttt{avg\_score < 0.5} vs. $\ge 0.5$). Both enforce mandatory Indonesian output (translating English context chunks), casual conversational tone (\textit{nih}, \textit{ya}, \textit{sih}, \textit{tuh}), no markdown formatting (\texttt{*}, \texttt{**}, \texttt{\_}), no conversational filler openers, actionable troubleshooting, and prioritizing local Indonesian agronomic thresholds if source conflicts occur. When \texttt{avg\_score < 0.5}, the prompt additionally instructs:
 \begin{quote}\footnotesize\ttfamily
-\relax[SYSTEM: Agronomic Assistant for NFT Hydroponics]\\
-\relax[KNOWLEDGE BASE CONTEXT]\\
-\{retrieved\_chunks\}\\
-\relax[SENSOR TELEMETRY]\\
-pH: \{ph\}, TDS: \{tds\} ppm, Water Temp: \{water\_temp\} C, Air Temp: \{air\_temp\} C, Humidity: \{humidity\}\%\\
-\relax[USER QUERY]\\
-\{user\_query\}\\
-\relax[ANSWER]:
+Kamu adalah asisten ahli hidroponik NFT berbasis IoT. Jawab menggunakan konteks yang tersedia sebaik mungkin. Jika relevansi konteks rendah, awali jawaban dengan: "Berdasarkan info yang ada: " Jangan pernah menolak menjawab - selalu berikan info yang actionable. [...] CONFLICT RESOLUTION: Jika ada konflik threshold antara sumber Indonesia dan internasional, prioritaskan standar agronomis lokal Indonesia.
+\end{quote}
+\noindent(\textit{English summary: Act as an IoT-based NFT hydroponics expert; answer in natural conversational Indonesian using retrieved context, prefix low-relevance answers with "Berdasarkan info yang ada: ", never refuse to answer, and prioritize Indonesian agronomic thresholds on conflicts.})
+
+\subsection{Final Prompt Assembly and Strategy Formats}
+In \texttt{step3\_v2\_generate\_answers.py} and \texttt{rag\_engine\_v2.py}, \texttt{sensor\_content} is concatenated with the user question to form \texttt{combined\_query = f"\{sensor\_content\}\textbackslash n\textbackslash n\{question\}"} for retrieval, and also injected as \texttt{Sensor Data:} into the generator prompt:
+\begin{quote}\footnotesize\ttfamily
+\{current\_system\_prompt\}\\[0.3em]
+Sensor Data: \{sensor\_content\}\\[0.3em]
+Context:\\
+\relax[Document 1]\\
+\{chunk\_1\} ...\\[0.3em]
+Question: \{combined\_query\}\\[0.3em]
+Answer:
+\end{quote}
+\noindent Strategy A (\texttt{format\_sensor\_raw}) formats \texttt{sensor\_content} as:
+\begin{quote}\footnotesize\ttfamily
+Current sensor readings:\\
+pH: \{ph\}\\
+TDS: \{tds\} ppm\\
+Water temp: \{water\_temp\}$^\circ$C\\
+Air temp: \{air\_temp\}$^\circ$C\\
+Humidity: \{humidity\}\%
+\end{quote}
+\noindent Strategy B (\texttt{to\_rule\_based}) formats \texttt{sensor\_content} as:
+\begin{quote}\footnotesize\ttfamily
+System status:\\
+pH: \{status\_ph\}\\
+TDS: \{status\_tds\}\\
+Water temp: \{status\_water\_temp\}\\
+Air temp: \{status\_air\_temp\}\\
+Humidity: \{status\_humidity\}
+\end{quote}
+\noindent Strategy C (\texttt{to\_natural\_language}) calls \texttt{gemma4:31b} at \texttt{temperature = 0.0} with the Rule-Based status block and strict rules prohibiting parameter names, numeric digits, and monitoring-report tone:
+\begin{quote}\footnotesize\ttfamily
+Translate this rule-based status to natural description: [pH..Humidity statuses] ... Tulis 2-3 kalimat yang mendeskripsikan apa yang seseorang akan amati di ruang tanam ini sekarang. ATURAN KETAT: Deskripsikan tanda yang bisa diamati ... JANGAN sebutkan nama parameter (pH, TDS, EC, persentase kelembapan, angka suhu); JANGAN sebutkan nilai atau pengukuran numerik; Tulis dalam Bahasa Indonesia yang natural dan percakapan.
 \end{quote}
 
-\subsection{Strategy B (Rule-Based Status Tags)}
-\begin{quote}\footnotesize\ttfamily
-\relax[SYSTEM: Agronomic Assistant for NFT Hydroponics]\\
-\relax[KNOWLEDGE BASE CONTEXT]\\
-\{retrieved\_chunks\}\\
-\relax[SENSOR STATUS]\\
-pH: \{status\_ph\}, TDS: \{status\_tds\}, Water Temp: \{status\_water\_temp\}, Air Temp: \{status\_air\_temp\}, Humidity: \{status\_humidity\}\\
-\relax[USER QUERY]\\
-\{user\_query\}\\
-\relax[ANSWER]:
-\end{quote}
+\section{Descriptive Statistics and Artifact Integrity}
+Table \ref{tab:appendix_stats} provides complete parametric and non-parametric descriptive statistics per strategy $\times$ scenario cell, verifying exact consistency across all tables and figures. Evaluation used RAGAS v0.4.3 default prompts with \texttt{gpt-oss:120b} (\texttt{JUDGE\_LANGUAGE\_GUARD} system prompt) via Ollama Cloud (\texttt{num\_ctx} and quantization at service defaults). Dataset integrity SHA-256 checksums from \texttt{evaluation\_summary.json}: \texttt{results\_final.csv} (\texttt{856b00781ecb8a81ff91b3ff6affcdad}\-\texttt{397326346b479588eaa171af8f73bdcd}, 720 rows) and \texttt{results\_enriched.csv} (\texttt{2aed23de0834c6323507128f5fd772b3}\-\texttt{7f866f5382d0a207cf6efb64661b0ea1}, 720 rows).
 
-\subsection{Strategy C (Natural Language Synthesis)}
-The auxiliary LLM transformation call (Gemma-4:31b, temperature = 0.2) converts sensor telemetry into prose using the system directive:
-\begin{quote}\footnotesize\ttfamily
-"Transform the following sensor readings into concise, descriptive agronomic observation sentences highlighting normal conditions or anomalies: pH=\{ph\}, TDS=\{tds\}, WT=\{wt\}, AT=\{at\}, RH=\{rh\}."
-\end{quote}
-The resulting description is injected into the primary generator prompt:
-\begin{quote}\footnotesize\ttfamily
-\relax[SYSTEM: Agronomic Assistant for NFT Hydroponics]\\
-\relax[KNOWLEDGE BASE CONTEXT]\\
-\{retrieved\_chunks\}\\
-\relax[SENSOR CONTEXT]\\
-\{synthesized\_observation\}\\
-\relax[USER QUERY]\\
-\{user\_query\}\\
-\relax[ANSWER]:
-\end{quote}
-
-\section{Automated Evaluation Configuration}
-Automated evaluation was executed using RAGAS v0.4.3 powered by \texttt{gpt-oss:120b} hosted locally via Ollama with sampling temperature set to 0.0. The evaluation assessed two primary dimensions: first, Faithfulness evaluates factual consistency through claim extraction followed by binary NLI verdict scoring against retrieved passages ($F = \frac{1}{m} \sum_{i=1}^m v_i$); second, Context Utilization, implemented via \texttt{LLMContextPrecisionWithoutReference}, evaluates per-chunk relevance verdicts at rank $k$ to compute Average Precision ($AP$).
+\begin{table*}[t]
+\centering
+\caption{Complete Descriptive Statistics per Strategy-by-Scenario Cell ($N=720$ Total Rows)\medskip}
+\label{tab:appendix_stats}
+\normalsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}l l l r c c c c c c@{}}
+\toprule
+\textbf{Strategy} & \textbf{Scenario} & \textbf{Metric} & \textbf{$N$} & \textbf{Mean} & \textbf{SD} & \textbf{Median} & \textbf{IQR} & \textbf{\% == 0.0} & \textbf{\% $\le 0.1$} \\
+\midrule
+A (Raw) & Normal & Faithfulness & 74 & 0.280 & 0.239 & 0.231 & 0.284 & 10.8 & 25.7 \\
+A (Raw) & Warning & Faithfulness & 82 & 0.166 & 0.208 & 0.100 & 0.267 & 37.8 & 51.2 \\
+A (Raw) & Critical & Faithfulness & 84 & 0.165 & 0.218 & 0.080 & 0.211 & 29.8 & 58.3 \\
+A (Raw) & Normal & Context Util. & 74 & 0.773 & 0.255 & 0.888 & 0.415 & 1.4 & 1.4 \\
+A (Raw) & Warning & Context Util. & 82 & 0.542 & 0.374 & 0.517 & 0.717 & 19.5 & 19.5 \\
+A (Raw) & Critical & Context Util. & 84 & 0.570 & 0.351 & 0.679 & 0.554 & 19.0 & 19.0 \\
+\midrule
+B (Rule-Based) & Normal & Faithfulness & 74 & 0.398 & 0.255 & 0.354 & 0.364 & 4.1 & 13.5 \\
+B (Rule-Based) & Warning & Faithfulness & 82 & 0.252 & 0.237 & 0.167 & 0.378 & 18.3 & 36.6 \\
+B (Rule-Based) & Critical & Faithfulness & 84 & 0.222 & 0.202 & 0.167 & 0.249 & 15.5 & 35.7 \\
+B (Rule-Based) & Normal & Context Util. & 74 & 0.531 & 0.308 & 0.583 & 0.352 & 13.5 & 13.5 \\
+B (Rule-Based) & Warning & Context Util. & 82 & 0.334 & 0.287 & 0.250 & 0.500 & 28.0 & 28.0 \\
+B (Rule-Based) & Critical & Context Util. & 84 & 0.379 & 0.317 & 0.333 & 0.300 & 22.6 & 22.6 \\
+\midrule
+C (Natural Lang.) & Normal & Faithfulness & 74 & 0.428 & 0.266 & 0.359 & 0.380 & 5.4 & 8.1 \\
+C (Natural Lang.) & Warning & Faithfulness & 82 & 0.399 & 0.266 & 0.351 & 0.381 & 6.1 & 17.1 \\
+C (Natural Lang.) & Critical & Faithfulness & 84 & 0.376 & 0.244 & 0.308 & 0.358 & 6.0 & 13.1 \\
+C (Natural Lang.) & Normal & Context Util. & 74 & 0.311 & 0.429 & 0.000 & 0.839 & 62.2 & 62.2 \\
+C (Natural Lang.) & Warning & Context Util. & 82 & 0.209 & 0.343 & 0.000 & 0.462 & 69.5 & 69.5 \\
+C (Natural Lang.) & Critical & Context Util. & 84 & 0.235 & 0.355 & 0.000 & 0.379 & 63.1 & 63.1 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
 
 \end{document}
