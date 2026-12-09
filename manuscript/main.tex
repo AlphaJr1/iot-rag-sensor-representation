@@ -330,7 +330,7 @@ Strategy B (Rule-Based) & 0.354 (0.398) & 0.167 (0.252) & 0.167 (0.222) & $-44.2
 Strategy C (Natural Language) & 0.359 (0.428) & 0.351 (0.399) & 0.308 (0.376) & $-12.3\%$ \\
 \midrule
 \multicolumn{5}{l}{\textit{Context Utilization: Median (Mean)}} \\
-Strategy A (Raw) & 0.888 (0.773) & 0.517 (0.542) & 0.679 (0.570) & $-26.2\%$ \\
+Strategy A (Raw) & 0.887 (0.773) & 0.517 (0.542) & 0.679 (0.570) & $-26.2\%$ \\
 Strategy B (Rule-Based) & 0.583 (0.531) & 0.250 (0.334) & 0.333 (0.379) & $-28.7\%$ \\
 Strategy C (Natural Language) & 0.000 (0.311) & 0.000 (0.209) & 0.000 (0.235) & $-24.5\%$ \\
 \midrule
@@ -364,7 +364,7 @@ Evaluating joint proximity to the ideal coordinate $(1.0, 1.0)$ via per-response
 \end{figure}
 
 \subsection{Performance Across Farmer Query Taxonomy (T1--T4)}
-Table \ref{tab:query_breakdown} reports metric medians and zero-score failure rates across T1--T4 ($n=60$ paired questions per type). Context Utilization exhibits a significant strategy $\times$ query type interaction (ART $F(6,472)=6.38, p=1.80 \times 10^{-6}, \eta_p^2=0.075$; hurdle zero-logistic Wald $\chi^2=103.79, p=4.05 \times 10^{-20}$). Strategy A attains its highest Context Utilization on symptom-based queries T2 (0.804, 0.0\% failure) and T4 (0.888, 3.3\% failure), whereas its CU drops on abstract T1 queries (0.408, 30.0\% failure). Conversely, Strategy C suffers 0.000 median CU across T2 (56.7\% failure), T3 (78.3\% failure), and T4 (75.0\% failure), with T1 reaching median 0.100 (50.0\% failure). Strategy B is not invariant across types: its CU median shifts from 0.200 on T1 (33.3\% failure) to 0.583 on T4 (15.0\% failure), while its Faithfulness ranges from 0.190 (T2) to 0.286 (T1). For Faithfulness, the rank-based strategy $\times$ query type interaction is non-significant ($F(6,472)=1.08, p=0.373$), though the hurdle zero-logistic interaction is significant ($\chi^2=100.87, p=1.66 \times 10^{-19}$) because Strategy C records 0.0\% zero-Faithfulness failures on T2 and T4 compared with 35.0\% and 21.7\% for Strategy A.
+Table \ref{tab:query_breakdown} reports metric medians and zero-score failure rates across T1--T4 ($n=60$ paired questions per type). Context Utilization exhibits a significant strategy $\times$ query type interaction (ART $F(6,472)=6.38, p=1.80 \times 10^{-6}, \eta_p^2=0.075$; hurdle zero-logistic Wald $\chi^2=103.79, p=4.05 \times 10^{-20}$). Strategy A attains its highest Context Utilization on symptom-based queries T2 (0.804, 0.0\% failure) and T4 (0.887, 3.3\% failure), whereas its CU drops on abstract T1 queries (0.408, 30.0\% failure). Conversely, Strategy C suffers 0.000 median CU across T2 (56.7\% failure), T3 (78.3\% failure), and T4 (75.0\% failure), with T1 reaching median 0.100 (50.0\% failure). Strategy B is not invariant across types: its CU median shifts from 0.200 on T1 (33.3\% failure) to 0.583 on T4 (15.0\% failure), while its Faithfulness ranges from 0.190 (T2) to 0.286 (T1). For Faithfulness, the rank-based strategy $\times$ query type interaction is non-significant ($F(6,472)=1.08, p=0.373$), though the hurdle zero-logistic interaction is significant ($\chi^2=100.87, p=1.66 \times 10^{-19}$) because Strategy C records 0.0\% zero-Faithfulness failures on T2 and T4 compared with 35.0\% and 21.7\% for Strategy A.
 
 \begin{table}[t]
 \centering
@@ -378,7 +378,7 @@ Table \ref{tab:query_breakdown} reports metric medians and zero-score failure ra
 \textbf{Strategy} & \textbf{Metric} & \textbf{T1 (Fact)} & \textbf{T2 (Symp)} & \textbf{T3 (Open)} & \textbf{T4 (Comp)} \\
 \midrule
 A (Raw) & Faith. & 0.174 (26.7) & 0.089 (35.0) & 0.193 (23.3) & 0.108 (21.7) \\
- & CU & 0.408 (30.0) & 0.804 (0.0) & 0.558 (21.7) & 0.888 (3.3) \\
+ & CU & 0.408 (30.0) & 0.804 (0.0) & 0.558 (21.7) & 0.887 (3.3) \\
 \midrule
 B (Rule-Based) & Faith. & 0.286 (16.7) & 0.190 (10.0) & 0.222 (11.7) & 0.226 (13.3) \\
  & CU & 0.200 (33.3) & 0.500 (11.7) & 0.333 (26.7) & 0.583 (15.0) \\
@@ -452,7 +452,7 @@ S004 & A & Normal & T1 & 0.833 & 1.000 & Top: Best factual T1 in Strategy A ($d_
 S020 & B & Normal & T4 & 0.778 & 1.000 & Top: Lowest $d_i$ in Strategy B ($0.222$); pakcoy maintenance grounded in TDS/EC chunks \\
 S023 & C & Warning & T1 & 0.727 & 0.950 & Top: Lowest $d_i$ in warning scenario ($0.277$); AB Mix deficiency query \\
 \midrule
-S042 & A & Critical & T2 & 0.000 & 1.000 & Bottom: RAGAS sensor-citation penalty ($F=0$ despite $CU=1.0$) on pH 4.11 \\
+S042 & A & Critical & T2 & 0.000 & 1.000 & Bottom: RAGAS sensor-citation penalty ($F=0$ despite $CU=1.000$) on pH 4.11 \\
 S038 & A & Warning & T1 & 0.000 & 0.000 & Bottom: Double Failure ($d_i=1.414$); KB gap on low-humidity leaf-edge impact \\
 S048 & B & Critical & T1 & 0.000 & 0.000 & Bottom: Double Failure; \texttt{Critical High} pH tag overrides T1 low-pH question \\
 S054 & C & Critical & T1 & 0.000 & 0.000 & Bottom: Double Failure; $\text{O}_2$ deficiency query misses under dry-air NL prose \\
@@ -563,7 +563,7 @@ Table \ref{tab:appendix_stats} provides complete parametric and non-parametric d
 A (Raw) & Normal & Faithfulness & 74 & 0.280 & 0.239 & 0.231 & 0.284 & 10.8 & 25.7 \\
 A (Raw) & Warning & Faithfulness & 82 & 0.166 & 0.208 & 0.100 & 0.267 & 37.8 & 51.2 \\
 A (Raw) & Critical & Faithfulness & 84 & 0.165 & 0.218 & 0.080 & 0.211 & 29.8 & 58.3 \\
-A (Raw) & Normal & Context Util. & 74 & 0.773 & 0.255 & 0.888 & 0.415 & 1.4 & 1.4 \\
+A (Raw) & Normal & Context Util. & 74 & 0.773 & 0.255 & 0.887 & 0.415 & 1.4 & 1.4 \\
 A (Raw) & Warning & Context Util. & 82 & 0.542 & 0.374 & 0.517 & 0.717 & 19.5 & 19.5 \\
 A (Raw) & Critical & Context Util. & 84 & 0.570 & 0.351 & 0.679 & 0.554 & 19.0 & 19.0 \\
 \midrule

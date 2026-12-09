@@ -229,7 +229,7 @@ def main():
     while len(doc.tables) > 0:
         t = doc.tables[0]._tbl
         t.getparent().remove(t)
-    while len(doc.paragraphs) > 23:
+    while len(doc.paragraphs) > 22:
         p_last = doc.paragraphs[-1]
         p_last._p.getparent().remove(p_last._p)
 
@@ -625,33 +625,33 @@ def main():
 
     t4_stats = [
         ["Metric / Scope", "Test", "Comp.", "Stat.", "p_Holm", "Effect", "Paired Mean Diff [95% CI]"],
-        ["Faithfulness", "Friedman", "A vs B vs C", "chi2=81.24", "2.29e-18", "W=0.169", "--"],
-        ["Faithfulness", "Wilcoxon", "A vs B", "W=8252.5", "1.61e-6", "r=-0.368", "-0.086 [-0.122, -0.050]"],
-        ["Faithfulness", "Wilcoxon", "A vs C", "W=4356.0", "3.92e-19", "r=-0.683", "-0.199 [-0.236, -0.162]"],
-        ["Faithfulness", "Wilcoxon", "B vs C", "W=8802.5", "1.61e-6", "r=-0.370", "-0.113 [-0.154, -0.072]"],
-        ["Faith. Fail==0", "Cochran Q", "A vs B vs C", "Q=42.15", "7.03e-10", "Rng 20.8pp", "--"],
-        ["Faith. Fail==0", "McNemar", "A vs B", "chi2=14.03", "3.60e-4", "+13.8 pp", "Disc. b=53, c=20"],
-        ["Faith. Fail==0", "McNemar", "A vs C", "chi2=35.31", "8.44e-9", "+20.8 pp", "Disc. b=59, c=9"],
-        ["Faith. Fail==0", "McNemar", "B vs C", "chi2=5.95", "0.0147", "+7.1 pp", "Disc. b=30, c=13"],
-        ["Context Util.", "Friedman", "A vs B vs C", "chi2=96.79", "9.59e-22", "W=0.202", "--"],
-        ["Context Util.", "Wilcoxon", "A vs B", "W=4862.0", "4.87e-13", "r=+0.577", "+0.213 [+0.162, +0.263]"],
-        ["Context Util.", "Wilcoxon", "A vs C", "W=2830.0", "9.12e-21", "r=+0.749", "+0.374 [+0.313, +0.434]"],
-        ["Context Util.", "Wilcoxon", "B vs C", "W=6298.5", "8.45e-7", "r=+0.398", "+0.161 [+0.102, +0.221]"],
-        ["CU Fail==0", "Cochran Q", "A vs B vs C", "Q=155.66", "1.58e-34", "Rng 51.3pp", "--"],
+        ["Faith.", "Fried.", "A vs B vs C", "chi2=81.24", "2.29e-18", "W=0.169", "--"],
+        ["Faith.", "Wilcox.", "A vs B", "W=8252.5", "1.61e-6", "r=-0.368", "-0.086 [-0.122, -0.050]"],
+        ["Faith.", "Wilcox.", "A vs C", "W=4356.0", "3.92e-19", "r=-0.683", "-0.199 [-0.236, -0.162]"],
+        ["Faith.", "Wilcox.", "B vs C", "W=8802.5", "1.61e-6", "r=-0.370", "-0.113 [-0.154, -0.072]"],
+        ["F Fail==0", "Cochran", "A vs B vs C", "Q=42.15", "7.03e-10", "Rng 20.8pp", "--"],
+        ["F Fail==0", "McNemar", "A vs B", "chi2=14.03", "3.60e-4", "+13.8 pp", "Disc. b=53, c=20"],
+        ["F Fail==0", "McNemar", "A vs C", "chi2=35.31", "8.44e-9", "+20.8 pp", "Disc. b=59, c=9"],
+        ["F Fail==0", "McNemar", "B vs C", "chi2=5.95", "0.0147", "+7.1 pp", "Disc. b=30, c=13"],
+        ["CU", "Fried.", "A vs B vs C", "chi2=96.79", "9.59e-22", "W=0.202", "--"],
+        ["CU", "Wilcox.", "A vs B", "W=4862.0", "4.87e-13", "r=+0.577", "+0.213 [+0.162, +0.263]"],
+        ["CU", "Wilcox.", "A vs C", "W=2830.0", "9.12e-21", "r=+0.749", "+0.374 [+0.313, +0.434]"],
+        ["CU", "Wilcox.", "B vs C", "W=6298.5", "8.45e-7", "r=+0.398", "+0.161 [+0.102, +0.221]"],
+        ["CU Fail==0", "Cochran", "A vs B vs C", "Q=155.66", "1.58e-34", "Rng 51.3pp", "--"],
         ["CU Fail==0", "McNemar", "A vs B", "chi2=5.89", "0.0152", "-7.9 pp", "Disc. b=18, c=37"],
         ["CU Fail==0", "McNemar", "A vs C", "chi2=104.08", "5.82e-24", "-51.3 pp", "Disc. b=10, c=133"],
         ["CU Fail==0", "McNemar", "B vs C", "chi2=75.78", "6.35e-18", "-43.3 pp", "Disc. b=18, c=122"],
-        ["Euclidean d_i", "Friedman", "A vs B vs C", "chi2=12.96", "0.00153", "W=0.027", "--"],
-        ["Euclidean d_i", "Wilcoxon", "A vs B", "W=12735.5", "0.235", "r=-0.089", "-0.022 [-0.063, +0.019]"],
-        ["Euclidean d_i", "Wilcoxon", "A vs C", "W=10126.0", "5.04e-4", "r=-0.282", "-0.085 [-0.129, -0.039]"],
-        ["Euclidean d_i", "Wilcoxon", "B vs C", "W=11423.5", "0.0128", "r=-0.203", "-0.062 [-0.111, -0.014]"],
+        ["Euclid. d_i", "Fried.", "A vs B vs C", "chi2=12.96", "0.00153", "W=0.027", "--"],
+        ["Euclid. d_i", "Wilcox.", "A vs B", "W=12735.5", "0.235", "r=-0.089", "-0.022 [-0.063, +0.019]"],
+        ["Euclid. d_i", "Wilcox.", "A vs C", "W=10126.0", "5.04e-4", "r=-0.282", "-0.085 [-0.129, -0.039]"],
+        ["Euclid. d_i", "Wilcox.", "B vs C", "W=11423.5", "0.0128", "r=-0.203", "-0.062 [-0.111, -0.014]"],
     ]
     add_styled_table(
         "Table 4. Paired Non-Parametric Omnibus and Post-Hoc Statistical Tests (N = 240 Paired Questions)",
         t4_stats,
-        [10.0, 7.5, 8.5, 9.0, 8.0, 9.0, 19.5],
+        [10.8, 8.2, 8.5, 8.8, 7.8, 8.4, 19.0],
         center_cols={3, 4, 5, 6},
-        font_pt=6.0,
+        font_pt=5.8,
         note_text="Note: Matched-pairs rank-biserial correlation r_rb [38] is positive when first strategy exceeds second. Paired median diffs: F A vs B -0.067 [-0.091, -0.038], A vs C -0.198 [-0.234, -0.152], B vs C -0.095 [-0.125, -0.051]; CU A vs B +0.208 [+0.117, +0.285], A vs C +0.430 [+0.310, +0.500], B vs C +0.200 [+0.027, +0.250]."
     )
 
@@ -689,7 +689,7 @@ def main():
         ["Strategy B (Rule-Based)", "0.354 (0.398)", "0.167 (0.252)", "0.167 (0.222)", "-44.2%"],
         ["Strategy C (Natural Language)", "0.359 (0.428)", "0.351 (0.399)", "0.308 (0.376)", "-12.3%"],
         ["Context Utilization: Median (Mean)", "", "", "", ""],
-        ["Strategy A (Raw)", "0.888 (0.773)", "0.517 (0.542)", "0.679 (0.570)", "-26.2%"],
+        ["Strategy A (Raw)", "0.887 (0.773)", "0.517 (0.542)", "0.679 (0.570)", "-26.2%"],
         ["Strategy B (Rule-Based)", "0.583 (0.531)", "0.250 (0.334)", "0.333 (0.379)", "-28.7%"],
         ["Strategy C (Natural Language)", "0.000 (0.311)", "0.000 (0.209)", "0.000 (0.235)", "-24.5%"],
         ["Per-Response Euclidean d_i: Med [IQR]", "", "", "", ""],
@@ -749,7 +749,7 @@ def main():
         "Table 6 reports metric medians and zero-score failure rates across T1-T4 (n = 60 paired questions per type). Context "
         "Utilization exhibits a significant strategy × query type interaction (ART F(6,472) = 6.38, p = 1.80e-6, "
         "eta_p2 = 0.075; hurdle zero-logistic Wald chi2 = 103.79, p = 4.05e-20). Strategy A attains its highest Context "
-        "Utilization on symptom-based queries T2 (0.804, 0.0% failure) and T4 (0.888, 3.3% failure), whereas its CU drops on "
+        "Utilization on symptom-based queries T2 (0.804, 0.0% failure) and T4 (0.887, 3.3% failure), whereas its CU drops on "
         "abstract T1 queries (0.408, 30.0% failure). Conversely, Strategy C suffers 0.000 median CU across T2 (56.7% failure), "
         "T3 (78.3% failure), and T4 (75.0% failure), with T1 reaching median 0.100 (50.0% failure). Strategy B is not invariant "
         "across types: its CU median shifts from 0.200 on T1 (33.3% failure) to 0.583 on T4 (15.0% failure), while its "
@@ -762,7 +762,7 @@ def main():
     t6_types = [
         ["Strategy", "Metric", "T1 (Fact)", "T2 (Symp)", "T3 (Open)", "T4 (Comp)"],
         ["A (Raw)", "Faith.", "0.174 (26.7)", "0.089 (35.0)", "0.193 (23.3)", "0.108 (21.7)"],
-        ["", "CU", "0.408 (30.0)", "0.804 (0.0)", "0.558 (21.7)", "0.888 (3.3)"],
+        ["", "CU", "0.408 (30.0)", "0.804 (0.0)", "0.558 (21.7)", "0.887 (3.3)"],
         ["B (Rule-Based)", "Faith.", "0.286 (16.7)", "0.190 (10.0)", "0.222 (11.7)", "0.226 (13.3)"],
         ["", "CU", "0.200 (33.3)", "0.500 (11.7)", "0.333 (26.7)", "0.583 (15.0)"],
         ["C (Natural Language)", "Faith.", "0.333 (10.0)", "0.304 (0.0)", "0.472 (13.3)", "0.362 (0.0)"],
@@ -886,7 +886,7 @@ def main():
         ["S004", "A", "Nm", "T1", "0.833", "1.000", "Top: Best factual T1 in A (d_i=0.167); Doc 1 ref penalized"],
         ["S020", "B", "Nm", "T4", "0.778", "1.000", "Top: Lowest d_i in B (0.222); pakcoy TDS/EC grounded"],
         ["S023", "C", "Wn", "T1", "0.727", "0.950", "Top: Lowest d_i in warning (0.277); AB Mix deficiency"],
-        ["S042", "A", "Cr", "T2", "0.000", "1.000", "Bottom: Sensor-citation penalty (F=0, CU=1) on pH 4.11"],
+        ["S042", "A", "Cr", "T2", "0.000", "1.000", "Bottom: Sensor-citation penalty (F=0, CU=1.000) on pH 4.11"],
         ["S038", "A", "Wn", "T1", "0.000", "0.000", "Bottom: Double Failure (d_i=1.414); low-humidity KB gap"],
         ["S048", "B", "Cr", "T1", "0.000", "0.000", "Bottom: Double Failure; Critical High pH overrides T1"],
         ["S054", "C", "Cr", "T1", "0.000", "0.000", "Bottom: Double Failure; O2 query misses under dry NL"],
@@ -1090,7 +1090,7 @@ def main():
         ["A", "Nm", "Faith.", "74", "0.280", "0.239", "0.231", "0.284", "10.8", "25.7"],
         ["A", "Wn", "Faith.", "82", "0.166", "0.208", "0.100", "0.267", "37.8", "51.2"],
         ["A", "Cr", "Faith.", "84", "0.165", "0.218", "0.080", "0.211", "29.8", "58.3"],
-        ["A", "Nm", "CU", "74", "0.773", "0.255", "0.888", "0.415", "1.4", "1.4"],
+        ["A", "Nm", "CU", "74", "0.773", "0.255", "0.887", "0.415", "1.4", "1.4"],
         ["A", "Wn", "CU", "82", "0.542", "0.374", "0.517", "0.717", "19.5", "19.5"],
         ["A", "Cr", "CU", "84", "0.570", "0.351", "0.679", "0.554", "19.0", "19.0"],
         ["B", "Nm", "Faith.", "74", "0.398", "0.255", "0.354", "0.364", "4.1", "13.5"],
