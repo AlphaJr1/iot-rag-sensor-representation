@@ -920,7 +920,7 @@ def main():
         "healthy posture framing without stress cues, 89.0% (73/82) of warning texts and 73.8% (62/84) of critical texts exhibit "
         "mixed healthy-plus-stress framing (preserving healthy cues like segar/kokoh alongside stress cues).\n"
         "5) RAGAS Sensor-Citation Artifact and Failure Taxonomy: In 0/720 (0.00%) evaluations did retrieved_contexts contain "
-        "sensor_content. Yet judge Faithfulness reasons reference sensor readings or parameters in 95.0% (228/240) of Strategy A, "
+        "sensor_block. Yet judge Faithfulness reasons reference sensor readings or parameters in 95.0% (228/240) of Strategy A, "
         "92.1% (221/240) of Strategy B, and 84.2% (202/240) of Strategy C responses. Across all [NOT SUPPORTED] verdicts, 54.35% "
         "(1,986/3,654) in Strategy A, 42.99% (1,150/2,675) in Strategy B, and 24.41% (518/2,122) in Strategy C concern sensor "
         "readings or parameters. Table 7 quantifies the resulting mutually exclusive failure-mode taxonomy across all 240 paired "
