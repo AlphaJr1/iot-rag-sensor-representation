@@ -43,13 +43,13 @@
 \fancyhead[LO]{\textit{Anonymous Author(s) (left blank for double-blind review), Sensor Representation Strategies for NFT Hydroponics RAG}}
 \fancyhead[RO]{\thepage}
 
-% JIKI Section and Caption Formatting
+% JIKI Section and Caption Formatting (Times New Roman, Bold H1, Bold-Italic H2)
 \renewcommand{\thesection}{\arabic{section}}
 \renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
 \renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
 \renewcommand{\thetable}{\arabic{table}}
-\captionsetup[table]{name=Table,labelsep=period}
-\captionsetup[figure]{name=Figure,labelsep=period}
+\captionsetup[table]{name=Table,labelsep=period,font=footnotesize,labelfont=bf}
+\captionsetup[figure]{name=Figure,labelsep=period,font=footnotesize,labelfont=bf}
 
 \usepackage[hidelinks]{hyperref}
 \renewcommand{\UrlBreaks}{\do\-\do\/}
@@ -57,13 +57,19 @@
 \makeatletter
 \def\footnoterule{\kern-3\p@
   \hrule \@width 2in \kern 2.6\p@}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {1.4ex plus 0.8ex minus 0.3ex}{0.6ex plus 0.3ex minus 0.1ex}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {1.1ex plus 0.6ex minus 0.2ex}{0.4ex plus 0.2ex minus 0.1ex}%
+  {\normalfont\normalsize\bfseries\itshape}}
 \makeatother
 
 \begin{document}
 
-\title{Evaluation of Sensor Representation Strategies in Retrieval-Augmented Generation Assistants for NFT Hydroponics}
+\title{\textbf{Evaluation of Sensor Representation Strategies in Retrieval-Augmented Generation Assistants for NFT Hydroponics}}
 
-\author{\IEEEauthorblockN{Anonymous Author(s)\textsuperscript{1} (\textit{left blank for double-blind review})\\\\}
+\author{\IEEEauthorblockN{\textbf{Anonymous Author(s)\textsuperscript{1}} (\textit{left blank for double-blind review})\\\\}
 	\IEEEauthorblockA{
 		\normalfont \textsuperscript{1}\,Department, Faculty, University, City, Country (\textit{left blank for double-blind review})\\\\
 		\textit{E-mail: anonymous@institution.edu (\textit{left blank for double-blind review})}
@@ -73,10 +79,10 @@
 \twocolumn[
 {\csname @twocolumnfalse\endcsname \maketitle}
 {\csname @twocolumnfalse\endcsname
-	\renewcommand{\abstractname}{Abstract}
+	\renewcommand{\abstractname}{\textbf{Abstract}}
 	\begin{abstract}
 		\noindent
-		\normalfont
+		\normalfont\normalsize
 		Retrieval-Augmented Generation (RAG) assistants for Nutrient Film Technique (NFT) hydroponics must integrate dynamic Internet of Things (IoT) telemetry with static agronomic literature. This study compares Strategy A (Raw key-value pairs), Strategy B (Rule-Based threshold tags), and Strategy C (Natural Language descriptions via an auxiliary LLM) over a 75-document knowledge base (4,217 chunks). Using a paired design across 240 Indonesian questions, 60 synthetic single-parameter deviation profiles (normal, warning, critical), and four query types (720 responses), we evaluate RAGAS v0.4.3 Faithfulness (groundedness against retrieved passages) and Context Utilization (rank-weighted retrieval-context precision). Paired Friedman and Wilcoxon-Holm tests confirm significant divergence ($p < 0.001$) and reveal three findings. First, telemetry formatting triggers a groundedness versus retrieval-drift trade-off: Strategy C attains the highest Faithfulness (median 0.342, 5.8\% failure) but incurs retrieval drift (Context Utilization median 0.000, 65.0\% failure; top-5 Jaccard overlap with A of 0.005), whereas Strategy A achieves the highest Context Utilization (0.700, 13.8\% failure) with the lowest Faithfulness (0.119, 26.7\% failure). Second, RAGAS penalizes sensor-grounded answers when telemetry is excluded from evaluated contexts (54.4\% of unsupported claims in A reference sensors); deterministic sensor-credit sensitivity bounds raise A's median Faithfulness to 0.689 (vs. 0.667 for B, 0.647 for C). Third, deterministic ground-truth checks on warning and critical cases ($n=166$) show Strategy B leads joint parameter-and-direction detection (90.4\% vs. 83.1\% for A and 78.3\% for C; $p = 0.0018$). These results motivate query-aware routing and sensor-inclusive evaluation.
 		\\\\
 		\noindent

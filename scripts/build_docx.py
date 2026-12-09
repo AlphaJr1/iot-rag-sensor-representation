@@ -4,6 +4,7 @@ import docx
 from docx.shared import Inches, Pt, Mm
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.section import WD_SECTION
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 
@@ -180,15 +181,15 @@ def main():
     r = p_email.add_run("E-mail: anonymous@institution.edu (left blank for double-blind review)")
     format_run(r, size_pt=10, italic=True)
 
-    # P10: Abstract Heading
+    # P10: Abstract Heading (10 pt bold per JIKI Guideline)
     p_abs_h = doc.paragraphs[10]
     p_abs_h.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_abs_h.paragraph_format.space_before = Pt(4)
     p_abs_h.paragraph_format.space_after = Pt(3)
     r = p_abs_h.add_run("Abstract")
-    format_run(r, size_pt=9, bold=True)
+    format_run(r, size_pt=10, bold=True)
 
-    # P12: Abstract Content
+    # P12: Abstract Content (10 pt single-spaced per JIKI Guideline)
     p_abs = doc.paragraphs[12]
     p_abs.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     p_abs.paragraph_format.space_before = Pt(0)
@@ -214,7 +215,7 @@ def main():
         "These results motivate query-aware routing and sensor-inclusive evaluation."
     )
     r = p_abs.add_run(abs_text)
-    format_run(r, size_pt=9, bold=False)
+    format_run(r, size_pt=10, bold=False)
 
     # P14: Keywords
     p_kw = doc.paragraphs[14]
@@ -222,9 +223,9 @@ def main():
     p_kw.paragraph_format.space_before = Pt(0)
     p_kw.paragraph_format.space_after = Pt(8)
     r1 = p_kw.add_run("Keywords: ")
-    format_run(r1, size_pt=9, bold=True)
+    format_run(r1, size_pt=10, bold=True)
     r2 = p_kw.add_run("Context Utilization, Faithfulness, Large Language Models, NFT Hydroponics, Retrieval-Augmented Generation")
-    format_run(r2, size_pt=9, italic=True)
+    format_run(r2, size_pt=10, italic=True)
 
     # Remove old template tables and trailing paragraphs
     while len(doc.tables) > 0:
@@ -265,9 +266,14 @@ def main():
             format_run(r, size_pt=size_pt, italic=(part in ("Pythium", "Brassica rapa")))
 
     def add_body(text):
-        p = add_p(doc, align=WD_ALIGN_PARAGRAPH.JUSTIFY, sp_b=0, sp_a=2.5, lsp=1.0)
-        add_runs_with_species_italics(p, text, size_pt=10)
-        return p
+        last_p = None
+        lines = text.split("\n")
+        for idx, line in enumerate(lines):
+            sp_after = 2.5 if idx == len(lines) - 1 else 1.5
+            p = add_p(doc, align=WD_ALIGN_PARAGRAPH.JUSTIFY, sp_b=0, sp_a=sp_after, lsp=1.0)
+            add_runs_with_species_italics(p, line, size_pt=10)
+            last_p = p
+        return last_p
 
     def add_mono(text):
         p = add_p(doc, align=WD_ALIGN_PARAGRAPH.LEFT, sp_b=1.5, sp_a=2.5, lsp=1.0)
@@ -276,7 +282,67 @@ def main():
         format_run(r, font_name="Courier New", size_pt=8)
         return p
 
-    def add_figure(img_path, caption, fig_width_mm=71.5):
+    def set_section_cols(sec, num_cols):
+        sec.page_width = Mm(210.0)
+        sec.page_height = Mm(297.0)
+        sec.top_margin = Mm(30.0)
+        sec.bottom_margin = Mm(30.0)
+        sec.left_margin = Mm(30.0)
+        sec.right_margin = Mm(30.0)
+        for old_cols in sec._sectPr.findall(qn('w:cols')):
+            sec._sectPr.remove(old_cols)
+        if num_cols == 2:
+            c = parse_xml(f'<w:cols {nsdecls("w")} w:num="2" w:space="396"/>')
+        else:
+            c = parse_xml(f'<w:cols {nsdecls("w")} w:space="396"/>')
+        sec._sectPr.append(c)
+
+    def enter_full_width():
+        sec = doc.add_section(WD_SECTION.CONTINUOUS)
+        set_section_cols(sec, 1)
+
+    def exit_full_width():
+        sec = doc.add_section(WD_SECTION.CONTINUOUS)
+        set_section_cols(sec, 2)
+
+    def add_equation(runs_spec, eq_num, size_pt=9.0):
+        tbl = doc.add_table(rows=1, cols=2)
+        tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+        tblPr = tbl._tbl.tblPr
+        tblBorders = OxmlElement('w:tblBorders')
+        for side in ['top', 'bottom', 'left', 'right', 'insideH', 'insideV']:
+            node = OxmlElement(f'w:{side}')
+            node.set(qn('w:val'), 'none')
+            tblBorders.append(node)
+        tblPr.append(tblBorders)
+        set_table_col_widths(tbl, [61.5, 10.0])
+        c0, c1 = tbl.rows[0].cells[0], tbl.rows[0].cells[1]
+        set_cell_margins(c0, top=20, bottom=20, left=10, right=10)
+        set_cell_margins(c1, top=20, bottom=20, left=10, right=10)
+        p0 = c0.paragraphs[0]
+        p0.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p0.paragraph_format.space_before = Pt(1)
+        p0.paragraph_format.space_after = Pt(1)
+        for item in runs_spec:
+            txt = item[0]
+            it = item[1] if len(item) > 1 else True
+            sub = item[2] if len(item) > 2 else False
+            sup = item[3] if len(item) > 3 else False
+            r = p0.add_run(txt)
+            format_run(r, size_pt=size_pt, italic=it, sub=sub, sup=sup)
+        p1 = c1.paragraphs[0]
+        p1.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+        p1.paragraph_format.space_before = Pt(1)
+        p1.paragraph_format.space_after = Pt(1)
+        r_num = p1.add_run(f"({eq_num})")
+        format_run(r_num, size_pt=9.0, italic=False)
+        add_p(doc, sp_a=1.5)
+
+    def add_figure(img_path, caption, fig_width_mm=71.5, full_width=False):
+        if full_width:
+            enter_full_width()
+            if fig_width_mm == 71.5:
+                fig_width_mm = 144.0
         if not os.path.isabs(img_path):
             cand1 = os.path.join(base_dir, "manuscript", "pics", os.path.basename(img_path))
             cand2 = os.path.join(base_dir, img_path)
@@ -291,8 +357,12 @@ def main():
         p_cap = add_p(doc, align=WD_ALIGN_PARAGRAPH.JUSTIFY, sp_b=1.5, sp_a=4.5)
         r_cap = p_cap.add_run(caption)
         format_run(r_cap, size_pt=8)
+        if full_width:
+            exit_full_width()
 
-    def add_styled_table(title, rows_data, col_widths_mm, center_cols=None, font_pt=7.5, note_text=None, hdr_rows=None):
+    def add_styled_table(title, rows_data, col_widths_mm, center_cols=None, font_pt=7.5, note_text=None, hdr_rows=None, full_width=False):
+        if full_width:
+            enter_full_width()
         if center_cols is None:
             center_cols = set()
         if hdr_rows is None:
@@ -308,26 +378,33 @@ def main():
 
         for r_idx, row_vals in enumerate(rows_data):
             row = tbl.rows[r_idx]
+            trPr = row._tr.get_or_add_trPr()
+            trPr.append(OxmlElement('w:cantSplit'))
             is_hdr = r_idx in hdr_rows
             if is_hdr:
                 set_row_bottom_border(row)
+            keep_next_row = (r_idx < len(rows_data) - 1) and (len(rows_data) <= 22)
             for c_idx, val in enumerate(row_vals):
                 cell = row.cells[c_idx]
                 cell.text = val
-                set_cell_margins(cell, top=18, bottom=18, left=18, right=18)
+                set_cell_margins(cell, top=22 if full_width else 18, bottom=22 if full_width else 18, left=28 if full_width else 18, right=28 if full_width else 18)
                 p = cell.paragraphs[0]
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER if c_idx in center_cols else WD_ALIGN_PARAGRAPH.LEFT
                 p.paragraph_format.space_before = Pt(0)
                 p.paragraph_format.space_after = Pt(0)
                 p.paragraph_format.line_spacing = 0.95
+                if keep_next_row:
+                    p.paragraph_format.keep_with_next = True
                 format_run(p.runs[0], size_pt=font_pt, bold=is_hdr)
 
         if note_text:
             p_n = add_p(doc, align=WD_ALIGN_PARAGRAPH.JUSTIFY, sp_b=1.5, sp_a=3.5)
             r_n = p_n.add_run(note_text)
-            format_run(r_n, size_pt=7.0, italic=True)
+            format_run(r_n, size_pt=7.5 if full_width else 7.0, italic=True)
         else:
             add_p(doc, sp_a=3)
+        if full_width:
+            exit_full_width()
 
     # ================= 1. INTRODUCTION =================
     add_h1("1. Introduction")
@@ -404,9 +481,10 @@ def main():
     add_styled_table(
         "Table 1. Comparative Gap Analysis of Agricultural and IoT-Enabled LLM/RAG Systems",
         t1_gap,
-        [13.0, 11.0, 11.5, 10.5, 12.5, 13.0],
+        [28.0, 24.0, 24.0, 22.0, 26.0, 26.0],
         center_cols={3},
-        font_pt=6.5,
+        font_pt=8.0,
+        full_width=True,
     )
 
     add_h2("2.2. Structured Telemetry Representation in LLMs")
@@ -510,32 +588,37 @@ def main():
         "manuscript/pics/rag_architecture.png",
         "Figure 1. Architecture and data flow of the sensor-conditioned RAG assistant and RAGAS v0.4.3 evaluation pipeline. "
         "The telemetry block enters both the hybrid retriever (via combined_query) and the LLM generator, whereas RAGAS "
-        "evaluates responses against the top-5 retrieved KB chunks only (sensor block excluded)."
+        "evaluates responses against the top-5 retrieved KB chunks only (sensor block excluded).",
+        fig_width_mm=146.0,
+        full_width=True,
     )
 
     add_body(
         "First, sparse lexical retrieval uses BM25Okapi [34] over lowercased regex word tokens (\\w+) from all 4,217 chunks "
         "with default library parameters (k1 = 1.5, b = 0.75):"
     )
-    p_eq1 = add_p(doc, align=WD_ALIGN_PARAGRAPH.CENTER, sp_b=2, sp_a=2)
-    r = p_eq1.add_run("Score_BM25(D, Q) = ∑ IDF(q_i) · [f(q_i, D)(k_1 + 1)] / [f(q_i, D) + k_1(1 - b + b|D|/avgdl)]   (1)")
-    format_run(r, size_pt=9.0, italic=True)
+    add_equation([
+        ("Score", False), ("BM25", False, True), ("(D, Q) = ∑ IDF(q", True), ("i", True, True),
+        (") · [f(q", True), ("i", True, True), (", D)(k", True), ("1", False, True),
+        (" + 1)] / [f(q", True), ("i", True, True), (", D) + k", True), ("1", False, True),
+        ("(1 - b + b|D|/avgdl)]", True),
+    ], 1, size_pt=8.5)
 
     add_body(
         "Second, dense retrieval computes cosine similarity [31] between the 'search_query:'-prefixed 768-dimensional query "
         "vector q and stored chunk vectors d:"
     )
-    p_eq2 = add_p(doc, align=WD_ALIGN_PARAGRAPH.CENTER, sp_b=2, sp_a=2)
-    r = p_eq2.add_run("Cosine Sim(q, d) = (q · d) / (||q|| ||d||)   (2)")
-    format_run(r, size_pt=9.0, italic=True)
+    add_equation([
+        ("Cosine Sim(q, d) = (q · d) / (||q|| ||d||)", True),
+    ], 2, size_pt=9.0)
 
     add_body(
         "Third, the top 2 × initial_k (20) BM25 candidates and 20 dense candidates are fused via Reciprocal Rank Fusion "
         "(RRF, k = 60) [35], returning the top initial_k = 10 candidates:"
     )
-    p_eq3 = add_p(doc, align=WD_ALIGN_PARAGRAPH.CENTER, sp_b=2, sp_a=2)
-    r = p_eq3.add_run("RRF(D) = ∑_{r ∈ {BM25, Dense}} 1 / (k + rank_r(D))   (3)")
-    format_run(r, size_pt=9.0, italic=True)
+    add_equation([
+        ("RRF(D) = ∑", True), ("r ∈ {BM25, Dense}", False, True), (" 1 / (k + rank", True), ("r", True, True), ("(D))", True),
+    ], 3, size_pt=9.0)
 
     add_body(
         "A region-gating cascade checks for Indonesian climate or local-crop keywords; when triggered, it filters for "
@@ -543,9 +626,9 @@ def main():
         "0.15 (retaining top-1 fallback if all scores fall below 0.15). Finally, the 10 candidates are re-ranked by "
         "cross-encoder/ms-marco-MiniLM-L-6-v2 [36, 37], retaining the top-5 chunks:"
     )
-    p_eq4 = add_p(doc, align=WD_ALIGN_PARAGRAPH.CENTER, sp_b=2, sp_a=2)
-    r = p_eq4.add_run("S_CE(Q, D) = σ(W · Transformer([Q; D]))   (4)")
-    format_run(r, size_pt=9.0, italic=True)
+    add_equation([
+        ("S", True), ("CE", False, True), ("(Q, D) = σ(W · Transformer([Q; D]))", True),
+    ], 4, size_pt=9.0)
 
     add_h2("3.4. Sensor Content Representation Strategies")
     add_body(
@@ -575,16 +658,18 @@ def main():
     add_body(
         "Faithfulness (F) decomposes response A into m atomic claims and scores binary support v_i ∈ {0, 1} against retrieved chunks C:"
     )
-    p_eq5 = add_p(doc, align=WD_ALIGN_PARAGRAPH.CENTER, sp_b=2, sp_a=2)
-    r = p_eq5.add_run("F = (∑_{i=1}^m v_i) / m   (5)")
-    format_run(r, size_pt=9.0, italic=True)
+    add_equation([
+        ("F = (∑", True), ("i=1", False, True), ("m", True, False, True), (" v", True), ("i", True, True), (") / m", True),
+    ], 5, size_pt=9.0)
     add_body(
         "If m = 0, F would be undefined; forensic inspection confirmed m > 0 for all 720 responses (0 empty-claim cases and "
         "0 NaN values). Context Utilization (CU) evaluates rank-weighted precision across the K = 5 retrieved chunks (v_k ∈ {0, 1}):"
     )
-    p_eq6 = add_p(doc, align=WD_ALIGN_PARAGRAPH.CENTER, sp_b=2, sp_a=2)
-    r = p_eq6.add_run("Precision@k = (1/k) ∑_{i=1}^k v_i,   CU = [∑_{k=1}^K (Precision@k × v_k)] / [∑_{k=1}^K v_k]   (6)")
-    format_run(r, size_pt=8.5, italic=True)
+    add_equation([
+        ("Precision@k = (1/k) ∑", True), ("i=1", False, True), ("k", True, False, True), (" v", True), ("i", True, True),
+        (",   CU = [∑", True), ("k=1", False, True), ("K", True, False, True), (" (Precision@k × v", True), ("k", True, True),
+        (")] / [∑", True), ("k=1", False, True), ("K", True, False, True), (" v", True), ("k", True, True), ("]", True),
+    ], 6, size_pt=8.2)
     add_body(
         "When ∑ v_k = 0 (no chunk deemed useful), RAGAS assigns CU = 0.0, which defines retrieval-miss failure. As a worked "
         "example for K = 3 with v_1 = 1, v_2 = 0, v_3 = 1, Precision@1 = 1, Precision@2 = 1/2, Precision@3 = 2/3, yielding "
@@ -621,49 +706,53 @@ def main():
     add_styled_table(
         "Table 3. Overall Performance Across Sensor Representation Strategies (N = 240 Paired Questions per Strategy)",
         t3_overall,
-        [11.0, 12.5, 6.0, 11.5, 12.5, 6.0, 11.5],
+        [28.0, 24.0, 12.0, 25.0, 24.0, 12.0, 25.0],
         center_cols={1, 2, 3, 4, 5, 6},
-        font_pt=6.0,
-        note_text="Note: Medians and 95% CIs use 10,000-iteration cluster bootstrap; failure rate CIs use Wilson score intervals. Means (SD): Faithfulness A = 0.201 (0.227), B = 0.287 (0.243), C = 0.400 (0.258); CU A = 0.623 (0.347), B = 0.411 (0.314), C = 0.249 (0.376). Zero counts: F (64, 31, 14/240); CU (33, 52, 156/240)."
+        font_pt=8.0,
+        note_text="Note: Medians and 95% CIs use 10,000-iteration cluster bootstrap; failure rate CIs use Wilson score intervals. Means (SD): Faithfulness A = 0.201 (0.227), B = 0.287 (0.243), C = 0.400 (0.258); CU A = 0.623 (0.347), B = 0.411 (0.314), C = 0.249 (0.376). Zero counts: F (64, 31, 14/240); CU (33, 52, 156/240).",
+        full_width=True,
     )
 
     add_figure(
         "manuscript/pics/faith_cu_distribution.png",
         "Figure 2. Bounded raincloud distributions of Faithfulness and Context Utilization scores across the three strategies "
         "(n = 240 per strategy), showing half-violin density, individual non-zero and zero-score observations, interquartile "
-        "range (IQR), and median."
+        "range (IQR), and median.",
+        fig_width_mm=144.0,
+        full_width=True,
     )
 
     t4_stats = [
-        ["Metric / Scope", "Test", "Comp.", "Stat.", "p_Holm", "Effect", "Paired Mean Diff [95% CI]"],
-        ["Faith.", "Fried.", "A vs B vs C", "chi2=81.24", "2.29e-18", "W=0.169", "--"],
-        ["Faith.", "Wilcox.", "A vs B", "W=8252.5", "1.61e-6", "r=-0.368", "-0.086 [-0.122, -0.050]"],
-        ["Faith.", "Wilcox.", "A vs C", "W=4356.0", "3.92e-19", "r=-0.683", "-0.199 [-0.236, -0.162]"],
-        ["Faith.", "Wilcox.", "B vs C", "W=8802.5", "1.61e-6", "r=-0.370", "-0.113 [-0.154, -0.072]"],
-        ["F Fail==0", "Cochran", "A vs B vs C", "Q=42.15", "7.03e-10", "Rng 20.8pp", "--"],
-        ["F Fail==0", "McNemar", "A vs B", "chi2=14.03", "3.60e-4", "+13.8 pp", "Disc. b=53, c=20"],
-        ["F Fail==0", "McNemar", "A vs C", "chi2=35.31", "8.44e-9", "+20.8 pp", "Disc. b=59, c=9"],
-        ["F Fail==0", "McNemar", "B vs C", "chi2=5.95", "0.0147", "+7.1 pp", "Disc. b=30, c=13"],
-        ["CU", "Fried.", "A vs B vs C", "chi2=96.79", "9.59e-22", "W=0.202", "--"],
-        ["CU", "Wilcox.", "A vs B", "W=4862.0", "4.87e-13", "r=+0.577", "+0.213 [+0.162, +0.263]"],
-        ["CU", "Wilcox.", "A vs C", "W=2830.0", "9.12e-21", "r=+0.749", "+0.374 [+0.313, +0.434]"],
-        ["CU", "Wilcox.", "B vs C", "W=6298.5", "8.45e-7", "r=+0.398", "+0.161 [+0.102, +0.221]"],
-        ["CU Fail==0", "Cochran", "A vs B vs C", "Q=155.66", "1.58e-34", "Rng 51.3pp", "--"],
-        ["CU Fail==0", "McNemar", "A vs B", "chi2=5.89", "0.0152", "-7.9 pp", "Disc. b=18, c=37"],
-        ["CU Fail==0", "McNemar", "A vs C", "chi2=104.08", "5.82e-24", "-51.3 pp", "Disc. b=10, c=133"],
-        ["CU Fail==0", "McNemar", "B vs C", "chi2=75.78", "6.35e-18", "-43.3 pp", "Disc. b=18, c=122"],
-        ["Euclid. d_i", "Fried.", "A vs B vs C", "chi2=12.96", "0.00153", "W=0.027", "--"],
-        ["Euclid. d_i", "Wilcox.", "A vs B", "W=12735.5", "0.235", "r=-0.089", "-0.022 [-0.063, +0.019]"],
-        ["Euclid. d_i", "Wilcox.", "A vs C", "W=10126.0", "5.04e-4", "r=-0.282", "-0.085 [-0.129, -0.039]"],
-        ["Euclid. d_i", "Wilcox.", "B vs C", "W=11423.5", "0.0128", "r=-0.203", "-0.062 [-0.111, -0.014]"],
+        ["Metric / Scope", "Test", "Comparison", "Statistic", "p_Holm", "Effect Size", "Paired Mean Diff [95% CI]"],
+        ["Faithfulness", "Friedman", "A vs. B vs. C", "chi2=81.24", "2.29e-18", "W=0.169", "--"],
+        ["Faithfulness", "Wilcoxon", "A vs. B", "W=8252.5", "1.61e-6", "r_rb=-0.368", "-0.086 [-0.122, -0.050]"],
+        ["Faithfulness", "Wilcoxon", "A vs. C", "W=4356.0", "3.92e-19", "r_rb=-0.683", "-0.199 [-0.236, -0.162]"],
+        ["Faithfulness", "Wilcoxon", "B vs. C", "W=8802.5", "1.61e-6", "r_rb=-0.370", "-0.113 [-0.154, -0.072]"],
+        ["Faith. Fail==0", "Cochran's Q", "A vs. B vs. C", "Q=42.15", "7.03e-10", "Range 20.8 pp", "--"],
+        ["Faith. Fail==0", "McNemar", "A vs. B", "chi2=14.03", "3.60e-4", "+13.8 pp", "Disc. b=53, c=20"],
+        ["Faith. Fail==0", "McNemar", "A vs. C", "chi2=35.31", "8.44e-9", "+20.8 pp", "Disc. b=59, c=9"],
+        ["Faith. Fail==0", "McNemar", "B vs. C", "chi2=5.95", "0.0147", "+7.1 pp", "Disc. b=30, c=13"],
+        ["Context Util.", "Friedman", "A vs. B vs. C", "chi2=96.79", "9.59e-22", "W=0.202", "--"],
+        ["Context Util.", "Wilcoxon", "A vs. B", "W=4862.0", "4.87e-13", "r_rb=+0.577", "+0.213 [+0.162, +0.263]"],
+        ["Context Util.", "Wilcoxon", "A vs. C", "W=2830.0", "9.12e-21", "r_rb=+0.749", "+0.374 [+0.313, +0.434]"],
+        ["Context Util.", "Wilcoxon", "B vs. C", "W=6298.5", "8.45e-7", "r_rb=+0.398", "+0.161 [+0.102, +0.221]"],
+        ["CU Fail==0", "Cochran's Q", "A vs. B vs. C", "Q=155.66", "1.58e-34", "Range 51.3 pp", "--"],
+        ["CU Fail==0", "McNemar", "A vs. B", "chi2=5.89", "0.0152", "-7.9 pp", "Disc. b=18, c=37"],
+        ["CU Fail==0", "McNemar", "A vs. C", "chi2=104.08", "5.82e-24", "-51.3 pp", "Disc. b=10, c=133"],
+        ["CU Fail==0", "McNemar", "B vs. C", "chi2=75.78", "6.35e-18", "-43.3 pp", "Disc. b=18, c=122"],
+        ["Euclidean d_i", "Friedman", "A vs. B vs. C", "chi2=12.96", "0.00153", "W=0.027", "--"],
+        ["Euclidean d_i", "Wilcoxon", "A vs. B", "W=12735.5", "0.235", "r_rb=-0.089", "-0.022 [-0.063, +0.019]"],
+        ["Euclidean d_i", "Wilcoxon", "A vs. C", "W=10126.0", "5.04e-4", "r_rb=-0.282", "-0.085 [-0.129, -0.039]"],
+        ["Euclidean d_i", "Wilcoxon", "B vs. C", "W=11423.5", "0.0128", "r_rb=-0.203", "-0.062 [-0.111, -0.014]"],
     ]
     add_styled_table(
         "Table 4. Paired Non-Parametric Omnibus and Post-Hoc Statistical Tests (N = 240 Paired Questions)",
         t4_stats,
-        [10.8, 8.2, 8.5, 8.8, 7.8, 8.4, 19.0],
+        [22.0, 18.0, 19.0, 19.0, 16.0, 21.0, 35.0],
         center_cols={3, 4, 5, 6},
-        font_pt=5.8,
-        note_text="Note: Matched-pairs rank-biserial correlation r_rb [38] is positive when first strategy exceeds second. Paired median diffs: F A vs B -0.067 [-0.091, -0.038], A vs C -0.198 [-0.234, -0.152], B vs C -0.095 [-0.125, -0.051]; CU A vs B +0.208 [+0.117, +0.285], A vs C +0.430 [+0.310, +0.500], B vs C +0.200 [+0.027, +0.250]."
+        font_pt=7.5,
+        note_text="Note: Matched-pairs rank-biserial correlation r_rb [38] is positive when first strategy exceeds second. Paired median diffs: F A vs B -0.067 [-0.091, -0.038], A vs C -0.198 [-0.234, -0.152], B vs C -0.095 [-0.125, -0.051]; CU A vs B +0.208 [+0.117, +0.285], A vs C +0.430 [+0.310, +0.500], B vs C +0.200 [+0.027, +0.250].",
+        full_width=True,
     )
 
     add_body(
@@ -683,7 +772,9 @@ def main():
     add_figure(
         "manuscript/pics/ecdf_sensitivity.png",
         "Figure 3. Empirical cumulative distribution functions (ECDF) for Faithfulness and Context Utilization showing "
-        "failure-rate stability across sensitivity thresholds τ = 0.0, 0.1, 0.2, 0.3."
+        "failure-rate stability across sensitivity thresholds τ = 0.0, 0.1, 0.2, 0.3.",
+        fig_width_mm=144.0,
+        full_width=True,
     )
 
     add_h2("4.2. Performance Under Escalating Sensor Scenarios")
@@ -720,7 +811,9 @@ def main():
     add_figure(
         "manuscript/pics/scenario_comparison.png",
         "Figure 4. Scenario-stratified score distributions (bounded violin density, median, and 95% bootstrap CI) across "
-        "Normal (n = 74), Warning (n = 82), and Critical (n = 84) conditions."
+        "Normal (n = 74), Warning (n = 82), and Critical (n = 84) conditions.",
+        fig_width_mm=144.0,
+        full_width=True,
     )
 
     add_body(
@@ -941,9 +1034,10 @@ def main():
     add_styled_table(
         "Table 9. Verified Case Audits Across Evaluation Spectrum (Selected via Stratified Minimum-Distance and Failure-Mode Coverage Protocol)",
         t8_qual,
-        [7.0, 4.0, 6.5, 4.5, 7.0, 7.0, 35.5],
+        [14.0, 10.0, 14.0, 10.0, 13.0, 13.0, 76.0],
         center_cols={0, 1, 2, 3, 4, 5},
-        font_pt=6.5,
+        font_pt=8.0,
+        full_width=True,
     )
 
     t9_walk = [
@@ -958,9 +1052,10 @@ def main():
     add_styled_table(
         "Table 10. Concrete Qualitative Execution Walkthrough (Abbreviated, Translated from Indonesian)",
         t9_walk,
-        [10.0, 22.0, 29.0, 10.5],
+        [18.0, 48.0, 62.0, 22.0],
         center_cols={0, 3},
-        font_pt=6.5,
+        font_pt=8.0,
+        full_width=True,
     )
 
     add_h2("5.4. Threats to Validity and Limitations")
@@ -1161,9 +1256,10 @@ def main():
     add_styled_table(
         "Table 11. Complete Descriptive Statistics per Strategy-by-Scenario Cell (N = 720 Total Rows)",
         t10_app,
-        [6.5, 6.5, 8.5, 5.0, 7.5, 7.5, 7.5, 7.5, 7.0, 8.0],
+        [15.0, 14.0, 18.0, 10.0, 15.5, 15.5, 15.5, 15.5, 15.0, 16.0],
         center_cols={0, 1, 3, 4, 5, 6, 7, 8, 9},
-        font_pt=6.0,
+        font_pt=7.5,
+        full_width=True,
     )
 
     # ================= HEADERS & FOOTERS (DOUBLE-BLIND) =================
@@ -1230,23 +1326,16 @@ def main():
     set_footer_page_number(s0.even_page_footer)
     set_footer_page_number(s0.footer)
 
-    if len(doc.sections) > 1:
-        s1 = doc.sections[1]
-        cols = s1._sectPr.xpath('./w:cols')
-        if cols:
-            cols[0].set(qn('w:num'), '2')
-            cols[0].set(qn('w:space'), '396')
-        else:
-            c = parse_xml(f'<w:cols {nsdecls("w")} w:num="2" w:space="396"/>')
-            s1._sectPr.append(c)
-
-        s1.different_first_page_header_footer = True
-        s1.first_page_header.is_linked_to_previous = True
-        s1.even_page_header.is_linked_to_previous = True
-        s1.header.is_linked_to_previous = True
-        s1.first_page_footer.is_linked_to_previous = True
-        s1.even_page_footer.is_linked_to_previous = True
-        s1.footer.is_linked_to_previous = True
+    for sec_idx, sec in enumerate(doc.sections[1:], start=1):
+        if sec_idx == 1:
+            set_section_cols(sec, 2)
+        sec.different_first_page_header_footer = True
+        sec.first_page_header.is_linked_to_previous = True
+        sec.even_page_header.is_linked_to_previous = True
+        sec.header.is_linked_to_previous = True
+        sec.first_page_footer.is_linked_to_previous = True
+        sec.even_page_footer.is_linked_to_previous = True
+        sec.footer.is_linked_to_previous = True
 
     # Strip all identifying document core properties for double-blind review
     doc.core_properties.author = ""
