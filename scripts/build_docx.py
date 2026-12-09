@@ -229,9 +229,19 @@ def main():
     while len(doc.tables) > 0:
         t = doc.tables[0]._tbl
         t.getparent().remove(t)
-    while len(doc.paragraphs) > 22:
+    while len(doc.paragraphs) > 23:
         p_last = doc.paragraphs[-1]
         p_last._p.getparent().remove(p_last._p)
+    # Strip List Paragraph / numPr artifact from P22 while keeping its <w:sectPr>
+    p_sect = doc.paragraphs[22]
+    p_sect.text = ""
+    p_sect.style = doc.styles["Normal"]
+    p_sect.paragraph_format.space_before = Pt(0)
+    p_sect.paragraph_format.space_after = Pt(0)
+    if p_sect._p.pPr is not None:
+        num_pr = p_sect._p.pPr.find(qn("w:numPr"))
+        if num_pr is not None:
+            p_sect._p.pPr.remove(num_pr)
 
     def add_h1(text):
         p = add_p(doc, align=WD_ALIGN_PARAGRAPH.LEFT, sp_b=7, sp_a=2.5, keep_with_next=True)
