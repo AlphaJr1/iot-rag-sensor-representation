@@ -1,413 +1,698 @@
 import os
-import pandas as pd
 import numpy as np
+import pandas as pd
 import matplotlib
-matplotlib.use('Agg')
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import seaborn as sns
 from matplotlib.lines import Line2D
-from PIL import Image
+from matplotlib.patches import Patch
+from scipy.stats import gaussian_kde
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INPUT_CSV = os.path.join(BASE_DIR, "data", "results_final.csv")
+SUMMARIES_DIR = os.path.join(BASE_DIR, "data", "summaries")
+COMP_CSV = os.path.join(SUMMARIES_DIR, "phase2_comparison.csv")
+SCEN_CSV = os.path.join(SUMMARIES_DIR, "phase2_per_scenario.csv")
+EUC_CSV = os.path.join(SUMMARIES_DIR, "euclidean_distance.csv")
 OUTPUT_DIR = os.path.join(BASE_DIR, "manuscript", "pics")
 DPI = 300
 
 plt.rcParams.update({
     "font.family": "serif",
-    "font.size": 10,
-    "axes.labelsize": 10,
-    "axes.titlesize": 11,
-    "xtick.labelsize": 9,
-    "ytick.labelsize": 9,
-    "legend.fontsize": 9,
-    "figure.titlesize": 12,
+    "font.serif": ["Times New Roman", "DejaVu Serif", "Times"],
+    "mathtext.fontset": "stix",
+    "font.size": 9,
+    "axes.titlesize": 10,
+    "axes.labelsize": 9.5,
+    "xtick.labelsize": 8.5,
+    "ytick.labelsize": 8.5,
+    "legend.fontsize": 8,
+    "figure.titlesize": 11,
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "figure.dpi": DPI,
+    "savefig.dpi": DPI,
 })
 
+STRATEGIES = ["A", "B", "C"]
 STRATEGY_LABELS = {
-    'A': 'Strategy A\n(Raw)',
-    'B': 'Strategy B\n(Rule-Based)',
-    'C': 'Strategy C\n(Natural Language)'
+    "A": "Strategy A\n(Raw)",
+    "B": "Strategy B\n(Rule-Based)",
+    "C": "Strategy C\n(Natural Lang.)",
+}
+STRATEGY_SHORT = {
+    "A": "Strategy A (Raw)",
+    "B": "Strategy B (Rule-Based)",
+    "C": "Strategy C (Natural Language)",
+}
+STRATEGY_COLORS = {
+    "A": "#0077BB",
+    "B": "#009988",
+    "C": "#CC3311",
+}
+STRATEGY_LINESTYLES = {
+    "A": "-",
+    "B": "--",
+    "C": "-.",
 }
 
-STRATEGY_LABELS_SHORT = {
-    'A': 'A (Raw)',
-    'B': 'B (Rule-Based)',
-    'C': 'C (NL)'
+SCENARIOS = ["normal", "warning", "critical"]
+SCENARIO_CODE = {"normal": "Nm", "warning": "Wn", "critical": "Cr"}
+SCENARIO_NAME = {"normal": "Normal", "warning": "Warning", "critical": "Critical"}
+SCENARIO_COLORS = {
+    "normal": "#0077BB",
+    "warning": "#EE7733",
+    "critical": "#CC3311",
+}
+SCENARIO_MARKERS = {
+    "normal": "o",
+    "warning": "^",
+    "critical": "D",
 }
 
-STRATEGY_LABELS_LEGEND = {
-    'A': 'Strategy A (Raw)',
-    'B': 'Strategy B (Rule-Based)',
-    'C': 'Strategy C (Natural Language)'
-}
 
-def generate_arrow_plot(df):
-    """Figure 3: arrow_plot_en.png - Enhanced with Ideal Point (1.0, 1.0), Dashed Guide Lines & Euclidean Distances"""
-    print("Generating Figure 3: arrow_plot_en.png (with Ideal Point (1.0, 1.0) and dashed guide lines)...")
-    fig, ax = plt.subplots(figsize=(8.0, 7.2))
-    
-    centroids = df.groupby(['strategy', 'scenario'])[
-        ['faithfulness', 'context_utilization']
-    ].median().reset_index()
-    
-    colors = {'A': '#1f77b4', 'B': '#2ca02c', 'C': '#e31a1c'}
-    
-    # 1. Plot Ideal Point (1.0, 1.0)
-    ideal_x, ideal_y = 1.0, 1.0
-    ax.scatter(ideal_x, ideal_y, marker='*', s=380, color='#FFD700', edgecolors='black', linewidths=1.2, zorder=20, label='Ideal Point (1.0, 1.0)')
-    ax.text(0.99, 0.86, "Ideal Point (1.0, 1.0)\n[F=1.0, CU=1.0]", transform=ax.transAxes, color='#2e7d32', fontsize=9.5, fontweight='bold', ha='right', va='top', zorder=21,
-            bbox=dict(boxstyle="round,pad=0.35", fc="#e8f5e9", ec="#2e7d32", lw=1.2, alpha=0.95))
-    
-    for strategy in ['A', 'B', 'C']:
-        strat_color = colors[strategy]
-        
-        n_pt = centroids[(centroids['strategy'] == strategy) & (centroids['scenario'] == 'normal')].iloc[0]
-        w_pt = centroids[(centroids['strategy'] == strategy) & (centroids['scenario'] == 'warning')].iloc[0]
-        c_pt = centroids[(centroids['strategy'] == strategy) & (centroids['scenario'] == 'critical')].iloc[0]
-        
-        coords = {
-            'N': (n_pt['faithfulness'], n_pt['context_utilization']),
-            'W': (w_pt['faithfulness'], w_pt['context_utilization']),
-            'C': (c_pt['faithfulness'], c_pt['context_utilization'])
-        }
-        
-        z_val = 10 if strategy == 'C' else 5
-        
-        # Plot markers
-        ax.scatter(coords['N'][0], coords['N'][1], marker='o', s=160, color=strat_color, edgecolors='black', linewidths=0.9, zorder=z_val)
-        ax.scatter(coords['W'][0], coords['W'][1], marker='^', s=140, color=strat_color, edgecolors='black', linewidths=0.9, zorder=z_val)
-        ax.scatter(coords['C'][0], coords['C'][1], marker='*', s=220, color=strat_color, edgecolors='black', linewidths=0.9, zorder=z_val)
-        
-        # Connect arrows: N -> W -> C
-        ax.annotate('', xy=coords['W'], xytext=coords['N'],
-                    arrowprops=dict(arrowstyle="->", color=strat_color, lw=2.0, shrinkA=8, shrinkB=8, mutation_scale=15), zorder=z_val-1)
-        ax.annotate('', xy=coords['C'], xytext=coords['W'],
-                    arrowprops=dict(arrowstyle="->", color=strat_color, lw=2.0, shrinkA=8, shrinkB=8, mutation_scale=15), zorder=z_val-1)
-        
-        # 2. Draw Dashed Guide Lines from Normal (N) & Critical (C) points to Ideal Point (1.0, 1.0)
-        ax.plot([coords['N'][0], ideal_x], [coords['N'][1], ideal_y], linestyle='--', color=strat_color, alpha=0.35, lw=1.2, zorder=3)
-        ax.plot([coords['C'][0], ideal_x], [coords['C'][1], ideal_y], linestyle=':', color=strat_color, alpha=0.45, lw=1.2, zorder=3)
-        
-        # Text label positioning
-        for key, pt in coords.items():
-            if strategy == 'C':
-                if key == 'N':
-                    ax.text(pt[0] + 0.015, pt[1] + 0.035, 'N', fontsize=9, fontweight='bold', color=strat_color, ha='left', va='bottom', zorder=12)
-                elif key == 'W':
-                    ax.text(pt[0] - 0.015, pt[1] + 0.035, 'W', fontsize=9, fontweight='bold', color=strat_color, ha='right', va='bottom', zorder=12)
-                elif key == 'C':
-                    ax.text(pt[0] - 0.018, pt[1] - 0.005, 'C', fontsize=9, fontweight='bold', color=strat_color, ha='right', va='center', zorder=12)
-            else:
-                ax.text(pt[0] + 0.015, pt[1] - 0.005, key, fontsize=9, fontweight='bold', color=strat_color, ha='left', va='center', zorder=12)
-    
-    # 3. Add Distance Measure Table Box (Euclidean Distance d = sqrt((1-F)^2 + (1-CU)^2))
-    dist_text = (
-        "Euclidean Distance to Ideal (1.0, 1.0):\n"
-        "• Strat A (Raw)  : Normal d=0.777 | Warn d=1.022 | Crit d=0.974 (Best Critical)\n"
-        "• Strat B (Rule) : Normal d=0.769 | Warn d=1.121 | Crit d=1.067 (Best Normal)\n"
-        "• Strat C (NL)   : Normal d=1.188 | Warn d=1.192 | Crit d=1.216"
+def bounded_kde(values, grid, half_width=0.34):
+    """Evaluate a boundary-reflected KDE on [0, 1] scaled to half_width."""
+    vals = np.asarray(values, dtype=float)
+    if len(vals) < 2 or np.allclose(vals.std(), 0.0):
+        density = np.zeros_like(grid)
+        idx = np.argmin(np.abs(grid - vals.mean()))
+        density[idx] = 1.0
+    else:
+        reflected = np.concatenate([vals, -vals, 2.0 - vals])
+        kde = gaussian_kde(reflected, bw_method="scott")
+        density = kde(grid)
+    max_d = density.max()
+    if max_d > 0:
+        density = (density / max_d) * half_width
+    return density
+
+
+def generate_faith_cu_distribution(df, comp_df):
+    """Figure 2: Two-panel raincloud (half-violin + strip + median/IQR) per strategy."""
+    print("Generating Figure 2: faith_cu_distribution.png ...")
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 4.0), sharey=True)
+    rng = np.random.default_rng(42)
+    grid = np.linspace(0.0, 1.0, 300)
+
+    panels = [
+        ("faithfulness", "(a) Faithfulness"),
+        ("context_utilization", "(b) Context Utilization"),
+    ]
+
+    for ax, (metric, title) in zip(axes, panels):
+        ax.axhline(0.0, color="#64748b", linestyle=":", linewidth=0.9, zorder=1)
+        ax.grid(axis="y", linestyle=":", alpha=0.4, zorder=0)
+
+        for idx, strat in enumerate(STRATEGIES):
+            sub_vals = df[df["strategy"] == strat][metric].to_numpy()
+            row = comp_df[(comp_df["Strategy_Code"] == strat) & (comp_df["Metric"] == metric)].iloc[0]
+            med = float(row["Median"])
+            q1 = float(row["Q1"])
+            q3 = float(row["Q3"])
+            fail_pct = float(row["Fail_Zero_Pct"])
+            color = STRATEGY_COLORS[strat]
+
+            # Half-violin on left of center idx
+            density = bounded_kde(sub_vals, grid, half_width=0.33)
+            ax.fill_betweenx(
+                grid,
+                idx - 0.04 - density,
+                idx - 0.04,
+                facecolor=color,
+                alpha=0.32,
+                edgecolor=color,
+                linewidth=0.9,
+                zorder=2,
+            )
+
+            # Strip / jitter points on right of center idx
+            nonzero_mask = sub_vals > 0.0
+            zero_mask = ~nonzero_mask
+            if nonzero_mask.any():
+                x_nz = idx + 0.07 + rng.uniform(0.0, 0.22, size=nonzero_mask.sum())
+                ax.scatter(
+                    x_nz,
+                    sub_vals[nonzero_mask],
+                    s=10,
+                    color=color,
+                    alpha=0.40,
+                    edgecolors="none",
+                    zorder=3,
+                )
+            if zero_mask.any():
+                x_z = idx + 0.08 + rng.uniform(0.0, 0.22, size=zero_mask.sum())
+                ax.scatter(
+                    x_z,
+                    np.zeros(zero_mask.sum()),
+                    s=13,
+                    color=color,
+                    alpha=0.75,
+                    edgecolors="#111111",
+                    linewidths=0.4,
+                    zorder=4,
+                )
+
+            # IQR bar and Median marker at center idx
+            ax.plot([idx, idx], [q1, q3], color="#111111", linewidth=2.8, solid_capstyle="round", zorder=5)
+            ax.scatter(
+                [idx],
+                [med],
+                s=46,
+                color="#ffffff",
+                edgecolors="#111111",
+                linewidths=1.4,
+                marker="D",
+                zorder=6,
+            )
+
+            # Direct dynamic annotation above [0, 1] range
+            ax.text(
+                idx,
+                1.045,
+                f"Med = {med:.3f}\n(Fail = {fail_pct:.1f}%)",
+                ha="center",
+                va="bottom",
+                fontsize=7.8,
+                fontweight="bold",
+                color=color,
+                linespacing=1.15,
+            )
+
+        n_per_strat = int(comp_df["N"].iloc[0])
+        ax.set_title(f"{title} (n = {n_per_strat}/strategy)", fontweight="bold", pad=8)
+        ax.set_xticks(range(len(STRATEGIES)))
+        ax.set_xticklabels([STRATEGY_LABELS[s] for s in STRATEGIES])
+        ax.set_xlim(-0.48, 2.45)
+        ax.set_ylim(-0.07, 1.24)
+        ax.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
+
+    axes[0].set_ylabel("RAGAS Score (0.0 to 1.0)")
+
+    legend_handles = [
+        Patch(facecolor="#64748b", alpha=0.32, edgecolor="#64748b", label="Density (bounded [0, 1])"),
+        Line2D([0], [0], marker="o", color="none", markerfacecolor="#64748b", alpha=0.55,
+               markersize=4.5, label="Non-zero response"),
+        Line2D([0], [0], marker="o", color="none", markerfacecolor="#64748b", markeredgecolor="#111111",
+               markeredgewidth=0.6, markersize=5, label="Zero score (== 0.0)"),
+        Line2D([0], [0], color="#111111", lw=2.8, label="IQR (Q1–Q3)"),
+        Line2D([0], [0], marker="D", color="none", markerfacecolor="#ffffff", markeredgecolor="#111111",
+               markeredgewidth=1.3, markersize=6, label="Median"),
+    ]
+    fig.legend(
+        handles=legend_handles,
+        loc="lower center",
+        ncol=5,
+        frameon=False,
+        bbox_to_anchor=(0.5, -0.01),
+        columnspacing=1.1,
+        handletextpad=0.4,
     )
-    ax.text(0.02, 0.98, dist_text, transform=ax.transAxes, fontsize=8.2, fontweight='bold', color='#1e293b', ha='left', va='top', zorder=20,
-            bbox=dict(boxstyle="round,pad=0.4", fc="#ffffff", ec="#cbd5e1", lw=1.2, alpha=0.92))
+    plt.tight_layout(rect=[0.0, 0.06, 1.0, 1.0])
+    out_path = os.path.join(OUTPUT_DIR, "faith_cu_distribution.png")
+    plt.savefig(out_path, dpi=DPI, bbox_inches="tight")
+    plt.close()
 
-    ax.set_xlabel("Faithfulness Metric (0.0 to 1.0)")
-    ax.set_ylabel("Context Utilization Metric (0.0 to 1.0)")
-    ax.set_title("Strategy Performance Trajectory Across Sensor Stress Scenarios\n(Dashed Guide Lines & Euclidean Distance to Ideal Point)", pad=15)
-    ax.set_xlim(-0.05, 1.08)
-    ax.set_ylim(-0.05, 1.08)
-    ax.grid(linestyle=':', alpha=0.35)
-    
-    legend_elements = [
-        Line2D([0], [0], color=colors['A'], lw=2, label=STRATEGY_LABELS_LEGEND['A']),
-        Line2D([0], [0], color=colors['B'], lw=2, label=STRATEGY_LABELS_LEGEND['B']),
-        Line2D([0], [0], color=colors['C'], lw=2, label=STRATEGY_LABELS_LEGEND['C']),
-        Line2D([0], [0], color='white', label=''), 
-        Line2D([0], [0], marker='o', color='gray', linestyle='None', markersize=9, label='Normal (N)'),
-        Line2D([0], [0], marker='^', color='gray', linestyle='None', markersize=8, label='Warning (W)'),
-        Line2D([0], [0], marker='*', color='gray', linestyle='None', markersize=11, label='Critical (C)'),
-        Line2D([0], [0], linestyle='--', color='gray', lw=1.2, label='Guide to Ideal (1.0, 1.0)')
+
+def generate_scenario_comparison(df, scen_df):
+    """Figure 3: Two-panel Violin + Median + 95% Bootstrap CI across scenarios per strategy."""
+    print("Generating Figure 3: scenario_comparison.png ...")
+    fig, axes = plt.subplots(1, 2, figsize=(8.0, 4.1), sharey=True)
+    grid = np.linspace(0.0, 1.0, 300)
+    offsets = {"normal": -0.27, "warning": 0.0, "critical": 0.27}
+
+    panels = [
+        ("faithfulness", "(a) Faithfulness across Sensor Scenarios"),
+        ("context_utilization", "(b) Context Utilization across Sensor Scenarios"),
     ]
-    ax.legend(handles=legend_elements, loc='lower right', framealpha=0.92)
-    
-    plt.tight_layout()
-    img_path = os.path.join(OUTPUT_DIR, 'arrow_plot.png')
-    plt.savefig(img_path, dpi=DPI)
-    plt.close()
-    return centroids
 
-def generate_failure_rate(df):
-    """Figure 5: failure_rate_en.png"""
-    print("Generating Figure 5: failure_rate.png...")
-    fig, ax = plt.subplots(figsize=(7.5, 5.2))
-    
-    strategies = ['A', 'B', 'C']
-    strategy_labels = ['Strategy A\n(Raw)', 'Strategy B\n(Rule-Based)', 
-                       'Strategy C\n(Natural Language)']
-    
-    faith_failure = []
-    cu_failure = []
-    for s in strategies:
-        subset = df[df['strategy'] == s]
-        faith_failure.append((subset['faithfulness'] == 0).mean() * 100)
-        cu_failure.append((subset['context_utilization'] == 0).mean() * 100)
-    
-    x = np.arange(len(strategies))
-    width = 0.35
-    
-    bars1 = ax.bar(x - width/2, faith_failure, width, 
-                   label='Faithfulness = 0\n(Total Hallucination)',
-                   color='#1f77b4', alpha=0.85, edgecolor='black', linewidth=0.5)
-    bars2 = ax.bar(x + width/2, cu_failure, width,
-                   label='Context Utilization = 0\n(Total Retrieval Failure)',
-                   color='#ff7f0e', alpha=0.85, edgecolor='black', linewidth=0.5)
-    
-    for bar in bars1:
-        height = bar.get_height()
-        ax.text(bar.get_x() + bar.get_width()/2., height + 0.5,
-                f'{height:.1f}%', ha='center', va='bottom', 
-                fontsize=9, fontweight='bold', color='#1f77b4')
-    for bar in bars2:
-        height = bar.get_height()
-        ax.text(bar.get_x() + bar.get_width()/2., height + 0.5,
-                f'{height:.1f}%', ha='center', va='bottom', 
-                fontsize=9, fontweight='bold', color='#ff7f0e')
-    
-    ax.set_xticks(x)
-    ax.set_xticklabels(strategy_labels)
-    ax.set_ylabel('Percentage of Rows (%)')
-    ax.set_title('Total Failure Rate per Strategy\n'
-                 '(Faithfulness = 0: Hallucination | Context Utilization = 0: Retrieval Failure)')
-    ax.set_ylim(0, 80)
-    ax.legend(loc='upper left', framealpha=0.9)
-    ax.grid(axis='y', linestyle=':', alpha=0.4)
-    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda y, _: f'{y:.0f}%'))
-    
-    plt.tight_layout()
-    img_path = os.path.join(OUTPUT_DIR, 'failure_rate.png')
-    plt.savefig(img_path, dpi=DPI)
-    plt.close()
+    for ax, (metric, title) in zip(axes, panels):
+        ax.axhline(0.0, color="#64748b", linestyle=":", linewidth=0.8, zorder=1)
+        ax.grid(axis="y", linestyle=":", alpha=0.4, zorder=0)
 
-def generate_faith_cu_distribution(df):
-    """Figure 1: faith_cu_distribution_en.png — Vertical Stack"""
-    print("Generating Figure 1: faith_cu_distribution.png (Vertical Stack)...")
-    
-    fig, (ax_l, ax_r) = plt.subplots(2, 1, figsize=(7.5, 9.2))
-    strategies = ['A', 'B', 'C']
-    strategy_labels = [STRATEGY_LABELS[s] for s in strategies]
-    x = np.arange(len(strategies))
-    width = 0.25
-    
-    subplots_config = [
-        ('faithfulness', ax_l, 'Faithfulness Performance Distribution'),
-        ('context_utilization', ax_r, 'Context Utilization Performance Distribution')
-    ]
-    
-    for metric, ax, title in subplots_config:
-        ax2 = ax.twinx()
-        
-        m_all = []
-        m_nz = []
-        f_rate = []
-        
-        for s in strategies:
-            sub = df[df['strategy'] == s][metric]
-            nz = sub[sub > 0]
-            
-            m_all.append(sub.median())
-            m_nz.append(nz.median() if len(nz) > 0 else 0)
-            f_rate.append((sub == 0).mean() * 100)
-            
-        bars1 = ax.bar(x - width, m_all, width, label='Median (all)', color='#1f77b4', edgecolor='black', linewidth=0.5)
-        bars2 = ax.bar(x, m_nz, width, label='Median (non-zero)', color='#aec7e8', edgecolor='black', linewidth=0.5)
-        bars3 = ax2.bar(x + width, f_rate, width, label='Failure Rate (%)', color='#d62728', alpha=0.85, edgecolor='black', linewidth=0.5)
-        
-        ax.set_ylabel('Median Score (Left Axis)')
-        ax.set_ylim(0, 1.05)
-        ax.grid(axis='y', linestyle=':', alpha=0.5)
-        
-        ax2.set_ylabel('Failure Rate (%) (Right Axis)', color='#d62728')
-        ax2.set_ylim(0, 105)
-        ax2.yaxis.set_major_formatter(plt.FuncFormatter(lambda y, _: f'{y:.0f}%'))
-        ax2.tick_params(axis='y', labelcolor='#d62728')
-        
-        ax.set_xticks(x)
-        ax.set_xticklabels(strategy_labels)
-        ax.set_title(title, fontsize=11, fontweight='bold', pad=8)
-        
-        for bar in bars1:
-            h = bar.get_height()
-            ax.annotate(f'{h:.3f}', xy=(bar.get_x() + bar.get_width()/2, h),
-                        xytext=(0, 3), textcoords="offset points",
-                        ha='center', va='bottom', fontsize=8, fontweight='bold')
-        for bar in bars2:
-            h = bar.get_height()
-            ax.annotate(f'{h:.3f}', xy=(bar.get_x() + bar.get_width()/2, h),
-                        xytext=(0, 3), textcoords="offset points",
-                        ha='center', va='bottom', fontsize=8, fontweight='bold')
-                        
-        for bar in bars3:
-            h = bar.get_height()
-            ax2.annotate(f'{h:.1f}%', xy=(bar.get_x() + bar.get_width()/2, h),
-                         xytext=(0, 3), textcoords="offset points",
-                         ha='center', va='bottom', fontsize=8, fontweight='bold', color='#d62728')
-                         
-        h_l, l_l = ax.get_legend_handles_labels()
-        h_r, l_r = ax2.get_legend_handles_labels()
-        ax.legend(h_l + h_r, l_l + l_r, loc='upper left')
-        
-    fig.suptitle("Performance Distribution per Strategy: Median and Failure Rate", fontsize=12, fontweight='bold', y=0.995)
-    plt.tight_layout()
-    img_path = os.path.join(OUTPUT_DIR, 'faith_cu_distribution.png')
-    plt.savefig(img_path, dpi=DPI)
-    plt.close()
+        for idx, strat in enumerate(STRATEGIES):
+            for scen in SCENARIOS:
+                pos = idx + offsets[scen]
+                sub_vals = df[(df["strategy"] == strat) & (df["scenario"] == scen)][metric].to_numpy()
+                row = scen_df[
+                    (scen_df["Strategy_Code"] == strat)
+                    & (scen_df["Scenario"] == scen)
+                    & (scen_df["Metric"] == metric)
+                ].iloc[0]
 
-def generate_dual_heatmap(df):
-    """Figure 4: dual_heatmap_scenario_en.png — Vertical Stack"""
-    print("Generating Figure 4: dual_heatmap_scenario.png (Vertical Stack)...")
-    
-    fig, axes = plt.subplots(2, 1, figsize=(7.5, 8.5))
-    fig.suptitle("Percentage Performance Decrease from Normal Scenario\n"
-                 "(0% = equal to normal, red = large decrease)", 
-                 fontsize=12, fontweight='bold', y=0.995)
-    
-    metrics = ['faithfulness', 'context_utilization']
-    titles = ['Faithfulness Degradation (% Drop)', 'Context Utilization Degradation (% Drop)']
-    scenarios = ['normal', 'warning', 'critical']
-    scenario_labels = ['Normal\n(Baseline)', 'Warning\n(% drop)', 'Critical\n(% drop)']
-    strategies = ['A', 'B', 'C']
-    strategy_labels = ['A (Raw)', 'B (Rule-Based)', 'C (NL)']
-    
-    for ax, metric, title in zip(axes, metrics, titles):
-        pivot_mean = df.groupby(['scenario', 'strategy'])[metric].mean().unstack()
-        pivot_mean = pivot_mean.reindex(scenarios)[strategies]
-        
-        normal_vals = pivot_mean.loc['normal']
-        pct_change = pivot_mean.copy()
-        for scenario in scenarios:
-            if scenario == 'normal':
-                pct_change.loc[scenario] = 0.0
-            else:
-                pct_change.loc[scenario] = ((normal_vals - pivot_mean.loc[scenario]) / 
-                                            normal_vals.replace(0, float('nan'))) * 100
-        
-        annot = pd.DataFrame(index=scenarios, columns=strategies, dtype=str)
-        for scenario in scenarios:
-            for strategy in strategies:
-                abs_val = pivot_mean.loc[scenario, strategy]
-                pct_val = pct_change.loc[scenario, strategy]
-                if scenario == 'normal':
-                    annot.loc[scenario, strategy] = f'{abs_val:.3f}\n(baseline)'
-                else:
-                    annot.loc[scenario, strategy] = f'{abs_val:.3f}\n(-{pct_val:.1f}%)'
-        
-        pct_display = pct_change.clip(lower=0)
-        
-        sns.heatmap(
-            pct_display.astype(float),
-            ax=ax,
-            cmap='RdYlGn_r',
-            vmin=0, vmax=60,
-            annot=annot.values,
-            fmt='',
-            linewidths=0.5,
-            linecolor='white',
-            cbar_kws={'label': '% Decrease from Normal', 'shrink': 0.8},
-            xticklabels=strategy_labels,
-            yticklabels=scenario_labels,
-            annot_kws={'size': 9}
+                med = float(row["Median"])
+                ci_lo = float(row["Median_CI_Low"])
+                ci_hi = float(row["Median_CI_High"])
+                color = SCENARIO_COLORS[scen]
+                marker = SCENARIO_MARKERS[scen]
+
+                # Symmetric violin bounded to [0, 1]
+                density = bounded_kde(sub_vals, grid, half_width=0.115)
+                ax.fill_betweenx(
+                    grid,
+                    pos - density,
+                    pos + density,
+                    facecolor=color,
+                    alpha=0.30,
+                    edgecolor=color,
+                    linewidth=0.8,
+                    zorder=2,
+                )
+
+                # 95% Bootstrap CI error bar and Median marker
+                yerr_lo = max(0.0, med - ci_lo)
+                yerr_hi = max(0.0, ci_hi - med)
+                ax.errorbar(
+                    [pos],
+                    [med],
+                    yerr=[[yerr_lo], [yerr_hi]],
+                    fmt=marker,
+                    color="#111111",
+                    ecolor="#111111",
+                    elinewidth=1.4,
+                    capsize=2.8,
+                    capthick=1.1,
+                    markersize=5.2,
+                    markerfacecolor=color,
+                    markeredgecolor="#111111",
+                    markeredgewidth=0.9,
+                    zorder=5,
+                )
+
+                # Median label above [0, 1] range
+                ax.text(
+                    pos,
+                    1.035,
+                    f"{med:.2f}",
+                    ha="center",
+                    va="bottom",
+                    fontsize=7.3,
+                    fontweight="bold",
+                    color=color,
+                )
+
+        ax.set_title(title, fontweight="bold", pad=8)
+        ax.set_xticks(range(len(STRATEGIES)))
+        ax.set_xticklabels([STRATEGY_LABELS[s] for s in STRATEGIES])
+        ax.set_xlim(-0.48, 2.48)
+        ax.set_ylim(-0.05, 1.15)
+        ax.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
+
+    axes[0].set_ylabel("RAGAS Score (0.0 to 1.0)")
+
+    # Build legend with dynamic sample counts from phase2_per_scenario.csv
+    scen_counts = {
+        scen: int(scen_df[scen_df["Scenario"] == scen]["N"].iloc[0])
+        for scen in SCENARIOS
+    }
+    legend_handles = [
+        Line2D(
+            [0], [0],
+            marker=SCENARIO_MARKERS[sc],
+            color="#111111",
+            lw=1.3,
+            markerfacecolor=SCENARIO_COLORS[sc],
+            markeredgecolor="#111111",
+            markersize=5.5,
+            label=f"{SCENARIO_NAME[sc]} ({SCENARIO_CODE[sc]}, n={scen_counts[sc]})",
         )
-        
-        ax.set_title(title, fontsize=11, fontweight='bold', pad=8)
-        ax.set_xlabel('Strategy', fontsize=10)
-        ax.set_ylabel('Scenario', fontsize=10)
-        ax.tick_params(axis='x', rotation=0)
-        ax.tick_params(axis='y', rotation=0)
-    
-    plt.tight_layout()
-    img_path = os.path.join(OUTPUT_DIR, 'dual_heatmap_scenario.png')
-    plt.savefig(img_path, dpi=DPI, bbox_inches='tight')
+        for sc in SCENARIOS
+    ] + [
+        Patch(facecolor="#64748b", alpha=0.30, edgecolor="#64748b", label="Violin density + Median with 95% Bootstrap CI"),
+    ]
+    fig.legend(
+        handles=legend_handles,
+        loc="lower center",
+        ncol=4,
+        frameon=False,
+        bbox_to_anchor=(0.5, -0.01),
+        columnspacing=1.1,
+        handletextpad=0.4,
+    )
+    plt.tight_layout(rect=[0.0, 0.06, 1.0, 1.0])
+    out_path = os.path.join(OUTPUT_DIR, "scenario_comparison.png")
+    plt.savefig(out_path, dpi=DPI, bbox_inches="tight")
     plt.close()
 
-def generate_scenario_comparison(df):
-    """Figure 2: scenario_comparison_en.png — Vertical Stack"""
-    print("Generating Figure 2: scenario_comparison.png (Vertical Stack)...")
-    fig, (ax_l, ax_r) = plt.subplots(2, 1, figsize=(7.5, 8.5))
-    
-    strategies = ['A', 'B', 'C']
-    scenarios = ['normal', 'warning', 'critical']
-    colors_scen = {'normal': '#2ca02c', 'warning': '#ff7f0e', 'critical': '#d62728'}
-    labels_scen = {'normal': 'Normal', 'warning': 'Warning', 'critical': 'Critical'}
-    
-    x_scen = np.arange(len(strategies))
-    w_scen = 0.25
-    
-    for idx_sc, scen in enumerate(scenarios):
-        vals_faith = []
-        for s in strategies:
-            sub = df[(df['strategy'] == s) & (df['scenario'] == scen)]
-            vals_faith.append(sub['faithfulness'].median())
-            
-        rects_l = ax_l.bar(x_scen + (idx_sc - 1) * w_scen, vals_faith, w_scen,
-                           label=labels_scen[scen], color=colors_scen[scen], edgecolor='black', linewidth=0.5)
-        
-        for r in rects_l:
-            h = r.get_height()
-            ax_l.annotate(f'{h:.2f}',
-                          xy=(r.get_x() + r.get_width() / 2, h),
-                          xytext=(0, 2), textcoords="offset points",
-                          ha='center', va='bottom', fontsize=7.5, fontweight='bold')
-            
-    ax_l.set_title("Faithfulness (Median) per Scenario", fontsize=11, fontweight='bold')
-    ax_l.set_xticks(x_scen)
-    ax_l.set_xticklabels([STRATEGY_LABELS[s] for s in strategies])
-    ax_l.set_ylabel("Median Score")
-    ax_l.set_ylim(0, 1.05)
-    ax_l.legend()
-    ax_l.grid(axis='y', linestyle=':', alpha=0.5)
-    
-    for idx_sc, scen in enumerate(scenarios):
-        vals_cu = []
-        for s in strategies:
-            sub = df[(df['strategy'] == s) & (df['scenario'] == scen)]
-            vals_cu.append(sub['context_utilization'].median())
-            
-        rects_r = ax_r.bar(x_scen + (idx_sc - 1) * w_scen, vals_cu, w_scen,
-                           label=labels_scen[scen], color=colors_scen[scen], edgecolor='black', linewidth=0.5)
-        
-        for r in rects_r:
-            h = r.get_height()
-            ax_r.annotate(f'{h:.2f}',
-                          xy=(r.get_x() + r.get_width() / 2, h),
-                          xytext=(0, 2), textcoords="offset points",
-                          ha='center', va='bottom', fontsize=7.5, fontweight='bold')
-            
-    ax_r.set_title("Context Utilization (Median) per Scenario", fontsize=11, fontweight='bold')
-    ax_r.set_xticks(x_scen)
-    ax_r.set_xticklabels([STRATEGY_LABELS[s] for s in strategies])
-    ax_r.set_ylabel("Median Score")
-    ax_r.set_ylim(0, 1.05)
-    ax_r.legend()
-    ax_r.grid(axis='y', linestyle=':', alpha=0.5)
-    
-    fig.suptitle("Comparison of Metric Medians Across Scenarios and Strategies", fontsize=12, fontweight='bold', y=0.995)
+
+def generate_arrow_plot(scen_df, euc_df):
+    """Figure 4: Trajectory plot (Faithfulness Median vs CU Median) with Nm/Wn/Cr labels & per-response d_i."""
+    print("Generating Figure 4: arrow_plot.png ...")
+    fig, ax = plt.subplots(figsize=(5.8, 4.9))
+
+    ideal_x, ideal_y = 1.0, 1.0
+    ax.scatter(
+        ideal_x,
+        ideal_y,
+        marker="*",
+        s=260,
+        color="#FFD700",
+        edgecolors="#111111",
+        linewidths=1.0,
+        zorder=20,
+    )
+    ax.text(
+        0.955,
+        0.995,
+        "Ideal Point (1.0, 1.0)",
+        ha="right",
+        va="top",
+        fontsize=8.0,
+        fontweight="bold",
+        color="#1e293b",
+        bbox=dict(boxstyle="round,pad=0.25", fc="#fefce8", ec="#ca8a04", lw=0.9, alpha=0.95),
+        zorder=21,
+    )
+
+    # Offsets (dx, dy, ha, va, use_leader) carefully placed to avoid all collisions
+    label_offsets = {
+        "A": {
+            "normal":   (-0.025,  0.030, "right", "bottom", False),
+            "warning":  (-0.030, -0.020, "right", "top",    False),
+            "critical": ( 0.030,  0.020, "left",  "bottom", False),
+        },
+        "B": {
+            "normal":   (-0.030,  0.028, "right", "bottom", False),
+            "warning":  (-0.028, -0.025, "right", "top",    False),
+            "critical": (-0.030,  0.012, "right", "bottom", False),
+        },
+        "C": {
+            "normal":   ( 0.045,  0.085, "left",  "bottom", True),
+            "warning":  ( 0.000, -0.068, "center","top",    True),
+            "critical": (-0.065,  0.080, "right", "bottom", True),
+        },
+    }
+
+    for strat in STRATEGIES:
+        color = STRATEGY_COLORS[strat]
+        pts = {}
+        for scen in SCENARIOS:
+            f_med = float(
+                scen_df[
+                    (scen_df["Strategy_Code"] == strat)
+                    & (scen_df["Scenario"] == scen)
+                    & (scen_df["Metric"] == "faithfulness")
+                ]["Median"].iloc[0]
+            )
+            cu_med = float(
+                scen_df[
+                    (scen_df["Strategy_Code"] == strat)
+                    & (scen_df["Scenario"] == scen)
+                    & (scen_df["Metric"] == "context_utilization")
+                ]["Median"].iloc[0]
+            )
+            pts[scen] = (f_med, cu_med)
+
+        z_base = 10 if strat == "C" else 6
+        for scen in SCENARIOS:
+            x_val, y_val = pts[scen]
+            m_size = 62 if scen != "critical" else 56
+            ax.scatter(
+                x_val,
+                y_val,
+                marker=SCENARIO_MARKERS[scen],
+                s=m_size,
+                color=color,
+                edgecolors="#111111",
+                linewidths=0.8,
+                zorder=z_base,
+            )
+
+        # Trajectory arrows Nm -> Wn -> Cr
+        for sc_from, sc_to in [("normal", "warning"), ("warning", "critical")]:
+            x0, y0 = pts[sc_from]
+            x1, y1 = pts[sc_to]
+            if np.hypot(x1 - x0, y1 - y0) > 1e-4:
+                ax.annotate(
+                    "",
+                    xy=(x1, y1),
+                    xytext=(x0, y0),
+                    arrowprops=dict(
+                        arrowstyle="->",
+                        color=color,
+                        lw=1.7,
+                        shrinkA=5,
+                        shrinkB=5,
+                        mutation_scale=12,
+                    ),
+                    zorder=z_base - 1,
+                )
+
+        # Subtle dashed guide lines from Nm and Cr to Ideal Point
+        ax.plot(
+            [pts["normal"][0], ideal_x],
+            [pts["normal"][1], ideal_y],
+            linestyle="--",
+            color=color,
+            alpha=0.25,
+            lw=0.9,
+            zorder=2,
+        )
+        ax.plot(
+            [pts["critical"][0], ideal_x],
+            [pts["critical"][1], ideal_y],
+            linestyle=":",
+            color=color,
+            alpha=0.35,
+            lw=1.0,
+            zorder=2,
+        )
+
+        # Scenario labels Nm, Wn, Cr
+        for scen in SCENARIOS:
+            px, py = pts[scen]
+            dx, dy, ha, va, use_leader = label_offsets[strat][scen]
+            lbl = SCENARIO_CODE[scen]
+            if use_leader:
+                ax.annotate(
+                    lbl,
+                    xy=(px, py),
+                    xytext=(px + dx, py + dy),
+                    ha=ha,
+                    va=va,
+                    fontsize=8.2,
+                    fontweight="bold",
+                    color=color,
+                    arrowprops=dict(arrowstyle="-", color=color, lw=0.75, shrinkA=0, shrinkB=3),
+                    zorder=15,
+                )
+            else:
+                ax.text(
+                    px + dx,
+                    py + dy,
+                    lbl,
+                    ha=ha,
+                    va=va,
+                    fontsize=8.2,
+                    fontweight="bold",
+                    color=color,
+                    zorder=15,
+                )
+
+    # Dynamic per-response Euclidean distance box from euclidean_distance.csv
+    dist_lines = ["Per-Response $d_i$ — Med [IQR]:"]
+    for strat in STRATEGIES:
+        parts = []
+        for scen in SCENARIOS:
+            r = euc_df[(euc_df["Scope"] == scen) & (euc_df["Strategy_Code"] == strat)].iloc[0]
+            parts.append(f"{SCENARIO_CODE[scen]} {r['Median']:.3f} [{r['IQR']:.2f}]")
+        r_all = euc_df[(euc_df["Scope"] == "overall") & (euc_df["Strategy_Code"] == strat)].iloc[0]
+        dist_lines.append(
+            f"Strat {strat}: " + ", ".join(parts) + f" (All: {r_all['Median']:.3f})"
+        )
+
+    ax.text(
+        0.985,
+        0.13,
+        "\n".join(dist_lines),
+        transform=ax.transAxes,
+        ha="right",
+        va="bottom",
+        fontsize=6.7,
+        color="#1e293b",
+        linespacing=1.28,
+        bbox=dict(boxstyle="round,pad=0.35", fc="#ffffff", ec="#cbd5e1", lw=0.9, alpha=0.96),
+        zorder=20,
+    )
+
+    legend_elements = [
+        Line2D([0], [0], color=STRATEGY_COLORS[s], lw=2.0, label=STRATEGY_SHORT[s])
+        for s in STRATEGIES
+    ] + [
+        Line2D(
+            [0], [0],
+            marker=SCENARIO_MARKERS[sc],
+            color="none",
+            markerfacecolor="#64748b",
+            markeredgecolor="#111111",
+            markersize=5.5,
+            label=f"{SCENARIO_NAME[sc]} ({SCENARIO_CODE[sc]})",
+        )
+        for sc in SCENARIOS
+    ]
+    ax.legend(
+        handles=legend_elements,
+        loc="center right",
+        bbox_to_anchor=(0.985, 0.57),
+        frameon=True,
+        facecolor="#ffffff",
+        edgecolor="#cbd5e1",
+        framealpha=0.94,
+        fontsize=7.4,
+        handlelength=1.6,
+    )
+
+    ax.set_xlabel("Faithfulness (Median)")
+    ax.set_ylabel("Context Utilization (Median)")
+    ax.set_title("Strategy Trajectory Across Sensor Stress Scenarios", fontweight="bold", pad=8)
+    ax.set_xlim(-0.04, 1.07)
+    ax.set_ylim(-0.12, 1.07)
+    ax.set_xticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
+    ax.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
+    ax.grid(linestyle=":", alpha=0.35)
+
     plt.tight_layout()
-    img_path = os.path.join(OUTPUT_DIR, 'scenario_comparison.png')
-    plt.savefig(img_path, dpi=DPI)
+    out_path = os.path.join(OUTPUT_DIR, "arrow_plot.png")
+    plt.savefig(out_path, dpi=DPI, bbox_inches="tight")
     plt.close()
+
+
+def generate_ecdf_sensitivity(df, comp_df):
+    """Figure 5: Two-panel ECDF with threshold lines at 0.0, 0.1, 0.2, 0.3."""
+    print("Generating Figure 5: ecdf_sensitivity.png ...")
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.9), sharey=True)
+    thresholds = [0.0, 0.1, 0.2, 0.3]
+
+    panels = [
+        ("faithfulness", "(a) Faithfulness ECDF", "Fail_Zero_Pct", "Fail_Le03_Pct"),
+        ("context_utilization", "(b) Context Utilization ECDF", "Fail_Zero_Pct", "Fail_Le03_Pct"),
+    ]
+
+    for ax, (metric, title, col_t0, col_t3) in zip(axes, panels):
+        ax.fill_between([0.0, 0.3], 0.0, 100.0, color="#f1f5f9", alpha=0.85, zorder=0)
+        ax.grid(axis="y", linestyle=":", alpha=0.4, zorder=0)
+
+        for t in thresholds:
+            ax.plot([t, t], [0.0, 100.0], color="#475569", linestyle="--", linewidth=0.85, alpha=0.75, zorder=2)
+            ax.text(
+                t,
+                102.0,
+                f"{t:.1f}",
+                ha="center",
+                va="bottom",
+                fontsize=7.3,
+                color="#334155",
+                fontweight="bold",
+            )
+
+        for strat in STRATEGIES:
+            vals = np.sort(df[df["strategy"] == strat][metric].to_numpy())
+            n = len(vals)
+            # Collapse ties so the vertical step at repeated values (especially 0.0) renders cleanly
+            uniq_x, counts = np.unique(vals, return_counts=True)
+            cum_pct = np.cumsum(counts) / n * 100.0
+
+            xs = np.concatenate([[-0.03], uniq_x, [1.0]])
+            ys = np.concatenate([[0.0], cum_pct, [100.0]])
+            color = STRATEGY_COLORS[strat]
+
+            ax.step(
+                xs,
+                ys,
+                where="post",
+                color=color,
+                linestyle=STRATEGY_LINESTYLES[strat],
+                linewidth=1.9,
+                label=STRATEGY_SHORT[strat],
+                zorder=4,
+            )
+
+            # Mark exact values at threshold cutoffs 0.0, 0.1, 0.2, 0.3
+            for t in thresholds:
+                pct_at_t = (vals <= t).mean() * 100.0
+                ax.scatter([t], [pct_at_t], s=18, color=color, edgecolors="#ffffff", linewidths=0.5, zorder=6)
+
+        # Callout box summarizing failure rate from tau=0.0 to tau=0.3 dynamically
+        summary_lines = [r"Failure Rate ($\tau = 0.0 \rightarrow 0.3$):"]
+        for strat in STRATEGIES:
+            row = comp_df[(comp_df["Strategy_Code"] == strat) & (comp_df["Metric"] == metric)].iloc[0]
+            p0 = float(row[col_t0])
+            p3 = float(row[col_t3])
+            summary_lines.append(f"Strat {strat}: {p0:.1f}% \u2192 {p3:.1f}%")
+
+        box_y = 0.04 if metric == "faithfulness" else 0.04
+        ax.text(
+            0.97,
+            box_y,
+            "\n".join(summary_lines),
+            transform=ax.transAxes,
+            ha="right",
+            va="bottom",
+            fontsize=7.2,
+            color="#1e293b",
+            linespacing=1.25,
+            bbox=dict(boxstyle="round,pad=0.32", fc="#ffffff", ec="#cbd5e1", lw=0.9, alpha=0.94),
+            zorder=8,
+        )
+
+        ax.set_title(title, fontweight="bold", pad=15)
+        ax.set_xlabel("RAGAS Score Threshold ($\\tau$)")
+        ax.set_xlim(-0.04, 1.03)
+        ax.set_ylim(-2.0, 108.0)
+        ax.set_xticks([0.0, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9, 1.0])
+        ax.set_yticks([0, 20, 40, 60, 80, 100])
+        ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda y, _: f"{y:.0f}%"))
+
+    axes[0].set_ylabel("Cumulative Responses ≤ $\\tau$ (%)")
+
+    legend_handles = [
+        Line2D([0], [0], color=STRATEGY_COLORS[s], linestyle=STRATEGY_LINESTYLES[s], lw=2.0, label=STRATEGY_SHORT[s])
+        for s in STRATEGIES
+    ] + [
+        Line2D([0], [0], color="#475569", linestyle="--", lw=1.0, label=r"Sensitivity thresholds ($\tau \in \{0.0, 0.1, 0.2, 0.3\}$)"),
+    ]
+    fig.legend(
+        handles=legend_handles,
+        loc="lower center",
+        ncol=4,
+        frameon=False,
+        bbox_to_anchor=(0.5, -0.01),
+        columnspacing=1.1,
+        handletextpad=0.5,
+    )
+    plt.tight_layout(rect=[0.0, 0.06, 1.0, 1.0])
+    out_path = os.path.join(OUTPUT_DIR, "ecdf_sensitivity.png")
+    plt.savefig(out_path, dpi=DPI, bbox_inches="tight")
+    plt.close()
+
+
+def remove_obsolete_figures():
+    """Remove obsolete redundant charts replaced by ECDF and scenario violin plots."""
+    for obsolete in ["failure_rate.png", "dual_heatmap_scenario.png"]:
+        path = os.path.join(OUTPUT_DIR, obsolete)
+        if os.path.exists(path):
+            os.remove(path)
+            print(f"Removed obsolete figure: {path}")
+
 
 def main():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    if not os.path.exists(INPUT_CSV):
-        print(f"Error: {INPUT_CSV} not found.")
-        return
+    for req_path in [INPUT_CSV, COMP_CSV, SCEN_CSV, EUC_CSV]:
+        if not os.path.exists(req_path):
+            raise FileNotFoundError(f"Required data file not found: {req_path}")
+
     df = pd.read_csv(INPUT_CSV)
-    generate_faith_cu_distribution(df)
-    generate_dual_heatmap(df)
-    generate_arrow_plot(df)
-    generate_scenario_comparison(df)
-    generate_failure_rate(df)
-    print("Strategy C labels separated cleanly in:", OUTPUT_DIR)
+    comp_df = pd.read_csv(COMP_CSV)
+    scen_df = pd.read_csv(SCEN_CSV)
+    euc_df = pd.read_csv(EUC_CSV)
+
+    generate_faith_cu_distribution(df, comp_df)
+    generate_scenario_comparison(df, scen_df)
+    generate_arrow_plot(scen_df, euc_df)
+    generate_ecdf_sensitivity(df, comp_df)
+    remove_obsolete_figures()
+    print("All 4 revised figures generated cleanly in:", OUTPUT_DIR)
+
 
 if __name__ == "__main__":
     main()
