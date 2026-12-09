@@ -72,3 +72,4 @@ manuscript/*.fls
 # Local Documentation & Agent Skills
 docs/
 .claude/
+.agents/
