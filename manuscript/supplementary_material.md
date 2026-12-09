@@ -2,6 +2,22 @@
 
 *(Prepared for double-blind peer review; all author and institutional identifiers omitted.)*
 
+## Component-to-Source Mapping
+
+The main manuscript refers to pipeline components by function. Their implementations in the replication package are:
+
+| Component (manuscript term) | Source file |
+| :--- | :--- |
+| Seeded synthetic profile generator | `step1_generate_sensor.py` |
+| Threshold-mapping module (Table 2, Strategy B) | `helpers.py` |
+| Deployed RAG pipeline (hybrid retrieval, region cascade, reranking, generation) | `rag_engine_v2.py`, `quick_wins_rag.py` |
+| Answer generation runner | `step3_v2_generate_answers.py` |
+| Unified 720-row evaluation dataset | `results_final.csv` |
+| Enriched forensic annotations | `results_enriched.csv` |
+| Synthetic sensor dataset (60 profiles) | `sensor_dataset.json` |
+| Verified qualitative cases (Table 9) | `verified_qualitative_cases.json` |
+| Judge language-guard instruction | `JUDGE_LANGUAGE_GUARD` constant |
+
 ## Supplementary Note A: Actual Prompt Templates and Assembly
 
 To ensure full reproducibility, the exact prompt structures implemented in `rag_engine_v2.py`, `step3_v2_generate_answers.py`, and `helpers.py` are documented below.
