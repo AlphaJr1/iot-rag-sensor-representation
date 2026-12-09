@@ -1,0 +1,13 @@
+Strategy,Strategy_Code,Failure_Mode,Count,Pct,Pathology_Query_Count,Pathology_Share_Within_Mode_Pct
+Strategy A (Raw),A,Double_Failure_F0_CU0,19,7.916666666666666,1,5.263157894736842
+Strategy A (Raw),A,Retrieval_Miss_Only_Fgt0_CU0,14,5.833333333333333,1,7.142857142857142
+Strategy A (Raw),A,Grounding_Failure_With_Context_F0_CUgt0,45,18.75,3,6.666666666666667
+Strategy A (Raw),A,Partial_NonZero_Fgt0_CUgt0,162,67.5,16,9.876543209876543
+Strategy B (Rule-Based),B,Double_Failure_F0_CU0,16,6.666666666666667,0,0.0
+Strategy B (Rule-Based),B,Retrieval_Miss_Only_Fgt0_CU0,36,15.0,2,5.555555555555555
+Strategy B (Rule-Based),B,Grounding_Failure_With_Context_F0_CUgt0,15,6.25,0,0.0
+Strategy B (Rule-Based),B,Partial_NonZero_Fgt0_CUgt0,173,72.08333333333333,19,10.982658959537572
+Strategy C (Natural Language),C,Double_Failure_F0_CU0,11,4.583333333333333,0,0.0
+Strategy C (Natural Language),C,Retrieval_Miss_Only_Fgt0_CU0,145,60.416666666666664,11,7.586206896551724
+Strategy C (Natural Language),C,Grounding_Failure_With_Context_F0_CUgt0,3,1.25,0,0.0
+Strategy C (Natural Language),C,Partial_NonZero_Fgt0_CUgt0,81,33.75,10,12.345679012345679

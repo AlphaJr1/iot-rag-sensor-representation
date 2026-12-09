@@ -1,13 +1,83 @@
 {
+  "files": {
+    "results_final.csv": {
+      "path": "data/results_final.csv",
+      "sha256": "856b00781ecb8a81ff91b3ff6affcdad397326346b479588eaa171af8f73bdcd",
+      "bytes": 4608565,
+      "rows": 720
+    },
+    "results_enriched.csv": {
+      "path": "data/results_enriched.csv",
+      "sha256": "2aed23de0834c6323507128f5fd772b37f866f5382d0a207cf6efb64661b0ea1",
+      "bytes": 16389242,
+      "rows": 720
+    }
+  },
+  "dataset_metadata": {
+    "total_rows": 720,
+    "paired_questions": 240,
+    "unique_sensors": 60,
+    "pairing_key": [
+      "question",
+      "sensor_id"
+    ],
+    "sample_index_alignment": {
+      "total_paired_items": 240,
+      "sample_index_equal_A_B": 26,
+      "sample_index_equal_A_C": 5,
+      "sample_index_equal_B_C": 2
+    },
+    "missing_values_total": 0,
+    "strategies": {
+      "A": 240,
+      "B": 240,
+      "C": 240
+    },
+    "scenarios": {
+      "normal": {
+        "rows": 222,
+        "paired_questions": 74,
+        "unique_sensors": 20
+      },
+      "warning": {
+        "rows": 246,
+        "paired_questions": 82,
+        "unique_sensors": 20
+      },
+      "critical": {
+        "rows": 252,
+        "paired_questions": 84,
+        "unique_sensors": 20
+      }
+    },
+    "question_types": {
+      "T1": {
+        "rows": 180,
+        "paired_questions": 60
+      },
+      "T2": {
+        "rows": 180,
+        "paired_questions": 60
+      },
+      "T3": {
+        "rows": 180,
+        "paired_questions": 60
+      },
+      "T4": {
+        "rows": 180,
+        "paired_questions": 60
+      }
+    }
+  },
   "strategies": {
     "A": {
-      "h_mean": 0.30377274426825535
+      "h_mean": 0.3037727442682553
     },
     "B": {
-      "h_mean": 0.3376548526557626
+      "h_mean": 0.33765485265576267
     },
     "C": {
-      "h_mean": 0.3072198105393233
+      "h_mean": 0.30721981053932323
     }
   },
   "question_types": {
@@ -17,8 +87,8 @@
     "T4": 0.3494876803026781
   },
   "scenarios": {
-    "critical": 0.3092854625608384,
-    "normal": 0.43777328704704044,
-    "warning": 0.3107584604377947
+    "normal": 0.4377732870470404,
+    "warning": 0.3107584604377947,
+    "critical": 0.3092854625608384
   }
 }
