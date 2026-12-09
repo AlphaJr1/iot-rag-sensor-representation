@@ -1124,10 +1124,9 @@ def main():
     add_h1("Data and Code Availability")
     add_body(
         "An anonymized replication package containing the evaluation dataset (results_final.csv, SHA-256 856b0078...; "
-        "results_enriched.csv, SHA-256 2aed23de...), statistical analysis routines, and RAG pipeline code is available for "
-        "double-blind peer review (https://anonymous.4open.science/r/iot-rag-sensor-representation). Full prompt templates, "
-        "strategy-by-scenario descriptive statistics, and SHA-256 checksums are provided in the accompanying Supplementary Material.",
-        align=WD_ALIGN_PARAGRAPH.LEFT,
+        "results_enriched.csv, SHA-256 2aed23de...), statistical analysis routines, and RAG pipeline code is available upon "
+        "reasonable request through the editorial office for double-blind peer review. Full prompt templates, "
+        "strategy-by-scenario descriptive statistics, and SHA-256 checksums are provided in the accompanying Supplementary Material."
     )
 
     # ================= REFERENCES =================
