@@ -1,4 +1,5 @@
 import os
+import re
 import docx
 from docx.shared import Inches, Pt, Mm
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -196,15 +197,16 @@ def main():
     abs_text = (
         "Retrieval-Augmented Generation (RAG) assistants for Nutrient Film Technique (NFT) hydroponics must integrate "
         "dynamic Internet of Things (IoT) telemetry with static agronomic literature. This study compares three telemetry "
-        "representation strategies: Raw numerical pairs (Strategy A), Rule-Based status tags (Strategy B), and LLM-synthesized "
-        "Natural Language descriptions (Strategy C), over a curated knowledge base of 75 agronomic documents (4,217 chunks). "
-        "Using a paired design across 240 Indonesian questions, 60 synthetic single-anomaly sensor profiles (normal, warning, "
+        "representation strategies: Strategy A (Raw), injecting numerical key-value pairs; Strategy B (Rule-Based), mapping "
+        "readings to threshold tags; and Strategy C (Natural Language), synthesizing plant-room descriptions via an auxiliary "
+        "LLM, over a curated knowledge base of 75 agronomic documents (4,217 chunks). "
+        "Using a paired design across 240 Indonesian questions, 60 synthetic single-parameter deviation profiles (normal, warning, "
         "critical), and four query types (720 responses), we evaluate RAGAS v0.4.3 Faithfulness (groundedness against retrieved "
-        "passages) and Context Utilization (rank-weighted precision of retrieved passages relative to the answer). Paired Friedman "
+        "passages) and Context Utilization (rank-weighted retrieval-context precision relative to the answer). Paired Friedman "
         "and Wilcoxon-Holm tests confirm significant divergence across strategies (p < 0.001) and reveal two central findings. "
         "First, telemetry formatting triggers a groundedness versus retrieval-drift trade-off: Strategy C attains the highest "
-        "Faithfulness (median 0.342, 5.8% zero-score failure rate) but incurs severe retrieval drift (Context Utilization median "
-        "0.000, 65.0% failure rate; top-5 Jaccard overlap with A of 0.005), whereas Strategy A achieves the highest Context "
+        "Faithfulness (median 0.342, 5.8% zero-score failure rate) but incurs retrieval drift (Context Utilization median "
+        "0.000, 65.0% failure rate; top-5 Jaccard overlap with Strategy A of 0.005), whereas Strategy A achieves the highest Context "
         "Utilization (median 0.700, 13.8% failure rate) with the lowest Faithfulness (median 0.119, 26.7% failure rate). "
         "Second, forensic auditing shows that standard RAGAS scoring penalizes sensor-grounded answers when the sensor block "
         "is omitted from evaluated contexts (54.4% of unsupported claims in Strategy A reference sensor values or parameters). "
@@ -243,10 +245,17 @@ def main():
         format_run(r, size_pt=10, bold=True, italic=True)
         return p
 
+    def add_runs_with_species_italics(p, text, size_pt=10):
+        parts = re.split(r'\b(Pythium|Brassica rapa)\b', text)
+        for part in parts:
+            if not part:
+                continue
+            r = p.add_run(part)
+            format_run(r, size_pt=size_pt, italic=(part in ("Pythium", "Brassica rapa")))
+
     def add_body(text):
         p = add_p(doc, align=WD_ALIGN_PARAGRAPH.JUSTIFY, sp_b=0, sp_a=2.5, lsp=1.0)
-        r = p.add_run(text)
-        format_run(r, size_pt=10)
+        add_runs_with_species_italics(p, text, size_pt=10)
         return p
 
     def add_mono(text):
@@ -312,8 +321,8 @@ def main():
     # ================= 1. INTRODUCTION =================
     add_h1("1. Introduction")
     add_body(
-        "Smart farming applications incorporating Internet of Things (IoT) sensors play an important role in precision "
-        "agriculture, particularly in Nutrient Film Technique (NFT) hydroponics [1, 2]. An NFT system circulates a thin "
+        "Smart farming applications incorporating Internet of Things (IoT) sensors support real-time monitoring and environmental "
+        "control in precision agriculture, particularly in Nutrient Film Technique (NFT) hydroponics [1, 2]. An NFT system circulates a thin "
         "film of nutrient solution across bare plant roots under tight environmental tolerances. Standard greenhouse agronomy "
         "references establish target operating ranges for leafy crops around pH 5.5-6.5, electrical conductivity / Total "
         "Dissolved Solids (TDS) of 800-1500 ppm, water temperature of 18-24°C, ambient air temperature of 20-30°C, and "
@@ -323,11 +332,11 @@ def main():
         "literature can support growers during real-time monitoring and troubleshooting [7, 8, 9]."
     )
     add_body(
-        "Large Language Models (LLMs) offer fluent domain dialogue but remain prone to hallucinations and lack real-time "
+        "Large Language Models (LLMs) generate fluent domain dialogue but remain prone to hallucinations and lack real-time "
         "grounding [10]. Retrieval-Augmented Generation (RAG) mitigates ungrounded claims by retrieving relevant passages from "
         "an external knowledge base before answer generation [11, 12, 9]. In IoT-enabled hydroponics, however, a RAG assistant "
         "must jointly process two heterogeneous inputs: unstructured agronomic documents and dynamic numerical sensor streams "
-        "[13, 14, 15]. Incorporating raw numerical telemetry directly into natural language prompts is non-trivial because LLMs "
+        "[13, 14, 15]. Incorporating raw numerical telemetry directly into natural language prompts is error-prone because LLMs "
         "struggle to reason reliably over threshold bounds and surface number formatting [16, 17, 18]."
     )
     add_body(
@@ -347,7 +356,7 @@ def main():
         "reranking, and three telemetry formatting modules. Second, we conduct a paired non-parametric evaluation across 240 "
         "questions covering three operational states (normal, warning, critical) and four query types (T1-T4), establishing a "
         "quantified groundedness versus retrieval-drift trade-off. Third, through forensic RAG auditing, we quantify four failure "
-        "modes and demonstrate that standard reference-free RAGAS Faithfulness substantially penalizes sensor-grounded answers "
+        "modes and demonstrate that standard reference-free RAGAS Faithfulness penalizes sensor-grounded answers "
         "when the injected sensor block is excluded from evaluated contexts."
     )
 
@@ -366,9 +375,9 @@ def main():
         "Outside agriculture, IoT-LLM [14] preprocesses physical sensor signals and couples them with IoT-oriented RAG for "
         "physical-world reasoning, while Penetrative AI [24] demonstrates that LLMs can interpret both raw and processed IoT "
         "sensor patterns depending on task framing. To our knowledge, the present work is the first systematic comparison of "
-        "telemetry representation strategies (Raw, Rule-Based, and Natural Language) in RAG assistants for NFT hydroponics, "
-        "benchmarking both operational stress regimes and RAGAS evaluation artifacts. Table 1 summarizes the comparative "
-        "positioning against prior agricultural and IoT-LLM systems."
+        "three telemetry representation strategies, Strategy A (Raw), Strategy B (Rule-Based), and Strategy C (Natural Language), "
+        "in RAG assistants for NFT hydroponics, benchmarking both operational stress regimes and RAGAS evaluation artifacts. "
+        "Table 1 summarizes the comparative positioning against prior agricultural and IoT-LLM systems."
     )
 
     t1_gap = [
@@ -392,10 +401,10 @@ def main():
     add_h2("2.2. Structured Telemetry Representation in LLMs")
     add_body(
         "Injecting structured numeric data alongside unstructured text presents persistent reasoning challenges [16, 25, 26]. "
-        "Sui et al. [16] and Fatemi et al. [25] demonstrate that serialization format strongly governs LLM structural comprehension. "
+        "Sui et al. [16] and Fatemi et al. [25] demonstrate that serialization format governs LLM structural comprehension. "
         "At the token level, Gruver et al. [17] show that standard subword tokenization fragments numerical magnitudes, while Sclar "
-        "et al. [18] quantify substantial LLM sensitivity to minor prompt-formatting changes. Furthermore, long-context studies show "
-        "that distracting or poorly positioned context degrades attention allocation, as established in the lost-in-the-middle "
+        "et al. [18] quantify wide LLM sensitivity to minor prompt-formatting changes. Furthermore, long-context studies show "
+        "that distracting or poorly positioned context degrades context use across long inputs, as established in the lost-in-the-middle "
         "phenomenon [27] and contextual normalization analyses [15]. Intepe et al. [28] report that converting structured "
         "curriculum metadata into natural language prose improves RAG generation quality, motivating our empirical comparison of "
         "raw numbers, discrete rules, and prose descriptions in sensor-conditioned RAG."
@@ -406,8 +415,8 @@ def main():
         "Manual evaluation of RAG outputs is costly at scale, leading to widespread adoption of automated LLM-as-a-Judge frameworks "
         "such as RAGAS [19] and ARES [20]. RAGAS Faithfulness decomposes an answer into atomic claims and verifies each against "
         "retrieved_contexts, whereas LLMContextPrecisionWithoutReference (Context Utilization) scores whether retrieved chunks were "
-        "useful for producing the answer, measuring rank-weighted context precision rather than telemetry retention [19]. "
-        "Roychowdhury et al. [21] show that enterprise RAG metrics often exhibit severe bimodal clustering near zero and one, "
+        "useful for producing the answer, measuring rank-weighted retrieval-context precision rather than telemetry retention [19]. "
+        "Roychowdhury et al. [21] show that enterprise RAG metrics often exhibit bimodal clustering near zero and one, "
         "motivating median, interquartile range (IQR), and zero-score failure reporting. Moreover, LLM judges exhibit position, "
         "verbosity, and intra-family self-enhancement biases [29, 30]. Using a cross-family judge (gpt-oss:120b evaluating "
         "gemma4:31b) mitigates, though does not eliminate, self-enhancement bias [30], and evaluating Faithfulness without sensor "
@@ -430,7 +439,7 @@ def main():
         "via a visual proxy step powered by gemma4:31b. Documents were split at section delimiters into 4,217 chunks targeting 512 "
         "tokens with 50-token overlap while preserving header and table context. Chunks were labeled by origin (indonesia_tropical "
         "vs. global), prefixed with 'search_document: ', embedded into 768-dimensional vectors using Nomic Embed Text v2 MoE [31], "
-        "and indexed in Qdrant (hidroponik_nft_v3) using Cosine distance. Notably, topical auditing shows that specialized root "
+        "and indexed in Qdrant (hidroponik_nft_v3) using cosine distance. Topical auditing shows that specialized root "
         "diseases such as Pythium root rot are sparsely represented across the 75 source documents."
     )
 
@@ -438,7 +447,7 @@ def main():
     add_body(
         "The synthetic sensor dataset contains 60 telemetry profiles generated under random seed 42 (step1_generate_sensor.py): "
         "20 normal, 20 warning, and 20 critical records. To isolate individual parameter effects, warning and critical profiles "
-        "enforce single-parameter anomalies balanced across all five parameters and both deviation directions (2 low and 2 high "
+        "enforce single-parameter deviations balanced across all five parameters and both deviation directions (2 low and 2 high "
         "records per parameter per severity level). Table 2 defines the gapless half-open classification boundaries implemented "
         "in helpers.py for leafy NFT crops (primarily lettuce and pakcoy, with water spinach and kailan also appearing in grower "
         "queries) [3, 4, 5, 6, 1]."
@@ -502,8 +511,8 @@ def main():
     format_run(r, size_pt=9.0, italic=True)
 
     add_body(
-        "Second, dense retrieval computes Cosine similarity [31] between the 'search_query:'-prefixed 768-dimensional query "
-        "vector q and stored document vectors d:"
+        "Second, dense retrieval computes cosine similarity [31] between the 'search_query:'-prefixed 768-dimensional query "
+        "vector q and stored chunk vectors d:"
     )
     p_eq2 = add_p(doc, align=WD_ALIGN_PARAGRAPH.CENTER, sp_b=2, sp_a=2)
     r = p_eq2.add_run("Cosine Sim(q, d) = (q · d) / (||q|| ||d||)   (2)")
@@ -521,7 +530,7 @@ def main():
         "A region-gating cascade checks for Indonesian climate or local-crop keywords; when triggered, it filters for "
         "indonesia_tropical chunks first and falls back to global search if no candidate meets the normalized score threshold "
         "0.15 (retaining top-1 fallback if all scores fall below 0.15). Finally, the 10 candidates are re-ranked by "
-        "cross-encoder/ms-marco-MiniLM-L-6-v2 [36, 37], extracting the top-5 chunks:"
+        "cross-encoder/ms-marco-MiniLM-L-6-v2 [36, 37], retaining the top-5 chunks:"
     )
     p_eq4 = add_p(doc, align=WD_ALIGN_PARAGRAPH.CENTER, sp_b=2, sp_a=2)
     r = p_eq4.add_run("S_CE(Q, D) = σ(W · Transformer([Q; D]))   (4)")
@@ -549,7 +558,7 @@ def main():
         "RAGAS v0.4.3 default prompts (Faithfulness and LLMContextPrecisionWithoutReference) powered by cross-family judge "
         "gpt-oss:120b via Ollama Cloud with the JUDGE_LANGUAGE_GUARD instruction prepended to enforce accurate evaluation of "
         "Indonesian claims and contexts. Service-side Ollama Cloud defaults were used for num_ctx, quantization, and reasoning "
-        "settings because these fields are not exposed by the cloud wrapper. Crucially, retrieved_contexts passed to RAGAS "
+        "settings because these fields are not exposed by the cloud wrapper. In all evaluation runs, retrieved_contexts passed to RAGAS "
         "contained only the top-5 KB chunks and excluded sensor_block."
     )
     add_body(
@@ -571,7 +580,7 @@ def main():
         "CU = (1 + 2/3) / 2 = 0.833."
     )
     add_body(
-        "Because distributions are strongly bimodal and zero-inflated [21], we report medians with 10,000-iteration cluster "
+        "Because score distributions are bimodal and zero-inflated [21], we report medians with 10,000-iteration cluster "
         "bootstrap 95% confidence intervals (CIs), IQRs, and exact zero-score failure rates (== 0.0) with Wilson 95% CIs, "
         "alongside ECDF sensitivity checks at τ ∈ {0.0, 0.1, 0.2, 0.3}. Paired inferential tests comprise Friedman tests "
         "(Kendall's W), Holm-corrected Wilcoxon signed-rank tests with matched-pairs rank-biserial correlation r_rb [38], "
@@ -595,16 +604,16 @@ def main():
     t3_overall = [
         ["Strategy", "Faith. Med [95% CI]", "Faith. IQR", "F==0 % [95% CI]", "CU Med [95% CI]", "CU IQR", "CU==0 % [95% CI]"],
         ["A (Raw)", "0.119 [0.095, 0.150]", "0.313", "26.7 [21.5, 32.6]", "0.700 [0.614, 0.756]", "0.583", "13.8 [10.0, 18.7]"],
-        ["B (Rule)", "0.222 [0.188, 0.286]", "0.371", "12.9 [9.3, 17.8]", "0.333 [0.329, 0.478]", "0.439", "21.7 [16.9, 27.3]"],
-        ["C (NL)", "0.342 [0.308, 0.391]", "0.371", "5.8 [3.5, 9.6]", "0.000 [0.000, 0.000]", "0.500", "65.0 [58.8, 70.8]"],
+        ["B (Rule-Based)", "0.222 [0.188, 0.286]", "0.371", "12.9 [9.3, 17.8]", "0.333 [0.329, 0.478]", "0.439", "21.7 [16.9, 27.3]"],
+        ["C (Natural Language)", "0.342 [0.308, 0.391]", "0.371", "5.8 [3.5, 9.6]", "0.000 [0.000, 0.000]", "0.500", "65.0 [58.8, 70.8]"],
     ]
     add_styled_table(
         "Table 3. Overall Performance Across Sensor Representation Strategies (N = 240 Paired Questions per Strategy)",
         t3_overall,
-        [9.5, 13.0, 6.5, 11.5, 13.0, 6.5, 11.5],
+        [11.0, 12.5, 6.0, 11.5, 12.5, 6.0, 11.5],
         center_cols={1, 2, 3, 4, 5, 6},
         font_pt=6.0,
-        note_text="Note: Means (SD): Faithfulness A = 0.201 (0.227), B = 0.287 (0.243), C = 0.400 (0.258); CU A = 0.623 (0.347), B = 0.411 (0.314), C = 0.249 (0.376). Zero counts: F (64, 31, 14/240); CU (33, 52, 156/240)."
+        note_text="Note: Medians and 95% CIs use 10,000-iteration cluster bootstrap; failure rate CIs use Wilson score intervals. Means (SD): Faithfulness A = 0.201 (0.227), B = 0.287 (0.243), C = 0.400 (0.258); CU A = 0.623 (0.347), B = 0.411 (0.314), C = 0.249 (0.376). Zero counts: F (64, 31, 14/240); CU (33, 52, 156/240)."
     )
 
     add_figure(
@@ -647,12 +656,12 @@ def main():
     )
 
     add_body(
-        "Friedman tests confirm highly significant paired differences across strategies for both Faithfulness (chi2_F = 81.24, "
+        "Friedman tests confirm statistically significant paired differences across strategies for both Faithfulness (chi2_F = 81.24, "
         "p = 2.29e-18, W = 0.169) and Context Utilization (chi2_F = 96.79, p = 9.59e-22, W = 0.202). All six pairwise Wilcoxon "
         "signed-rank comparisons remain significant after Holm correction (p_Holm <= 1.61e-6). Strategy C achieves the highest "
         "Faithfulness (median 0.342, 5.8% failure rate), outperforming Strategy B (median 0.222, 12.9%, r_rb = -0.370) and "
         "Strategy A (median 0.119, 26.7%, r_rb = -0.683). Conversely, Strategy A achieves the highest Context Utilization "
-        "(median 0.700, 13.8% failure rate), substantially exceeding Strategy B (median 0.333, 21.7%, r_rb = +0.577) and "
+        "(median 0.700, 13.8% failure rate), exceeding Strategy B (median 0.333, 21.7%, r_rb = +0.577) and "
         "Strategy C (median 0.000, 65.0% failure rate, r_rb = +0.749). Cochran's Q and all pairwise McNemar-Holm tests confirm "
         "significant divergence in zero-score failure rates on both metrics. As illustrated by the ECDF curves in Figure 3, "
         "varying the failure cutoff across τ = 0.0, 0.1, 0.2, 0.3 preserves identical strategy rank orderings: cumulative failure "
@@ -677,23 +686,23 @@ def main():
         ["Metric / Strategy", "Normal", "Warning", "Critical", "Mean Δ%"],
         ["Faithfulness: Median (Mean)", "", "", "", ""],
         ["Strategy A (Raw)", "0.231 (0.280)", "0.100 (0.166)", "0.080 (0.165)", "-41.1%"],
-        ["Strategy B (Rule)", "0.354 (0.398)", "0.167 (0.252)", "0.167 (0.222)", "-44.2%"],
-        ["Strategy C (NL)", "0.359 (0.428)", "0.351 (0.399)", "0.308 (0.376)", "-12.3%"],
+        ["Strategy B (Rule-Based)", "0.354 (0.398)", "0.167 (0.252)", "0.167 (0.222)", "-44.2%"],
+        ["Strategy C (Natural Language)", "0.359 (0.428)", "0.351 (0.399)", "0.308 (0.376)", "-12.3%"],
         ["Context Utilization: Median (Mean)", "", "", "", ""],
         ["Strategy A (Raw)", "0.888 (0.773)", "0.517 (0.542)", "0.679 (0.570)", "-26.2%"],
-        ["Strategy B (Rule)", "0.583 (0.531)", "0.250 (0.334)", "0.333 (0.379)", "-28.7%"],
-        ["Strategy C (NL)", "0.000 (0.311)", "0.000 (0.209)", "0.000 (0.235)", "-24.5%"],
+        ["Strategy B (Rule-Based)", "0.583 (0.531)", "0.250 (0.334)", "0.333 (0.379)", "-28.7%"],
+        ["Strategy C (Natural Language)", "0.000 (0.311)", "0.000 (0.209)", "0.000 (0.235)", "-24.5%"],
         ["Per-Response Euclidean d_i: Med [IQR]", "", "", "", ""],
         ["Strategy A (Raw)", "0.810 [0.286]", "1.005 [0.334]", "0.996 [0.221]", "--"],
-        ["Strategy B (Rule)", "0.789 [0.443]", "1.080 [0.300]", "1.099 [0.365]", "--"],
-        ["Strategy C (NL)", "1.034 [0.365]", "1.118 [0.248]", "1.084 [0.312]", "--"],
+        ["Strategy B (Rule-Based)", "0.789 [0.443]", "1.080 [0.300]", "1.099 [0.365]", "--"],
+        ["Strategy C (Natural Language)", "1.034 [0.365]", "1.118 [0.248]", "1.084 [0.312]", "--"],
     ]
     add_styled_table(
         "Table 5. Per-Scenario Performance Across Normal (n=74), Warning (n=82), and Critical (n=84) Telemetry",
         t5_scen,
-        [20.5, 13.5, 13.5, 13.5, 10.5],
+        [22.5, 13.0, 13.0, 13.0, 10.0],
         center_cols={1, 2, 3, 4},
-        font_pt=7.0,
+        font_pt=6.8,
         hdr_rows={0, 1, 5, 9},
     )
 
@@ -738,13 +747,13 @@ def main():
     add_h2("4.3. Performance Across Farmer Query Taxonomy (T1-T4)")
     add_body(
         "Table 6 reports metric medians and zero-score failure rates across T1-T4 (n = 60 paired questions per type). Context "
-        "Utilization exhibits a highly significant strategy × question_type interaction (ART F(6,472) = 6.38, p = 1.80e-6, "
+        "Utilization exhibits a significant strategy × query type interaction (ART F(6,472) = 6.38, p = 1.80e-6, "
         "eta_p2 = 0.075; hurdle zero-logistic Wald chi2 = 103.79, p = 4.05e-20). Strategy A attains its highest Context "
         "Utilization on symptom-based queries T2 (0.804, 0.0% failure) and T4 (0.888, 3.3% failure), whereas its CU drops on "
         "abstract T1 queries (0.408, 30.0% failure). Conversely, Strategy C suffers 0.000 median CU across T2 (56.7% failure), "
         "T3 (78.3% failure), and T4 (75.0% failure), with T1 reaching median 0.100 (50.0% failure). Strategy B is not invariant "
         "across types: its CU median shifts from 0.200 on T1 (33.3% failure) to 0.583 on T4 (15.0% failure), while its "
-        "Faithfulness ranges from 0.190 (T2) to 0.286 (T1). For Faithfulness, the rank-based strategy × question_type "
+        "Faithfulness ranges from 0.190 (T2) to 0.286 (T1). For Faithfulness, the rank-based strategy × query type "
         "interaction is non-significant (F(6,472) = 1.08, p = 0.373), though the hurdle zero-logistic interaction is significant "
         "(chi2 = 100.87, p = 1.66e-19) because Strategy C records 0.0% zero-Faithfulness failures on T2 and T4 compared with "
         "35.0% and 21.7% for Strategy A."
@@ -754,28 +763,28 @@ def main():
         ["Strategy", "Metric", "T1 (Fact)", "T2 (Symp)", "T3 (Open)", "T4 (Comp)"],
         ["A (Raw)", "Faith.", "0.174 (26.7)", "0.089 (35.0)", "0.193 (23.3)", "0.108 (21.7)"],
         ["", "CU", "0.408 (30.0)", "0.804 (0.0)", "0.558 (21.7)", "0.888 (3.3)"],
-        ["B (Rule)", "Faith.", "0.286 (16.7)", "0.190 (10.0)", "0.222 (11.7)", "0.226 (13.3)"],
+        ["B (Rule-Based)", "Faith.", "0.286 (16.7)", "0.190 (10.0)", "0.222 (11.7)", "0.226 (13.3)"],
         ["", "CU", "0.200 (33.3)", "0.500 (11.7)", "0.333 (26.7)", "0.583 (15.0)"],
-        ["C (NL)", "Faith.", "0.333 (10.0)", "0.304 (0.0)", "0.472 (13.3)", "0.362 (0.0)"],
+        ["C (Natural Language)", "Faith.", "0.333 (10.0)", "0.304 (0.0)", "0.472 (13.3)", "0.362 (0.0)"],
         ["", "CU", "0.100 (50.0)", "0.000 (56.7)", "0.000 (78.3)", "0.000 (75.0)"],
     ]
     add_styled_table(
         "Table 6. Metric Breakdown Across Query Taxonomy T1-T4 (n = 60 Paired Questions per Type)",
         t6_types,
-        [11.5, 8.0, 13.0, 13.0, 13.0, 13.0],
+        [13.5, 7.5, 12.5, 12.5, 12.5, 12.5],
         center_cols={2, 3, 4, 5},
-        font_pt=7.0,
+        font_pt=6.8,
         note_text="Note: Values denote Median (Fail == 0 %)."
     )
 
     add_h2("4.4. Forensic Audit of Retrieval, Verbosity, Sensor Artifacts, and Failure Modes")
     add_body(
-        "Forensic auditing of results_enriched.csv yields five mechanistic findings:\n"
+        "Forensic auditing of results_enriched.csv yields five forensic findings:\n"
         "1) Top-5 Retrieval Overlap: Across all 240 paired questions, identical top-5 retrieved_contexts across A, B, and C "
         "occur 0 times (0.00%, both ordered and set-wise). Pairwise Jaccard similarity is low between A and B (mean 0.0948, "
         "median 0.1111; extrapolated RBO p = 0.9 mean 0.1368) and B and C (Jaccard mean 0.0354, median 0.0000; RBO 0.0434), and "
         "collapses nearly to zero between A and C (Jaccard mean 0.0046, median 0.0000; RBO 0.0056). This confirms that "
-        "telemetry text inside combined_query heavily alters retrieved passages.\n"
+        "telemetry text inside combined_query directly alters retrieved passages.\n"
         "2) Verbosity and Claim Count: Strategy A generates the longest responses (mean 184.4 words, SD 76.8; mean 18.6 atomic "
         "claims m) compared with Strategy B (137.4 words, SD 52.7; m = 15.4) and Strategy C (140.9 words, SD 54.0; m = 14.2). "
         "Across all 720 responses, Faithfulness correlates negatively with claim count m (Spearman rho = -0.223, p = 1.42e-9) and "
@@ -789,7 +798,7 @@ def main():
         "0.126 for CU), and A vs. B Faithfulness is non-significant (p_Holm = 0.166).\n"
         "4) Strategy C Transformation Fidelity: Across 240 rows (167 unique NL texts), Strategy C exhibits 0% numeric digits, %, "
         "°C, pH, TDS, EC, or ppm leaks. However, the Indonesian parameter word 'suhu' (temperature) leaks in 20/240 (8.3%, 15 "
-        "sensors) and 'kelembapan' (humidity) in 1/240 (0.4%, S058). More importantly, while 100.0% (74/74) of normal texts use "
+        "sensors) and 'kelembapan' (humidity) in 1/240 (0.4%, S058). In addition, while 100.0% (74/74) of normal texts use "
         "healthy posture framing without stress cues, 89.0% (73/82) of warning texts and 73.8% (62/84) of critical texts exhibit "
         "mixed healthy-plus-stress framing (preserving healthy cues like segar/kokoh alongside stress cues).\n"
         "5) RAGAS Sensor-Citation Artifact and Failure Taxonomy: In 0/720 (0.00%) evaluations did retrieved_contexts contain "
@@ -821,8 +830,8 @@ def main():
 
     add_h2("5.1. Mechanisms Behind the Groundedness vs. Retrieval-Drift Trade-Off")
     add_body(
-        "The forensic audit resolves the apparent contradiction between Strategy A's superior Context Utilization and Strategy C's "
-        "superior Faithfulness. Because combined_query prepends sensor_block to the user question, telemetry directly steers "
+        "The forensic audit explains the divergence between Strategy A's higher Context Utilization and Strategy C's "
+        "higher Faithfulness. Because combined_query prepends sensor_block to the user question, telemetry directly steers "
         "hybrid retrieval: top-5 Jaccard overlap between Strategy A and Strategy C is only 0.0046. In Strategy A, raw parameter "
         "labels and numeric values act as domain anchors in BM25 and dense queries, yielding 67.5% partial non-zero responses "
         "and only 5.8% Retrieval Miss Only (14/240). Conversely, Strategy C replaces technical parameter names with qualitative "
@@ -834,7 +843,7 @@ def main():
         "Whenever the generator fulfills the system prompt by diagnosing the user's sensor readings (e.g., citing pH 4.11 or "
         "TDS 1044 ppm), the judge marks those claims [NOT SUPPORTED] against KB-only chunks. Because Strategy A encourages "
         "explicit numerical sensor citations (54.35% of unsupported claims are sensor-related, and 95.0% of A's judge rationales "
-        "mention sensor data), A accumulates heavy Grounding Failure with Context (18.8%, 45/240 vs. 1.3% in C). Second, Strategy C "
+        "mention sensor data), Strategy A accumulates more Grounding Failure with Context cases (18.8%, 45/240 vs. 1.3% in Strategy C). Second, Strategy C "
         "produces shorter responses with fewer atomic claims (m = 14.2 vs. 18.6 in A), and claim count correlates negatively with "
         "Faithfulness (rho = -0.223). When retrieval misses on CU = 0 cases, Strategy C often outputs general agronomic advice "
         "drawn from parametric memory that still happens to overlap partially with unranked KB passages, yielding positive F even "
@@ -848,10 +857,10 @@ def main():
     add_body(
         "Under escalating stress (normal to critical), all strategies degrade in Euclidean proximity to (1,1) (Figure 5), with "
         "no statistically significant overall d_i separation in warning (p = 0.209) or critical (p = 0.547) states. Strategy B "
-        "does not dominate either metric overall and degrades steeply in Faithfulness (-44.2% mean drop), showing that bare "
+        "does not dominate either metric overall and degrades in Faithfulness (-44.2% mean drop), showing that bare "
         "categorical labels strip away both numerical precision and symptom context. Meanwhile, Strategy C's auxiliary LLM "
         "introduces transformation noise: 8.3% suhu leakage and 89.0% (warning) / 73.8% (critical) mixed healthy-plus-stress "
-        "framing. Because single-anomaly profiles leave four of five parameters normal, Strategy C frequently opens with reassuring "
+        "framing. Because single-parameter deviation profiles leave four of five parameters normal, Strategy C frequently opens with reassuring "
         "posture cues before mentioning localized stress, which can soften urgency under critical faults."
     )
 
@@ -884,7 +893,7 @@ def main():
         ["S035", "C", "Wn", "T4", "1.000", "0.000", "Bottom: Retrieval Miss Only; generic N/Mg/pH supported"],
     ]
     add_styled_table(
-        "Table 8. Verified Case Audits Across Evaluation Spectrum (Stratified Minimum-Distance & Coverage Protocol)",
+        "Table 8. Verified Case Audits Across Evaluation Spectrum (Selected via Stratified Minimum-Distance and Failure-Mode Coverage Protocol)",
         t8_qual,
         [7.0, 4.0, 6.5, 4.5, 7.0, 7.0, 35.5],
         center_cols={0, 1, 2, 3, 4, 5},
@@ -921,8 +930,8 @@ def main():
         "numerical value, status tag, and target range). Fourth, per-request latency (median/P95 ms) and token-cost telemetry "
         "were not logged during generation, precluding empirical runtime claims. Fifth, scenario allocation is non-crossed "
         "(N = 74 / 82 / 84), confounding scenario effects with question content, and individual strategy × scenario × type cells "
-        "average ~20 items (N = 60 per type). Sixth, telemetry relies on synthetic single-anomaly profiles for closed leafy-crop "
-        "NFT systems rather than multi-parameter field anomalies. Finally, Ollama Cloud defaults for num_ctx, quantization, and "
+        "average ≈ 20 items (N = 60 per type). Sixth, telemetry relies on synthetic single-parameter deviation profiles for closed leafy-crop "
+        "NFT systems rather than multi-parameter field deviations. Finally, Ollama Cloud defaults for num_ctx, quantization, and "
         "gpt-oss:120b reasoning effort were not explicitly pinned in API requests, and gemma4:31b was shared across question "
         "synthesis, visual proxies, Strategy C rewriting, and generation."
     )
@@ -930,12 +939,12 @@ def main():
     # ================= 6. CONCLUSION AND FUTURE WORK =================
     add_h1("6. Conclusion and Future Work")
     add_body(
-        "This study evaluated three IoT telemetry representation strategies (Raw, Rule-Based, and Natural Language) in an "
-        "Indonesian RAG assistant for NFT hydroponics across 240 paired questions (720 responses). Paired non-parametric tests "
-        "and forensic auditing establish two main conclusions. First, telemetry formatting inside the retrieval query and "
-        "generator prompt produces a clear groundedness versus retrieval-drift trade-off: Strategy C attains the highest "
-        "Faithfulness (median 0.342, 5.8% failure) but suffers severe retrieval drift (65.0% zero Context Utilization; 0.0046 "
-        "top-5 Jaccard overlap with Strategy A), whereas Strategy A preserves retrieval relevance (0.700 median CU, 13.8% failure) "
+        "This study evaluated three IoT telemetry representation strategies, Strategy A (Raw), Strategy B (Rule-Based), and "
+        "Strategy C (Natural Language), in an Indonesian RAG assistant for NFT hydroponics across 240 paired questions (720 responses). "
+        "Paired non-parametric tests and forensic auditing establish two main conclusions. First, telemetry formatting inside the "
+        "retrieval query and generator prompt produces a groundedness versus retrieval-drift trade-off: Strategy C attains the highest "
+        "Faithfulness (median 0.342, 5.8% failure) but incurs retrieval drift (65.0% zero Context Utilization; 0.0046 "
+        "top-5 Jaccard overlap with Strategy A), whereas Strategy A achieves the highest retrieval-context precision (median CU 0.700, 13.8% failure) "
         "while scoring lowest on Faithfulness (0.119, 26.7% failure). Second, standard RAGAS Faithfulness penalizes "
         "sensor-grounded responses when the injected sensor block is omitted from evaluated contexts (54.35% of Strategy A's "
         "unsupported claims reference sensor readings or parameters). Neither static strategy nor bare categorical tags "
@@ -945,7 +954,7 @@ def main():
         "Future work should prioritize five concrete steps: (1) executing sensor-inclusive RAGAS re-evaluation (chunks + "
         "sensor_block) alongside stratified blind expert annotation and multi-run judge reliability checks; (2) adding "
         "Baseline-0 (no-sensor), deterministic C-template, and D-hybrid (value + status + normal range) ablations with "
-        "deterministic parameter-anomaly detection accuracy; (3) designing a query-aware router [22] that decouples clean "
+        "deterministic parameter-deviation detection accuracy; (3) designing a query-aware router [22] that decouples clean "
         "technical queries from raw telemetry in retrieval while injecting structured hybrid telemetry into generation; "
         "(4) expanding the KB to cover Pythium root rot and multi-stress pathology; and (5) benchmarking end-to-end latency "
         "and token costs on live multi-parameter NFT sensor streams."
@@ -1007,8 +1016,7 @@ def main():
         p_ref = add_p(doc, align=WD_ALIGN_PARAGRAPH.JUSTIFY, sp_b=0, sp_a=2, lsp=1.0)
         p_ref.paragraph_format.left_indent = Inches(0.25)
         p_ref.paragraph_format.first_line_indent = Inches(-0.25)
-        r = p_ref.add_run(ref)
-        format_run(r, size_pt=8)
+        add_runs_with_species_italics(p_ref, ref, size_pt=8)
 
     # ================= APPENDIX A =================
     add_h1("Appendix A. Actual Prompt Templates and Assembly")
