@@ -196,21 +196,22 @@ def main():
     p_abs.paragraph_format.line_spacing = 1.0
     abs_text = (
         "Retrieval-Augmented Generation (RAG) assistants for Nutrient Film Technique (NFT) hydroponics must integrate "
-        "dynamic Internet of Things (IoT) telemetry with static agronomic literature. This study compares three telemetry "
-        "representation strategies: Strategy A (Raw), injecting numerical key-value pairs; Strategy B (Rule-Based), mapping "
-        "readings to threshold tags; and Strategy C (Natural Language), synthesizing plant-room descriptions via an auxiliary "
-        "LLM, over a curated knowledge base of 75 agronomic documents (4,217 chunks). "
+        "dynamic Internet of Things (IoT) telemetry with static agronomic literature. This study compares Strategy A "
+        "(Raw key-value pairs), Strategy B (Rule-Based threshold tags), and Strategy C (Natural Language descriptions "
+        "via an auxiliary LLM) over a 75-document knowledge base (4,217 chunks). "
         "Using a paired design across 240 Indonesian questions, 60 synthetic single-parameter deviation profiles (normal, warning, "
         "critical), and four query types (720 responses), we evaluate RAGAS v0.4.3 Faithfulness (groundedness against retrieved "
-        "passages) and Context Utilization (rank-weighted retrieval-context precision relative to the answer). Paired Friedman "
-        "and Wilcoxon-Holm tests confirm significant divergence across strategies (p < 0.001) and reveal two central findings. "
+        "passages) and Context Utilization (rank-weighted retrieval-context precision). Paired Friedman "
+        "and Wilcoxon-Holm tests confirm significant divergence (p < 0.001) and reveal three findings. "
         "First, telemetry formatting triggers a groundedness versus retrieval-drift trade-off: Strategy C attains the highest "
-        "Faithfulness (median 0.342, 5.8% zero-score failure rate) but incurs retrieval drift (Context Utilization median "
-        "0.000, 65.0% failure rate; top-5 Jaccard overlap with Strategy A of 0.005), whereas Strategy A achieves the highest Context "
-        "Utilization (median 0.700, 13.8% failure rate) with the lowest Faithfulness (median 0.119, 26.7% failure rate). "
-        "Second, forensic auditing shows that standard RAGAS scoring penalizes sensor-grounded answers when the sensor block "
-        "is omitted from evaluated contexts (54.4% of unsupported claims in Strategy A reference sensor values or parameters). "
-        "These results motivate query-aware routing and sensor-inclusive evaluation protocols."
+        "Faithfulness (median 0.342, 5.8% failure) but incurs retrieval drift (Context Utilization median "
+        "0.000, 65.0% failure; top-5 Jaccard overlap with A of 0.005), whereas Strategy A achieves the highest Context "
+        "Utilization (0.700, 13.8% failure) with the lowest Faithfulness (0.119, 26.7% failure). "
+        "Second, RAGAS penalizes sensor-grounded answers when telemetry is excluded from evaluated contexts (54.4% of unsupported "
+        "claims in A reference sensors); deterministic sensor-credit sensitivity bounds raise A's median Faithfulness to 0.689 "
+        "(vs. 0.667 for B, 0.647 for C). Third, deterministic ground-truth checks on warning and critical cases (n = 166) show "
+        "Strategy B leads joint parameter-and-direction detection (90.4% vs. 83.1% for A and 78.3% for C; p = 0.0018). "
+        "These results motivate query-aware routing and sensor-inclusive evaluation."
     )
     r = p_abs.add_run(abs_text)
     format_run(r, size_pt=9, bold=False)
@@ -816,7 +817,23 @@ def main():
         "92.1% (221/240) of Strategy B, and 84.2% (202/240) of Strategy C responses. Across all [NOT SUPPORTED] verdicts, 54.35% "
         "(1,986/3,654) in Strategy A, 42.99% (1,150/2,675) in Strategy B, and 24.41% (518/2,122) in Strategy C concern sensor "
         "readings or parameters. Table 7 quantifies the resulting mutually exclusive failure-mode taxonomy across all 240 paired "
-        "items per strategy."
+        "items per strategy.\n"
+        "6) Deterministic Anomaly Detection and Sensitivity Bounds: Evaluating all 166 warning and critical queries against "
+        "ground-truth labels in sensor_dataset.json via domain parameter-and-direction lexicons (Table 8) shows that Strategy B "
+        "achieves the highest joint detection accuracy (90.36%, rising to 94.67% on sensor_dependent T2+T4), outperforming "
+        "Strategy A (83.13%) and Strategy C (78.31%; Cochran's Q = 12.67, p = 0.0018; McNemar B vs. C p_Holm = 0.0034, A vs. B "
+        "p_Holm = 0.0453). On the 74 normal queries, non-conditional false-alarm warnings occur in 14.86% (11/74) of Strategy A, "
+        "6.76% (5/74) of B, and 4.05% (3/74) of C (Q = 8.67, p = 0.0131). On deterministic Faithfulness sensitivity bounds parsed "
+        "from all 720 claim logs, excluding sensor-related unsupported claims (F_excl, setting 4 all-sensor cases to 1.0) lifts "
+        "medians to 0.286 (A), 0.412 (B), and 0.500 (C) while preserving C > B > A (Friedman p = 4.49e-8), whereas crediting all "
+        "sensor claims as supported (F_credit upper bound) elevates Strategy A to 0.689 (0.83% zero-fail), above B (0.667, 0.00%) "
+        "and C (0.647, 0.42%; Friedman p = 0.0018; A vs. C p_Holm = 0.0020, r_rb = +0.261).\n"
+        "7) Prompt Token Length Audit: Using a conservative token estimator max(1.35 * words, chars / 3.8), generator input "
+        "prompts span a median of 3,560 tokens (P95 11,426, max 15,075) and RAGAS judge prompts span a median of 4,096 tokens "
+        "(P95 11,955, max 15,556; 50.0% exceeding 4,096 and 13.8% [99/720] exceeding 8,192 tokens, highest in Strategy C at "
+        "33.75% > 8,192 due to long drifted KB chunks). Judge token length shows no correlation with F = 0 failures (Spearman "
+        "rho = -0.041, p = 0.278) and only a weak correlation with CU = 0 (rho = +0.121, p = 0.0012), indicating that "
+        "zero-Faithfulness failures are not driven by silent 4k/8k context truncation."
     )
 
     t7_tax = [
@@ -835,6 +852,25 @@ def main():
         note_text="Note: Pathology-keyword queries (n = 21 per strategy) appear across modes: in Strategy A, 4/21 fall in F=0 and 2/21 in CU=0; in Strategy C, 0/21 fall in F=0 and 11/21 fall in Retrieval Miss Only."
     )
 
+    t8_zero = [
+        ["Extension Metric (Scope)", "Strat. A", "Strat. B", "Strat. C", "Paired Test"],
+        ["Param. ID % (W+C, n=166)", "90.96", "91.57", "84.94", "Q=6.78, p=0.0338"],
+        ["Joint Param.+Dir. % (n=166)", "83.13", "90.36", "78.31", "Q=12.67, p=0.0018"],
+        ["Joint Detect. T2+T4 % (n=75)", "90.67", "94.67", "86.67", "Q=2.70, p=0.259"],
+        ["Joint Detect. T1+T3 % (n=91)", "76.92", "86.81", "71.43", "Q=10.79, p=0.0045"],
+        ["Normal False-Alarm % (n=74)", "14.86", "6.76", "4.05", "Q=8.67, p=0.0131"],
+        ["F_raw Med (0%-fail %)", "0.119 (26.7)", "0.222 (12.9)", "0.342 (5.8)", "chi2=81.24, p=2.29e-18"],
+        ["F_excl Med (0%-fail %)", "0.286 (25.8)", "0.412 (12.5)", "0.500 (5.4)", "chi2=33.84, p=4.49e-8"],
+        ["F_credit Med (0%-fail %)", "0.689 (0.8)", "0.667 (0.0)", "0.647 (0.4)", "chi2=12.65, p=0.0018"],
+    ]
+    add_styled_table(
+        "Table 8. Zero-Cost Deterministic Anomaly Detection and Sensor-Adjusted Faithfulness Sensitivity Bounds",
+        t8_zero,
+        [22.5, 10.5, 10.5, 10.5, 17.5],
+        center_cols={1, 2, 3},
+        font_pt=6.4,
+    )
+
     # ================= 5. DISCUSSION =================
     add_h1("5. Discussion")
 
@@ -848,16 +884,16 @@ def main():
         "plant-room prose, diluting technical retrieval cues and triggering 60.4% Retrieval Miss Only (145/240; 65.0% total CU=0)."
     )
     add_body(
-        "At the same time, two measurement and structural effects explain why Strategy C attains higher Faithfulness (0.342) "
+        "At the same time, three measurement and structural effects explain why Strategy C attains higher raw Faithfulness (0.342) "
         "despite 65.0% zero Context Utilization. First, standard RAGAS Faithfulness excludes sensor_block from retrieved_contexts. "
         "Whenever the generator fulfills the system prompt by diagnosing the user's sensor readings (e.g., citing pH 4.11 or "
         "TDS 1044 ppm), the judge marks those claims [NOT SUPPORTED] against KB-only chunks. Because Strategy A encourages "
         "explicit numerical sensor citations (54.35% of unsupported claims are sensor-related, and 95.0% of A's judge rationales "
-        "mention sensor data), Strategy A accumulates more Grounding Failure with Context cases (18.8%, 45/240 vs. 1.3% in Strategy C). Second, Strategy C "
+        "mention sensor data), Strategy A accumulates more Grounding Failure with Context cases (18.8%, 45/240 vs. 1.3% in Strategy C). Under deterministic sensitivity bounds, simply removing sensor claims (F_excl) preserves Strategy C's lead (0.500 vs. 0.286), whereas crediting all sensor claims as supported (F_credit upper bound) lifts Strategy A to 0.689 (0.83% zero-fail), above B (0.667) and C (0.647). Second, Strategy C "
         "produces shorter responses with fewer atomic claims (m = 14.2 vs. 18.6 in A), and claim count correlates negatively with "
         "Faithfulness (rho = -0.223). When retrieval misses on CU = 0 cases, Strategy C often outputs general agronomic advice "
         "drawn from parametric memory that still happens to overlap partially with unranked KB passages, yielding positive F even "
-        "when the judge deems no chunk strictly required for answering (Retrieval Miss Only). One plausible explanation for "
+        "when the judge deems no chunk strictly required for answering (Retrieval Miss Only). Third, deterministic anomaly checks show a practical strength of Strategy B: categorical tags deliver the highest joint parameter-and-direction accuracy (90.36% overall; 94.67% on T2+T4) without Strategy A's unit-conversion false alarms under normal conditions (14.86% vs. 6.76% in B). One plausible explanation for "
         "remaining non-sensor errors in Strategy A under stress is that uncurated numeric tokens fragment subword tokenization "
         "[17] and compete with document context [27, 15], though confirming internal attention allocation requires probing beyond "
         "the scope of this black-box evaluation."
@@ -876,11 +912,11 @@ def main():
 
     add_h2("5.3. Verified Qualitative Audits")
     add_body(
-        "To illustrate these mechanisms without selection distortion, Table 8 summarizes 10 verified cases selected from "
+        "To illustrate these mechanisms without selection distortion, Table 9 summarizes 10 verified cases selected from "
         "results_enriched.csv (verified_qualitative_cases.json) using a documented protocol: the top-5 cases minimize "
         "per-response Euclidean distance d_i stratified across strategies and scenarios, while the bottom-5 cases provide "
         "representative coverage of the RAGAS sensor-citation penalty (F=0, CU ≈ 1), KB gap double failure (F=0, CU=0), "
-        "sensor-induced prompt override, Strategy C double failure, and Strategy C retrieval miss only (F=1, CU=0). Table 9 "
+        "sensor-induced prompt override, Strategy C double failure, and Strategy C retrieval miss only (F=1, CU=0). Table 10 "
         "presents abbreviated English translations of six Indonesian transcripts from those verified cases. Case S042 (Strategy A, "
         "T2) exemplifies the sensor-citation artifact: the assistant correctly identifies acidic pH 4.11 and achieves CU = 1.000, "
         "yet receives F = 0.000 because 4.11 and pakcoy symptoms are absent from the retrieved meter-calibration chunks. Conversely, "
@@ -903,7 +939,7 @@ def main():
         ["S035", "C", "Wn", "T4", "1.000", "0.000", "Bottom: Retrieval Miss Only; generic N/Mg/pH supported"],
     ]
     add_styled_table(
-        "Table 8. Verified Case Audits Across Evaluation Spectrum (Selected via Stratified Minimum-Distance and Failure-Mode Coverage Protocol)",
+        "Table 9. Verified Case Audits Across Evaluation Spectrum (Selected via Stratified Minimum-Distance and Failure-Mode Coverage Protocol)",
         t8_qual,
         [7.0, 4.0, 6.5, 4.5, 7.0, 7.0, 35.5],
         center_cols={0, 1, 2, 3, 4, 5},
@@ -920,7 +956,7 @@ def main():
         ["S054 C T1", "What is the impact of oxygen deficiency in an NFT system?", "Low oxygen stresses roots, inhibits uptake, and raises fungal risk. (Dry-air NL diluted retrieval.)", "0.000 / 0.000"],
     ]
     add_styled_table(
-        "Table 9. Concrete Qualitative Execution Walkthrough (Abbreviated, Translated from Indonesian)",
+        "Table 10. Concrete Qualitative Execution Walkthrough (Abbreviated, Translated from Indonesian)",
         t9_walk,
         [10.0, 22.0, 29.0, 10.5],
         center_cols={0, 3},
@@ -931,19 +967,21 @@ def main():
     add_body(
         "Several limitations qualify these findings and establish explicit scope boundaries. First, standard RAGAS Faithfulness "
         "was evaluated against KB chunks only; re-evaluating all 720 responses with chunks + sensor_block in retrieved_contexts "
-        "requires re-invoking the gpt-oss:120b judge and was deferred, leaving the exact share of Strategy A's groundedness "
-        "deficit attributable to sensor omission quantified forensically (54.35% of unsupported claims) rather than re-scored "
-        "end-to-end. Second, no blind human agronomic annotation (e.g., dual-annotator Cohen's kappa and judge-human correlation) "
-        "or multi-run judge/generator variance check (ICC or Krippendorff's alpha) was conducted; conclusions rely on a single "
-        "cross-family judge run. Third, the benchmark does not yet include a no-sensor baseline (Baseline-0), a deterministic NL "
-        "template (C-template) to isolate format from auxiliary LLM errors, or a hybrid representation (D-hybrid, combining "
-        "numerical value, status tag, and target range). Fourth, per-request latency (median/P95 ms) and token-cost telemetry "
-        "were not logged during generation, precluding empirical runtime claims. Fifth, scenario allocation is non-crossed "
-        "(N = 74 / 82 / 84), confounding scenario effects with question content, and individual strategy × scenario × type cells "
-        "average ≈ 20 items (N = 60 per type). Sixth, telemetry relies on synthetic single-parameter deviation profiles for closed leafy-crop "
-        "NFT systems rather than multi-parameter field deviations. Finally, Ollama Cloud defaults for num_ctx, quantization, and "
-        "gpt-oss:120b reasoning effort were not explicitly pinned in API requests, and gemma4:31b was shared across question "
-        "synthesis, visual proxies, Strategy C rewriting, and generation."
+        "requires re-invoking the gpt-oss:120b judge and was deferred, so our F_excl and F_credit bounds represent deterministic "
+        "log-derived sensitivity brackets rather than live judge re-scores (and anomaly detection relies on deterministic domain "
+        "lexicons rather than expert grading). Second, no completed blind human agronomic annotation (dual-annotator Cohen's "
+        "kappa and judge-human correlation on our prepared 120-item stratified blind sheet) or multi-run judge/generator variance "
+        "check (ICC or Krippendorff's alpha) was executed yet; conclusions rely on a single cross-family judge run. Third, the "
+        "benchmark does not yet include a no-sensor baseline (Baseline-0), a deterministic NL template (C-template) to isolate "
+        "format from auxiliary LLM errors, or a hybrid representation (D-hybrid, combining numerical value, status tag, and "
+        "target range). Fourth, per-request runtime latency (median/P95 ms) and live API token billing were not logged during "
+        "generation, while our post-hoc token audit relies on a conservative character/word estimator rather than model-specific "
+        "BPE tokenization. Fifth, scenario allocation is non-crossed (N = 74 / 82 / 84), confounding scenario effects with "
+        "question content, and individual strategy × scenario × type cells average ≈ 20 items (N = 60 per type). Sixth, "
+        "telemetry relies on synthetic single-parameter deviation profiles for closed leafy-crop NFT systems rather than "
+        "multi-parameter field deviations. Finally, Ollama Cloud defaults for num_ctx, quantization, and gpt-oss:120b reasoning "
+        "effort were not explicitly pinned in API requests (though estimated judge token length did not correlate with F = 0), "
+        "and gemma4:31b was shared across question synthesis, visual proxies, Strategy C rewriting, and generation."
     )
 
     # ================= 6. CONCLUSION AND FUTURE WORK =================
@@ -951,14 +989,17 @@ def main():
     add_body(
         "This study evaluated three IoT telemetry representation strategies, Strategy A (Raw), Strategy B (Rule-Based), and "
         "Strategy C (Natural Language), in an Indonesian RAG assistant for NFT hydroponics across 240 paired questions (720 responses). "
-        "Paired non-parametric tests and forensic auditing establish two main conclusions. First, telemetry formatting inside the "
+        "Paired non-parametric tests and forensic auditing establish three main conclusions. First, telemetry formatting inside the "
         "retrieval query and generator prompt produces a groundedness versus retrieval-drift trade-off: Strategy C attains the highest "
         "Faithfulness (median 0.342, 5.8% failure) but incurs retrieval drift (65.0% zero Context Utilization; 0.0046 "
         "top-5 Jaccard overlap with Strategy A), whereas Strategy A achieves the highest retrieval-context precision (median CU 0.700, 13.8% failure) "
         "while scoring lowest on Faithfulness (0.119, 26.7% failure). Second, standard RAGAS Faithfulness penalizes "
         "sensor-grounded responses when the injected sensor block is omitted from evaluated contexts (54.35% of Strategy A's "
-        "unsupported claims reference sensor readings or parameters). Neither static strategy nor bare categorical tags "
-        "(Strategy B) resolves both issues simultaneously."
+        "unsupported claims reference sensor readings or parameters; crediting sensor claims yields an upper-bound median of 0.689 "
+        "vs. 0.667 for B and 0.647 for C). Third, deterministic anomaly checks show that Strategy B achieves the highest joint "
+        "parameter-and-direction accuracy on fault scenarios (90.36% vs. 83.13% for A and 78.31% for C) with fewer normal false "
+        "alarms than Strategy A (6.76% vs. 14.86%), yet neither static strategy nor bare categorical tags resolves both "
+        "retrieval-precision and groundedness constraints simultaneously."
     )
     add_body(
         "Future work should prioritize five concrete steps: (1) executing sensor-inclusive RAGAS re-evaluation (chunks + "
@@ -1087,12 +1128,13 @@ def main():
     # ================= APPENDIX B =================
     add_h1("Appendix B. Descriptive Statistics and Artifact Integrity")
     add_body(
-        "Table 10 provides complete parametric and non-parametric descriptive statistics per strategy × scenario cell, "
+        "Table 11 provides complete parametric and non-parametric descriptive statistics per strategy × scenario cell, "
         "verifying exact consistency across all tables and figures. Evaluation used RAGAS v0.4.3 default prompts with "
         "gpt-oss:120b (JUDGE_LANGUAGE_GUARD system prompt) via Ollama Cloud (num_ctx and quantization at service defaults). "
-        "Dataset integrity SHA-256 checksums from evaluation_summary.json: results_final.csv "
-        "(856b00781ecb8a81ff91b3ff6affcdad397326346b479588eaa171af8f73bdcd, 720 rows) and results_enriched.csv "
-        "(2aed23de0834c6323507128f5fd772b37f866f5382d0a207cf6efb64661b0ea1, 720 rows)."
+        "Dataset integrity SHA-256 checksums from evaluation_summary.json and zero_cost_extensions.json: results_final.csv "
+        "(856b00781ecb8a81ff91b3ff6affcdad397326346b479588eaa171af8f73bdcd, 720 rows), results_enriched.csv "
+        "(2aed23de0834c6323507128f5fd772b37f866f5382d0a207cf6efb64661b0ea1, 720 rows), and sensor_dataset.json "
+        "(30fc8f0fbf9b39c4ef5a55a1d6a7539935d646d129972d91a1d905fdb7708712, 60 profiles)."
     )
 
     t10_app = [
@@ -1117,7 +1159,7 @@ def main():
         ["C", "Cr", "CU", "84", "0.235", "0.355", "0.000", "0.379", "63.1", "63.1"],
     ]
     add_styled_table(
-        "Table 10. Complete Descriptive Statistics per Strategy-by-Scenario Cell (N = 720 Total Rows)",
+        "Table 11. Complete Descriptive Statistics per Strategy-by-Scenario Cell (N = 720 Total Rows)",
         t10_app,
         [6.5, 6.5, 8.5, 5.0, 7.5, 7.5, 7.5, 7.5, 7.0, 8.0],
         center_cols={0, 1, 3, 4, 5, 6, 7, 8, 9},
