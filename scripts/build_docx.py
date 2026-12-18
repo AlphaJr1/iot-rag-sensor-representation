@@ -467,7 +467,7 @@ def main():
         "questions covering three operational states and four query types (T1-T4), establishing a "
         "quantified groundedness versus retrieval-drift trade-off (Sections 4.1-4.3, Tables 3-6, Figures 2-5). Third, through forensic RAG auditing and deterministic anomaly verification, we quantify four failure "
         "modes, demonstrate that standard reference-free RAGAS Faithfulness penalizes sensor-grounded answers "
-        "when the injected sensor block is omitted from evaluated contexts, and derive deterministic sensitivity bounds (Section 4.4, Tables 7-10)."
+        "when the injected sensor block is omitted from evaluated contexts, and derive deterministic sensitivity bounds (Sections 4.4 and 5.3, Tables 7-10)."
     )
 
     # ================= 2. RELATED WORK =================
